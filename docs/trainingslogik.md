@@ -118,7 +118,7 @@ Kein Cardio, keine Aufwärmsätze. 5 Mobilisations- und Dehnübungen nach Tagesa
 - Ausblendbar (`S.hide`): alle außer verpasster Einheit und Entlastung; Profil → Darstellung → „Hinweise & Extras“.
 
 ## Figur (5.0)
-- `S.fig = { body, sex, skin, beard }`. Statur = Strichstärken (`--limbw`, `--topw`, `--legw`), Geschlecht = Schulter-/Hüftbreite vorn (`FIGW`) und vorgeschlagene Frisur, Hautfarbe = `--skin` (Kopf und unbedeckte Arme/Beine, feine Kontur), Bart am Kopf.
+- `S.fig = { body, sex, skin, beard, shape, tone }`. Statur = Strichstärken (`--limbw`, `--topw`, `--legw`) plus Rundungen (`BUILDS[...].sh`, je 0–3 für Oberkörper o, Brust c, Arme a, Po p, Bauch b; `shape` überschreibt einzeln, `tone` weich/muskulös). `drawShape` hängt Ellipsen bzw. vorn einen Rumpf (Schultern → Taille → Hüfte) an das Skelett: weich = Brust, Bauch, runder Po, Kurven; muskulös = Brustmuskel, Bizeps, fester Po, V-Form. Geschlecht = Schulter-/Hüftbreite vorn (`FIGW`) und vorgeschlagene Frisur, Hautfarbe = `--skin` (Kopf und unbedeckte Arme/Beine, feine Kontur), Bart am Kopf.
 
 ## Erfolge
 - Wochenserie: Wochen mit mindestens 2 Einheiten am Stück (die laufende Woche zählt, sobald sie 2 hat).
