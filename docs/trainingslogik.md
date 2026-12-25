@@ -1,6 +1,6 @@
 # Selfcare Studio – Trainingslogik
 
-Stand: Version 4.7.1. Diese Datei beschreibt, wie die App rechnet. Sie ist die Grundlage für spätere Änderungen, auch in einem neuen Chat.
+Stand: Version 5.0. Diese Datei beschreibt, wie die App rechnet. Sie ist die Grundlage für spätere Änderungen, auch in einem neuen Chat.
 
 ## Plan
 - **Muskelgruppen** haben eine Größe (Po 6, Beine vorne 5, Rücken 5 …). Daraus entsteht das Volumen eines Tages in „effektiven Sätzen“ (Arbeitssätze × Wirkung auf die Zielgruppe), **höchstens 22 pro Einheit** – nach der Planung wird nachgeprüft und notfalls bei den Übungen mit den meisten Sätzen gekürzt (erst bis 2, dann bis 1 Satz).
@@ -87,12 +87,38 @@ Kein Cardio, keine Aufwärmsätze. 5 Mobilisations- und Dehnübungen nach Tagesa
 - **Körperfett verlieren:** Volumen unverändert (Muskeln halten), Pausen × 0,75 (mind. 45 s), nach den Kraftübungen 12 Min zügiges Cardio (Gerät nach Wahl, in „Training vorbereiten“ abschaltbar, im Training „Ausdauer heute auslassen“). Keine Ernährungs- oder Kalorienangaben. Vergleich am Ende über die Körpermaße (Stand beim Start → letzter Stand).
 - **6-Wochen-Check:** ab 8 Krafteinheiten und 42 Tagen seit dem letzten Check: Gewichtsentwicklung pro Übung und Körpermaße.
 
-## Ton
-- **iPhone-Freischaltung (`POOL`, `primeAudio`):** Pro Ton (gewählter Signalton, Piep hoch/tief, Ticken) gibt es ein festes `<audio>`-Element. Es wird bei jeder Berührung einmal stumm gestartet und gestoppt und danach immer wieder verwendet. Neue `Audio()`-Objekte, die ein Timer startet, blockiert Safari (NotAllowedError) – das war der Grund, warum Signalton und Countdown bei Pilates/Mobility fehlten.
-- Gong als in der App erzeugte WAV-Datei über `<audio>` (zuverlässiger als Web Audio auf dem iPhone), freigeschaltet beim ersten Antippen.
-- Letzte 3 Sekunden von Bereit-machen und Pause: kurze Pieptöne, dann Gong, Ansage ca. 1 Sekunde später.
-- **Signalton wählbar** (`S.sound`, `SOUNDS`): Gong (Standard), Klangschale, Sanfter Dreiklang, Küchentimer, Wecker, Ringglocke oder Kein Ton. Alle werden in der App aus Teiltönen als WAV erzeugt, nichts wird geladen. **Countdown** (`S.tick`): Piep (Standard), leises Ticken oder aus. Einstellbar unter Profil → Sprachansage → „Töne wählen & testen“.
-- Ein unhörbarer Dauerton gegen das Einschlafen der Audioausgabe wird bewusst **nicht** genutzt: Er würde laufende Musik dauerhaft leiser stellen.
+## Ton (5.0, aus Ringzeit Teil 69–84, 111, 134)
+- **Musik-Modus** (`S.mixMusic !== false`, Standard): `audioSession.type = "ambient"`, jeder Ton aus Web Audio (`webPlay`: Puffer aus denselben Teiltönen wie die WAVs, `synthSamples`). Kein `<audio>`-Element, keine Freischaltung von `<audio>`, keine iPhone-Stimme (`musicGuard`). Beim Umschalten wird der Audio-Baustein neu erzeugt (`resetAudioCtx`) – iOS merkt sich die Sitzungsart, unter der er entstand. Hat in diesem App-Lauf schon ein `<audio>`-Ton oder die iPhone-Stimme gespielt (`audioTaken`), sagt die App einmal: App schließen und neu öffnen.
+- **Ohne Musik-Modus:** wie bisher feste `<audio>`-Elemente je Ton (`POOL`, `primeAudio`), Sitzung „auto“.
+- **Eingebaute Stimme** (`voiceSay`): Ansagetext → `spokenText` → an Satzzeichen in Teile zerlegt (`voiceSegs`) → je Teil ein MP3-Baustein aus `voice/<de-f|de-m>.bin` (Verzeichnis `.json`), nacheinander über Web Audio (0,1 s Abstand). Hat jeder Teil eine Aufnahme, spricht immer die eingebaute Stimme. Fehlt ein Teil: ohne Musik-Modus spricht die iPhone-Stimme den ganzen Satz, im Musik-Modus auf dem iPhone nur die vorderen aufgenommenen Teile. Geladen 8 s nach dem Start (mit Internet) bzw. beim ersten Tipp; Service Worker hält sie in `selfcare-studio-voice-<Prüfsumme>` (bleibt bei App-Updates). Aufnahme: `tools/voice/inventory.cjs` sammelt jedes `say("…")`, `SAY_EXTRA`, alle Übungsnamen, Sätze 1–12, Gewichte (1–150 kg, halbe bis 80,5, Viertel bis 40,75), Sekunden 5–180 und Minuten; `build_voice.py` nimmt mit Piper auf (Tempo 0,9, Stille weg, Hochpass 120 Hz, +4 dB bei 3 kHz, +12 dB mit Begrenzer, MP3 22 050 Hz mono).
+- **Große Anzeigen** (`bigFx`, `countFx`): 3 · 2 · 1 vor dem Ende von Bereitmachen, Pause und Zeitübungen (> 5 s), „Los!“ beim Start, „Satz n“ nach der Pause. Bei „Bewegung reduzieren“ ohne Animation.
+- **Verspäteter Takt** (`LATE_GONG = 5`): Wechsel, die höchstens 5 s zu spät bemerkt werden, bekommen Gong und Ansage; ältere (gesperrter Bildschirm) bleiben still. Countdown-Piep nur, wenn er rechtzeitig kommt (< 0,1 s nach der Sekunde).
+- Signaltöne wählbar wie bisher (`SOUNDS`), dazu `goal` (Doppelton „Haltezeit erreicht“).
+
+## Stoppuhr für Halteübungen (5.0)
+- Gilt für Kraftübungen mit `unit: "s"` (Unterarmstütz, Seitstütz, Wandsitzen, …), nicht für Aufwärmsätze. `A.hold = { t0, side, got, goal, hit, sw }`.
+- Zählt hoch; Ziel = eingetragener Wert oder untere Grenze. Beim Ziel einmal Doppelton und Ansage, die Uhr läuft weiter bis „Stopp“.
+- `x.side`: links → 10 s Seitenwechsel (Countdown, Gong) → rechts automatisch; gespeichert `rL`, `rR`, `r` = schwächere Seite.
+- Obergrenze `holdCap` = 3 × Ziel, mindestens 2, höchstens 5 Minuten: danach wird nichts eingetragen, Hinweis zum Selbsteintragen. Eintippen und „✓ Fertig“ gehen immer.
+
+## Stufen für Körpergewicht (5.0)
+- `LADDERS`: Liegestütz (`wall_push` → `chair_push` → `pushup_incline` → `pushup`), Kniebeuge (`chair_squat` → `bwsquat` → `lunge_bw` → `chair_split`), Brücke (`bridge` → `couch_ht` → `ht_single`). Nicht verfügbare Stufen (Ausstattung, Einschränkung) werden übersprungen.
+- „Leichter/Schwerer“ tauscht die Übung im Training (`swapTo`, geschaffte Sätze zählen) und merkt die Stufe (`S.ladder`); `applyLadder` setzt sie bei künftigen Plänen ein.
+- Vorschlag, wenn die letzten zwei Einheiten mit der Übung alle Arbeitssätze bis zum oberen Ziel hatten (`topTwice`).
+
+## Form halten, Bewegung, Entlastung (5.0)
+- `S.keep` (höchstens 8): `{ why, from, to, n: 2|3, min: 20|30, where: bw|band|studio }`, höchstens 62 Tage, keine Überschneidung. Während eines Zeitraums: keine verpassten Einheiten, Wochen zählen für die Serie wie Pausen, keine Rampe danach.
+- „Kurze Einheit starten“: zu Hause ein Mini-Training mit Zeitgrenze `min` und Hausausstattung (`U.setup.home` → `S.active.home`; `inStudio` prüft dann nur diese, Hausübungen zuerst über `MINI_HOME`); im Studio eine Krafteinheit „kurz“ mit 30 Minuten und den Muskelgruppen des nächsten Krafttags.
+- Hausübungen (`home: true`, Ausstattung `stuhl`, `flasche`) gibt es im Studio nicht; sie erscheinen nicht in der Geräteliste.
+- `S.moves` (höchstens 400): `{ k, d, min }` – zählt in der Wochenübersicht (Chips) und auf der Form-halten-Karte, nicht als Einheit.
+- Entlastung selbst: „jetzt starten“ → `wk.deload = "man"`, `S.lastDeload` = diese Woche (alter Wert in `wk.prevLast`); „beenden“ stellt den alten Zyklus wieder her bzw. setzt bei geplanter Entlastung `skipDeload`.
+
+## Startseite und Hinweise (5.0)
+- Oben: Einschränkungsfrage (falls offen), die Einheit, dann `hintStack`: höchstens zwei Hinweise nach Wichtigkeit (verpasste Einheit, Entlastung/Wiedereinstieg, Feiertage, Backup, 6-Wochen-Check, Fokus, Botschaften, Jahresrückblick, Wochenfrage, Erste Schritte, Installieren), der Rest unter „Weitere Hinweise (n)“.
+- Ausblendbar (`S.hide`): alle außer verpasster Einheit und Entlastung; Profil → Darstellung → „Hinweise & Extras“.
+
+## Figur (5.0)
+- `S.fig = { body, sex, skin, beard }`. Statur = Strichstärken (`--limbw`, `--topw`, `--legw`), Geschlecht = Schulter-/Hüftbreite vorn (`FIGW`) und vorgeschlagene Frisur, Hautfarbe = `--skin` (Kopf und unbedeckte Arme/Beine, feine Kontur), Bart am Kopf.
 
 ## Erfolge
 - Wochenserie: Wochen mit mindestens 2 Einheiten am Stück (die laufende Woche zählt, sobald sie 2 hat).

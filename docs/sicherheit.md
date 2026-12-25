@@ -1,6 +1,6 @@
 # Sicherheit & Datenschutz – Selfcare Studio
 
-Stand: Version 4.6.2 (Prüfung vom 27.11.2026)
+Stand: Version 5.0 (Prüfung vom 27.11.2026, ergänzt 26.12.2026)
 
 ## Grundprinzip
 
@@ -19,6 +19,9 @@ Selfcare Studio ist eine reine Browser-App ohne Server, Konto oder Analyse-Diens
 | Content-Security-Policy | Neu: nur eigene Skripte, Schriften, Bilder; keine Verbindungen nach außen (`connect-src 'self'`), keine Plugins, kein `<base>` – blockiert auch das Abfließen von Daten über eingeschleuste Bilder oder Anfragen |
 | Service Worker | Speichert nur eigene Dateien; räumt nur eigene Caches auf (Ringzeit-Caches bleiben unberührt) |
 | Links nach außen | `target="_blank"` immer mit `rel="noopener"`; Erklärvideos (4.7.1) sind reine Links auf `youtube.com/watch?v=<ID>` (ID fest im Code, Format geprüft) oder zur YouTube-Suche, nichts wird eingebettet |
+| Neue Daten in 5.0 | Form halten, Bewegungen, ausgeblendete Hinweise, Figur, Stufen-Wahl, Stimme, Haltezeiten je Seite und die laufende Stoppuhr werden beim Start und beim Backup-Laden auf Form und erlaubte Werte geprüft; Prüflauf mit Schadcode in allen Feldern: 0 Treffer |
+| Eingebaute Stimme | Wird nur von der eigenen Adresse geladen (`voice/*.json`, `voice/*.bin`), passt zur CSP (`connect-src 'self'`), eigener Speicher mit Prüfsumme im Namen |
+| Backup laden | Sicherheitskopie der bisherigen Daten direkt vor dem Ersetzen (`satzwerk.v1.vorImport`), danach „Rückgängig“ oder „Verwerfen“ |
 | Kalender-Export | Texte werden für das iCalendar-Format maskiert |
 | Geheimnisse im Repo | Keine Schlüssel, Passwörter oder E-Mail-Adressen gefunden |
 | Abhängigkeiten | Keine fremden Bibliotheken in der App (jsdom nur für Tests) |
