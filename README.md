@@ -52,7 +52,7 @@ Eine Web-App für den Home-Bildschirm: kein App Store, kein Konto, alle Daten bl
 - **Automatisch oder selbst gebaut:** Muskelgruppen wählen und die App sucht die Übungen aus – oder eigene Übungen mit Sätzen und Wiederholungen zusammenstellen, nach Muskelgruppen sortiert
 - **Ziel:** Muskelaufbau mit eher höheren Wiederholungen (Standard), klassischer Aufbau oder Kraftausdauer; optional einige schwerere Sätze für Knochen und Muskelerhalt
 - **Rücksicht auf Einschränkungen:** Rücken, Knie, Schulter, Handgelenk
-- **117 Kraftübungen** an rund 40 Geräten und mit Kleingerät, dazu 47 Pilates-, Mobility-, Aufwärm-, Cardio- und Dehnübungen – alle mit Animation und Ausführungstipps, viele mit typischem Fehler
+- **132 Kraftübungen** (davon 15 neu für zu Hause) an rund 40 Geräten und mit Kleingerät, dazu 47 Pilates-, Mobility-, Aufwärm-, Cardio- und Dehnübungen – alle mit Animation und Ausführungstipps, viele mit typischem Fehler
 
 ### Im Studio: eine Übung, ein Bildschirm
 - **Eigene Übungen** mit einer ähnlichen Übung als Vorlage – die App plant sie ein und findet Ersatz wie bei eingebauten; **Notizen** zu jeder Übung (z. B. Sitzhöhe) direkt im Training
@@ -65,7 +65,7 @@ Eine Web-App für den Home-Bildschirm: kein App Store, kein Konto, alle Daten bl
 - **Gewicht:** letztes Gewicht vorausgefüllt; bei neuen Übungen geschätzt aus ähnlichen Übungen (Testsatz); nach jedem Satz ein Vorschlag für mehr oder weniger; **Steigerungsvorschlag**, wenn letztes Mal alle Sätze bis zum oberen Ziel geschafft wurden – übernommen wird nur auf Antippen
 - **Satzpause** standardmäßig 3 Minuten, jederzeit änderbar – auch mitten in der Pause
 - **Satz übernimmt Satz:** Gewicht und Wiederholungen vom letzten Mal sind vorausgefüllt, und jeder Satz übernimmt die Werte in den nächsten – auch beim Aufwärmen
-- **Pausen im Vollbild** mit Ring, Signalton und Sprachansage – über die laufende Musik; ein kurzer, leiser Ton zeigt den Start der Pause an (abschaltbar)
+- **Pausen im Vollbild** mit Ring, Signalton und Ansage der eingebauten Stimme – über die laufende Musik; ein kurzer, leiser Ton zeigt den Start der Pause an (abschaltbar)
 - **Töne nach Wahl:** Gong, Klangschale, Dreiklang, Küchentimer, Wecker, Ringglocke oder still; Countdown als Piep, Ticken oder aus
 - **Die App lernt dein Studio:** Geräte, die zu bestimmten Zeiten oft besetzt sind, kommen dann später dran
 - **♪-Knopf** öffnet deine Playlist
@@ -113,6 +113,23 @@ Eine Web-App für den Home-Bildschirm: kein App Store, kein Konto, alle Daten bl
 - **Sicherheit & Daten:** einmaliger Sicherheitshinweis, Backup-Erinnerung alle 30 Tage, Feedback direkt aus der App
 
 ---
+
+## Neu in Version 5.0 – aus Ringzeit gelernt
+
+- **Musik läuft wirklich weiter:** Mit „Musik weiterlaufen lassen“ (Standard) kommt jeder Ton nur noch aus Web Audio unter der iPhone-Sitzung „ambient“ – kein `<audio>`-Element, keine iPhone-Stimme. Genau die hielten Spotify & Co. an (in Ringzeit auf dem iPhone getestet). Gong und Countdown laufen über der Musik.
+- **Eingebaute Stimme:** Alle Ansagen sind vorab mit einer freien Computerstimme aufgenommen (Piper, „Kerstin“ weiblich / „Thorsten“ männlich, beide CC0) und laufen ebenfalls über Web Audio – also auch über der Musik. Wahl und „Ansage testen“ unter Ton & Musik. Die Stimme lädt einmal (ca. 3–4 MB) und liegt danach in einem eigenen Speicher, der App-Updates übersteht. Fehlt ein Baustein (z. B. bei eigenen Übungen), spricht ohne Musik-Einstellung die iPhone-Stimme.
+- **Große Anzeigen:** 3 · 2 · 1 vor jedem Wechsel, „Los!“ und der nächste Satz. Ein Wechsel, den das Handy bis zu 5 s zu spät bemerkt, bekommt seinen Gong noch; nach gesperrtem Bildschirm gibt es keine Gong-Salve.
+- **Stoppuhr fürs Halten:** Unterarmstütz, Seitstütz, Wandsitzen & Co. zählen hoch, beim Ziel ein Doppelton, eingetragen wird die wirklich gehaltene Zeit. Seitstütz: links → 10 s Wechsel → rechts, die schwächere Seite zählt. Vergessene Stoppuhr (3 × Ziel) trägt nichts ein.
+- **Leichter & Schwerer:** Liegestütz (Wand → Stuhl → Bank → Boden), Kniebeuge (zum Stuhl → frei → Ausfallschritt → Bulgarian am Stuhl), Brücke (Boden → Couch → einbeinig). Die gewählte Stufe merkt sich die App; zweimal das Ziel geschafft → Vorschlag der nächsten Stufe.
+- **Form halten:** Urlaub, Feiertage, Reise – 2 oder 3 kurze Einheiten pro Woche à 20 oder 30 Minuten, zu Hause ohne Geräte, mit Band & Stuhl oder im Studio. Der Plan ruht, nichts gilt als verpasst, die Serie bleibt, danach kein Wiedereinstieg nötig. Ab Mitte Dezember fragt die App einmal.
+- **15 neue Übungen für zu Hause** mit Stuhl, Couch, Band, Handtuch, Wand und Wasserflaschen – alle mit Animation und Tipps. Die mit Stuhl, Couch, Handtuch oder Flaschen plant die App im Studio nicht ein.
+- **Bewegung eintragen:** Spaziergang, Rad, Schwimmen, Wandern, Tanzen, Garten, Yoga – zählt für die Woche, nicht als Einheit.
+- **Entlastungswoche selbst steuern:** jetzt starten, beenden, rückgängig – unter Ziel & Belastung.
+- **Deine Figur:** Statur (schlank bis sehr kräftig), Geschlecht der Figur, sechs Hautfarben und Bart.
+- **Ruhigere Startseite:** oben die Einheit und höchstens zwei Hinweise, der Rest gefaltet; die meisten Hinweise mit × ausblendbar, zurück unter Darstellung → „Hinweise & Extras“.
+- **Nach Update suchen** unter Daten & Backup; beim Zurückkommen prüft die App leise (höchstens alle 30 Minuten). Die App-Seite wird am Browser-Speicher vorbei geladen.
+- **Backup laden mit Rückgängig:** Vorschau, Sicherheitskopie direkt vor dem Ersetzen, danach „Rückgängig“ oder „Verwerfen“.
+- **Balken im Verlauf:** unter jeder Übung die letzten 8 Einheiten.
 
 ## Neu in Version 4.7.1 – Erklärvideos direkt
 
@@ -228,24 +245,32 @@ Ausführliche Anleitung mit QR-Code: [installieren.html](https://dnsmaur1992.git
 | `installieren.html` | Installationsanleitung mit QR-Code |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App-Symbole |
 | `og-image.jpg` | Vorschaubild für Links in WhatsApp & Co. |
+| `voice/de-f.*`, `voice/de-m.*` | Eingebaute Stimme (Bausteine als MP3 hintereinander + Verzeichnis), weiblich und männlich |
+| `tools/voice/` | Werkzeug zum Aufnehmen der Stimme (`inventory.cjs` sammelt alle Ansagen, `build_voice.py` nimmt sie mit Piper auf) – nicht Teil der App |
+| `fonts/` | Eingebettete Schriften (Outfit, Bodoni Moda) |
 | `docs/trainingslogik.md` | Wie die App rechnet: Plan, Ausweichen, Gewichte, Belastung |
+| `docs/sicherheit.md` | Sicherheitsprüfung und Hinweise |
 | `docs/*.jpg` | Screenshots für diese Seite |
-| `tests/logik.test.cjs` | Tests der Trainingslogik |
+| `tests/*.test.cjs` | Tests: Trainingslogik, Ton, 5.0-Funktionen, Erweiterungen, Start mit Altdaten, Wochen |
 | `TODO.md` | Merkliste für die nächsten Versionen |
 
 ---
 
 ## Technik
 
-- **Eine Datei, keine Abhängigkeiten:** reines HTML, CSS und JavaScript; Schriften von Google Fonts (Bodoni Moda, Outfit) mit Systemschrift als Rückfall
+- **Eine Datei, keine Abhängigkeiten:** reines HTML, CSS und JavaScript; Schriften (Bodoni Moda, Outfit) liegen im Repo
 - **Animationen** als SVG-Strichfiguren mit inverser Kinematik, berechnet im Browser
 - **Offline-fähig** über den Service Worker
-- **Ton:** Gong als in der App erzeugte WAV-Datei, Sprachausgabe des Systems für Ansagen; `audioSession` „ambient“ zum Mischen mit laufender Musik (wie in Ringzeit, auf unterstützten Geräten). Unter Profil → Ton & Musik ist alternativ „Unterbrechen“ wählbar. Sprachansagen können je nach Gerät trotzdem Musik absenken oder unterbrechen. Bei eingeschaltetem Lautlos-Schalter kann der Gong stumm bleiben – Profil → „Ton testen“
+- **Ton:** Mit „Musik weiterlaufen lassen“ nur Web Audio unter `audioSession` „ambient“ (Gong, Countdown und die aufgenommene Stimme laufen über der Musik); ohne die Einstellung Gong als in der App erzeugte WAV über `<audio>` und Ansagen mit der aufgenommenen Stimme bzw. der iPhone-Stimme. Lautlos-Schalter am iPhone aus, sonst bleibt der Ton stumm.
 - **Tests** ohne Browser:
 
   ```bash
   node tests/logik.test.cjs index.html
+  node tests/audio.test.cjs
+  node tests/v5.test.cjs
   ```
+
+  Neue Ansagen aufnehmen (nur wenn sich Texte oder Übungsnamen ändern): `node tools/voice/inventory.cjs`, dann `python3 tools/voice/build_voice.py --missing <Stimmen-Ordner>` und die ausgegebene Prüfsumme in `index.html` (`VOICE_V`) und `sw.js` (`VCACHE`) eintragen – der Test `v5.test.cjs` prüft das.
 
 ---
 

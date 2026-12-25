@@ -134,23 +134,26 @@ svg.fig { display: block; width: 100%; height: auto; aspect-ratio: 164 / 120; ma
 svg.fig .fl { stroke: var(--line); stroke-width: 1.5; }
 svg.fig .pr { fill: var(--prop); }
 svg.fig .pl { stroke: var(--prop); stroke-linecap: round; fill: none; }
-svg.fig .b1, svg.fig .b2 { stroke: var(--fig); stroke-width: 4.6; stroke-linecap: round; fill: none; }
-svg.fig .top { stroke: var(--top); stroke-width: 5.6; }
-svg.fig .legs { stroke: var(--legs); stroke-width: 5; }
+svg.fig .b1, svg.fig .b2 { stroke: var(--skin, var(--fig)); stroke-width: var(--limbw, 4.6); stroke-linecap: round; fill: none; }
+svg.fig .top { stroke: var(--top); stroke-width: var(--topw, 5.6); }
+svg.fig .legs { stroke: var(--legs); stroke-width: var(--legw, 5); }
 svg.fig .shoe { stroke: var(--shoe); stroke-width: 5.2; }
+/* 5.0: Hautfarbe – helle Töne bekommen eine feine Kontur, damit die Figur auf jedem Hintergrund klar bleibt */
+:root[data-skin] svg.fig .b1:not(.top):not(.legs):not(.shoe):not(.hi):not(.hi2), :root[data-skin] svg.fig .b2:not(.top):not(.legs):not(.shoe):not(.hi):not(.hi2), :root[data-skin] svg.fig .hd { filter: drop-shadow(0 0 .45px rgba(42, 31, 48, .75)); }
+svg.fig .beard { fill: var(--hair, var(--fig)); }
 svg.fig .bk { opacity: .5; }
 svg.fig .hi { stroke: var(--accent); }
 svg.fig .hi2 { stroke: var(--accent); opacity: .55; }
 svg.fig .gl { stroke: var(--glow); stroke-width: 12; stroke-linecap: round; fill: none; }
 svg.fig .glc { fill: var(--glow); }
 svg.fig .hic { fill: var(--accent); }
-svg.fig .hd { fill: var(--fig); }
+svg.fig .hd { fill: var(--skin, var(--fig)); }
 svg.fig .hr { fill: var(--hair, var(--fig)); }
 svg.fig .hcap { fill: var(--shoe); }
 svg.fig .hcapb { stroke: var(--shoe); stroke-width: 2.4; stroke-linecap: round; fill: none; }
 /* Jahreszeiten-Kleidung und Kopfbedeckungen */
-[data-sz="lang"] svg.fig [data-r^="arm"]:not(.hi):not(.hi2), [data-sz="kurz"] svg.fig [data-r="arm1a"]:not(.hi):not(.hi2), [data-sz="kurz"] svg.fig [data-r="arm2a"]:not(.hi):not(.hi2) { stroke: var(--top); stroke-width: 5.2; }
-[data-sz="sommer"] svg.fig [data-r="leg1b"]:not(.hi):not(.hi2), [data-sz="sommer"] svg.fig [data-r="leg2b"]:not(.hi):not(.hi2) { stroke: var(--fig); stroke-width: 4.6; }
+[data-sz="lang"] svg.fig [data-r^="arm"]:not(.hi):not(.hi2), [data-sz="kurz"] svg.fig [data-r="arm1a"]:not(.hi):not(.hi2), [data-sz="kurz"] svg.fig [data-r="arm2a"]:not(.hi):not(.hi2) { stroke: var(--top); stroke-width: calc(var(--limbw, 4.6) + .6px); filter: none; }
+[data-sz="sommer"] svg.fig [data-r="leg1b"]:not(.hi):not(.hi2), [data-sz="sommer"] svg.fig [data-r="leg2b"]:not(.hi):not(.hi2) { stroke: var(--skin, var(--fig)); stroke-width: var(--limbw, 4.6); }
 svg.fig .ht-a { fill: var(--shoe); } svg.fig .ht-w { fill: #FFFDFB; stroke: var(--fig); stroke-width: .5; } svg.fig .ht-g { fill: #FFD84D; stroke: var(--fig); stroke-width: .4; }
 svg.fig .ht-r { fill: #D9363E; } svg.fig .ht-rs { stroke: #D9363E; stroke-width: 4.2; stroke-linecap: round; fill: none; }
 svg.fig .ht-p { fill: #8E6BE8; stroke: #8E6BE8; stroke-width: 2.6; stroke-linecap: round; } svg.fig .ht-t { fill: #1FA08A; stroke: #1FA08A; stroke-width: 2.6; stroke-linecap: round; }
@@ -271,6 +274,31 @@ a.tr-x { text-decoration: none; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .badge.pop { animation: none; } }
 .flashfx { position: fixed; inset: 0; z-index: 70; pointer-events: none; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%); animation: flashfx .6s ease-out forwards; }
 @keyframes flashfx { from { opacity: 1; } to { opacity: 0; } }
+.bigfx { position: fixed; left: 50%; top: 42%; z-index: 72; pointer-events: none; transform: translate(-50%, -50%); font-family: var(--display); font-weight: 600; font-size: 132px; line-height: 1; color: var(--accent); text-shadow: 0 4px 30px color-mix(in srgb, var(--bg) 85%, transparent); animation: bigfx .85s ease-out forwards; white-space: nowrap; }
+.bigfx.k-go { font-size: 64px; animation-duration: 1.3s; padding: 14px 26px; border-radius: 28px; background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+.bigfx.still { animation: none; opacity: .95; }
+.holdw { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border-radius: 18px; background: var(--accent-soft); text-align: center; }
+.holdw b { font-family: var(--display); font-size: 58px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.holdw.hit { background: var(--ok-soft); }
+.holdw.hit b { color: var(--ok); }
+.ladder { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.hintw { position: relative; }
+.hintw > .card { padding-right: 40px; }
+.hintx { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.hintx:focus-visible { outline: 2px solid var(--accent); }
+.morehints > summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 6px 2px; list-style: none; }
+.morehints > summary::before { content: "▸ "; } .morehints[open] > summary::before { content: "▾ "; }
+.morehints > .stack { margin-top: 8px; }
+.movegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.movegrid .opt { align-items: center; text-align: center; padding: 10px 4px; gap: 4px; }
+.movel { display: flex; flex-wrap: wrap; gap: 6px; }
+.movel .chip { gap: 4px; }
+.mvx { border: 0; background: transparent; color: var(--muted); font-size: 15px; padding: 0 0 0 4px; cursor: pointer; }
+.bars8 { display: flex; align-items: flex-end; gap: 3px; height: 22px; margin-top: 2px; }
+.bars8 i { display: block; width: 9px; border-radius: 2px 2px 0 0; background: var(--accent); opacity: .7; }
+.bars8 i:last-child { opacity: 1; }
+.ladder.ready { background: var(--mint); border-color: transparent; color: var(--mint-ink); }
+@keyframes bigfx { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 25% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 70% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.96); } }
 .ringwrap.hot { animation: hot 1s ease-in-out infinite; }
 .ringwrap.hot .ring-fg { stroke: var(--warn); }
 @keyframes hot { 50% { transform: scale(1.04); } }
@@ -516,7 +544,10 @@ const EQUIP = {
   stepbox: "Step-Box", ball: "Gymnastikball", band: "Widerstandsband", matte: "Matte (Körpergewicht)",
   pendel: "Pendel-Kniebeuge (Pendulum)", rueckenm: "Rückenstrecker-Maschine", rotation: "Rotations-Maschine (Bauch)", trx: "Schlingentrainer (TRX)",
   miniband: "Mini-Band (Loop)", stepper: "Treppensteiger",
+  /* 5.0: nur zu Hause (Form halten) – im Studio plant die App diese Dinge nicht ein */
+  stuhl: "Stabiler Stuhl oder Couch", flasche: "Kleine Gewichte (z. B. Wasserflaschen)",
 };
+const HOME_EQ = ["stuhl", "flasche"];
 const TYPES = {
   kraft: { n: "Krafttraining" },
   mini: { n: "Mini-Training", sub: "ca. 30 Min · nur Körpergewicht" },
@@ -534,6 +565,8 @@ const bench = (x, y, w) => [{ k: "rect", x, y, w, h: 5 }, { k: "line", x1: x + 4
 const seat = (x, y, w) => [{ k: "rect", x, y, w, h: 5 }, { k: "line", x1: x + w / 2, y1: y + 5, x2: x + w / 2, y2: 100, w: 3 }];
 const post = (x) => [{ k: "line", x1: x, y1: -12, x2: x, y2: 100, w: 3 }];
 const mat = [{ k: "rect", x: 6, y: 99, w: 150, h: 2.5 }];
+/* Stuhl von der Seite: Sitzfläche bei y, Lehne links (back = "l") oder rechts */
+const chair = (x, y, w, back) => [{ k: "rect", x, y, w, h: 4 }, { k: "line", x1: x + 3, y1: y + 4, x2: x + 3, y2: 100, w: 2.5 }, { k: "line", x1: x + w - 3, y1: y + 4, x2: x + w - 3, y2: 100, w: 2.5 }, ...(back ? [{ k: "line", x1: back === "l" ? x + 1.5 : x + w - 1.5, y1: y - 26, x2: back === "l" ? x + 1.5 : x + w - 1.5, y2: y + 1, w: 2.5 }] : [])];
 
 /* animations reused */
 const A_HT = (extra) => ({ v: "side", A: { hip: [84, 84], t: -51, f1: [106, 99], h1: [84, 78], kp: [0.2, -1], ep: [0, -1] }, B: { hip: [84, 64], t: -88, h1: [84, 58] }, props: [...bench(16, 63, 42), ...extra] });
@@ -664,6 +697,24 @@ const EX = [
   X("deadbug", "Dead Bug", { bauch: 0.75 }, ["matte"], { load: "lim", anim: { v: "side", A: { hip: [64, 95], t: -92, f1: [84, 74], f2: [84, 74], h1: [32, 64], h2: [32, 64], kp: [0, -1], ep: [0, -1] }, B: { f1: [106, 92], h1: [2, 92] }, props: mat }, tips: ["Unterer Rücken bleibt am Boden.", "Gegengleich Arm und Bein strecken."] }),
   X("sideplank", "Seitstütz", { bauch: 0.65 }, ["matte"], { load: "lim", unit: "s", anim: { v: "side", A: { hip: [70, 80], t: 62, f1: [30, 99], h1: [112, 98], ep: [0, 1] }, B: { hip: [70, 78] }, props: mat }, tips: ["Ellbogen unter der Schulter.", "Hüfte oben halten."], side: true }),
   X("ballcrunch", "Crunch auf dem Gymnastikball", { bauch: 0.8 }, ["ball"], { load: "lim", anim: { v: "side", A: { hip: [70, 74], t: -70, f1: [90, 99], h1: [44, 56], kp: [0, -1], ep: [1, -0.5] }, B: { t: -40, h1: [52, 40] }, props: [{ k: "circ", cx: 62, cy: 86, r: 12 }] }, tips: ["Unterer Rücken liegt auf dem Ball.", "Kurz einrollen, langsam zurück."] }),
+  /* 5.0 (aus Ringzeit Teil 120/144–147): zu Hause mit Stuhl, Band und kleinen Gewichten – nur mit echtem Trainingseffekt.
+     Diese Übungen plant die App nur in „Form halten“ zu Hause ein (oder über die Stufen „Leichter/Schwerer“). */
+  X("chair_squat", "Kniebeuge zum Stuhl", { quad: 0.6, po: 0.55 }, ["stuhl"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [78, 57], t: 4, f1: [86, 99], h1: [104, 36], ep: [0, 1] }, B: { hip: [70, 78], t: 26, h1: [114, 54] }, props: chair(44, 81, 28, "l") }, tips: ["Langsam absetzen, kurz berühren – nicht hinplumpsen.", "Über die Fersen aufstehen, Knie zeigen nach außen."] }),
+  X("chair_split", "Bulgarian Split Squat am Stuhl", { po: 0.8, quad: 0.75 }, ["stuhl"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [84, 57], t: 8, f1: [98, 99], f2: [50, 74], h1: [89, 56], kp1: [1, 0], kp2: [0, 1] }, B: { hip: [82, 76], t: 18, h1: [94, 76] }, props: chair(30, 74, 26, "l") }, tips: ["Hinterer Fuß mit dem Spann auf der Sitzfläche.", "Vorderer Fuß weit genug vorn, Ferse bleibt am Boden."], side: true }),
+  X("chair_stepup", "Step-ups auf den Stuhl", { po: 0.75, quad: 0.7 }, ["stuhl"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [70, 57], t: 10, f1: [88, 79], f2: [66, 99], h1: [72, 56], kp: [1, 0] }, B: { hip: [88, 37], t: 5, f1: [88, 79], f2: [80, 70], h1: [92, 36], kp2: [0, 1] }, props: chair(76, 80, 32, "r") }, tips: ["Nur auf einen Stuhl, der nicht kippt – am besten an der Wand.", "Über die Ferse des oberen Beins hochdrücken."], side: true }),
+  X("couch_ht", "Hip Thrust an der Couch", { po: 0.8, ham: 0.3 }, ["stuhl"], { type: "c", load: "lim", home: true, anim: { ...A_HT([]), props: [{ k: "rect", x: 4, y: 64, w: 50, h: 36 }] }, tips: ["Schulterblätter an der Sitzkante, Kinn leicht zur Brust.", "Oben 2 Sekunden Po fest anspannen."] }),
+  X("towel_curl", "Beinbeuger mit Handtuch", { ham: 0.7, po: 0.35 }, ["matte"], { load: "lim", home: true, anim: { v: "side", A: { hip: [78, 80], t: -112, f1: [100, 99], h1: [58, 98], kp: [0, -1], ep: [0, -1] }, B: { hip: [76, 87], t: -100, f1: [116, 99] }, props: [...mat, { k: "pad", at: "a1", off: [3, 2.5], r: 3.5 }] }, tips: ["Fersen auf einem Handtuch (glatter Boden) oder auf Socken.", "Becken oben lassen, Füße langsam weg und zurück ziehen."] }),
+  X("wall_push", "Liegestütz an der Wand", { brust: 0.5, tri: 0.3 }, ["matte"], { type: "c", load: "lim", anim: { v: "side", A: { hip: [58, 64], t: 22, f1: [44, 99], h1: [100, 36], kp: [1, 0], ep: [-0.3, 1] }, B: { hip: [64, 66], t: 34 }, props: post(104) }, tips: ["Hände auf Schulterhöhe an die Wand, Körper bildet eine Linie.", "Je weiter die Füße weg, desto schwerer."] }),
+  X("chair_push", "Liegestütz am Stuhl", { brust: 0.6, tri: 0.3 }, ["stuhl"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [60, 72], t: 58, f1: [24, 99], h1: [92, 86], kp: [0, 1], ep: [-1, 0] }, B: { hip: [62, 78], t: 64 }, props: chair(80, 86, 30, "r") }, tips: ["Stuhl mit der Lehne an die Wand stellen.", "Brust zur Sitzkante, Körper bleibt gerade."] }),
+  X("chair_dips", "Trizeps-Dips am Stuhl", { tri: 0.7 }, ["stuhl"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [70, 62], t: -4, f1: [110, 99], h1: [62, 64], kp: [0, -1], ep: [-1, 0] }, B: { hip: [70, 78] }, props: chair(32, 64, 30, "l") }, tips: ["Hände auf der Sitzfläche, Po dicht am Stuhl.", "Nur so tief, wie die Schultern es angenehm zulassen."] }),
+  X("band_squat", "Kniebeuge mit Band", { quad: 0.65, po: 0.55 }, ["band"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [78, 57], t: 4, f1: [86, 99], h1: [86, 28], ep: [0.6, 1] }, B: { hip: [70, 80], t: 28, h1: [92, 54] }, props: [{ k: "band", from: "a1", to: "h1" }] }, tips: ["Auf das Band stellen, Enden auf Schulterhöhe halten.", "Langsam runter, gegen den Zug kräftig hoch."] }),
+  X("band_rdl", "Kreuzheben mit Band", { ham: 0.7, po: 0.65 }, ["band"], { type: "c", load: "lim", back: "mid", home: true, anim: { v: "side", A: { hip: [80, 57], t: 0, f1: [84, 99], h1: [81, 55], kp: [1, 0] }, B: { hip: [72, 59], t: 72, h1: [104, 80] }, props: [{ k: "band", from: "a1", to: "h1" }] }, tips: ["Auf das Band stellen, Hüfte nach hinten schieben.", "Rücken bleibt lang, gegen den Zug aufrichten."] }),
+  X("band_ext", "Beinstrecker mit Band am Stuhl", { quad: 0.7 }, ["band", "stuhl"], { load: "lim", home: true, anim: { v: "side", A: { hip: [66, 74], t: -12, f1: [86, 96], h1: [70, 80], kp: [1, -0.6] }, B: { f1: [106, 70] }, props: [...chair(48, 76, 26, "l"), { k: "band", from: [71, 99], to: "a1" }] }, tips: ["Band vom hinteren Stuhlbein zum Fußgelenk.", "Oben kurz halten, langsam zurück."], side: true }),
+  X("bottle_raise", "Seitheben mit Wasserflaschen", { schulter: 0.8 }, ["flasche"], { load: "lim", home: true, anim: A_LATERAL([{ k: "pad", at: "h1", r: 2.4 }, { k: "pad", at: "h2", r: 2.4 }]), tips: ["Volle Flaschen (0,5–1,5 l) oder kleine Gewichte.", "Arme bis Schulterhöhe, langsam ablassen."] }),
+  X("bottle_curl", "Bizeps-Curls mit Wasserflaschen", { bi: 0.8 }, ["flasche"], { load: "lim", home: true, anim: A_CURL([{ k: "pad", at: "h1", r: 2.6 }]), tips: ["Ellbogen bleiben am Körper.", "Langsam ablassen – das macht den Reiz."] }),
+  X("bottle_press", "Schulterdrücken mit Wasserflaschen", { schulter: 0.8, tri: 0.35 }, ["flasche", "stuhl"], { type: "c", load: "lim", home: true, anim: A_PRESS_FRONT([{ k: "rect", x: 62, y: 79, w: 36, h: 4 }, { k: "line", x1: 66, y1: 83, x2: 66, y2: 100, w: 2.5 }, { k: "line", x1: 94, y1: 83, x2: 94, y2: 100, w: 2.5 }, { k: "pad", at: "h1", r: 2.4 }, { k: "pad", at: "h2", r: 2.4 }]), tips: ["Aufrecht auf dem Stuhl sitzen, Bauch fest.", "Über dem Kopf nicht ganz durchstrecken."] }),
+  X("chair_row", "Einarmiges Rudern am Stuhl", { ruecken: 0.7, bi: 0.3 }, ["flasche", "stuhl"], { type: "c", load: "lim", home: true, anim: { v: "side", A: { hip: [64, 58], t: 78, f1: [72, 99], f2: [52, 99], h1: [97, 84], h2: [106, 72], ep1: [-1, -0.3], ep2: [0, 1] }, B: { h1: [84, 60] }, props: [...chair(92, 72, 30, "r"), { k: "pad", at: "h1", r: 2.6 }] }, tips: ["Freie Hand auf der Sitzfläche abstützen.", "Flasche zur Hüfte ziehen, Rücken bleibt gerade."], side: true }),
+
 ];
 
 /* ---------------- Pilates & Mobility ---------------- */
@@ -746,9 +797,9 @@ const ERR = {
 };
 /* Einschränkungen: Übungen, die den Bereich stark belasten, werden nicht vorgeschlagen. */
 const LIMITS = {
-  knee: { n: "Knie", ids: ["bulgarian", "stepup", "stepup_kh", "lunge", "lunge_bw", "smith_split", "goblet", "goblet_kb", "smith_sq", "sumo", "bwsquat", "hack", "legext", "wallsit", "legpress_single", "m_squat", "pendulum", "trx_squat"] },
-  shoulder: { n: "Schulter", ids: ["shpress_m", "shpress_kh", "arnold", "dips_assist", "benchdips", "db_bench", "db_incline", "pushup", "pushup_incline", "crossover", "overhead_kh", "tri_over_cable", "assist_pull", "frontraise", "lat_band", "wallslide"] },
-  wrist: { n: "Handgelenk", ids: ["pushup", "pushup_incline", "benchdips", "kickback_kh", "conc_curl", "trx_press", "pushup_tri"] },
+  knee: { n: "Knie", ids: ["chair_split", "chair_stepup", "chair_squat", "band_squat", "band_ext", "bulgarian", "stepup", "stepup_kh", "lunge", "lunge_bw", "smith_split", "goblet", "goblet_kb", "smith_sq", "sumo", "bwsquat", "hack", "legext", "wallsit", "legpress_single", "m_squat", "pendulum", "trx_squat"] },
+  shoulder: { n: "Schulter", ids: ["chair_dips", "bottle_press", "chair_push", "wall_push", "shpress_m", "shpress_kh", "arnold", "dips_assist", "benchdips", "db_bench", "db_incline", "pushup", "pushup_incline", "crossover", "overhead_kh", "tri_over_cable", "assist_pull", "frontraise", "lat_band", "wallslide"] },
+  wrist: { n: "Handgelenk", ids: ["chair_push", "chair_dips", "pushup", "pushup_incline", "benchdips", "kickback_kh", "conc_curl", "trx_press", "pushup_tri"] },
 };
 /* Einschränkungen gelten auch für eigene Übungen über ihre Vorlage. */
 const limited = (id) => { const b = (EXM[id] && EXM[id].base) || id; return Object.keys(LIMITS).some((k) => (S.limits || {})[k] && (LIMITS[k].ids.includes(id) || LIMITS[k].ids.includes(b))); };
@@ -767,10 +818,18 @@ function wHint(x) {
   if (x.eq.includes("kabel")) return "Wie am Steckgewicht angezeigt.";
   return "";
 }
-const S_VERSION = "4.7.1";
-const NEWS = { v: "4.7.1", items: [
-  ["Erklärvideos", "„▶ Erklärvideo auf YouTube“ springt direkt auf ein ausgewähltes deutsches Anleitungsvideo zur Übung – im Training unter dem Namen und in jeder Übung unter „So geht's“. Dort steht auch, welches Video es ist; passt es nicht, hilft „Andere Videos suchen“."],
+const S_VERSION = "5.0";
+const NEWS = { v: "5.0", items: [
+  ["Musik läuft wirklich weiter", "Mit „Musik weiterlaufen lassen“ kommen Gong, Countdown und Ansagen jetzt über deine Musik – Spotify & Co. halten nicht mehr an. Die Ansagen spricht eine eingebaute Stimme (weiblich oder männlich, unter Ton & Musik). Dazu große 3 · 2 · 1 und „Los!“."],
+  ["Stoppuhr fürs Halten", "Unterarmstütz, Seitstütz & Co. zählen hoch, beim Ziel kommt ein Doppelton. Eingetragen wird, was du wirklich gehalten hast – beim Seitstütz links und rechts."],
+  ["Form halten", "Urlaub, Feiertage, Reise: kurze Einheiten zu Hause oder im Studio statt des normalen Plans. Nichts gilt als verpasst. Neu dafür: Übungen mit Stuhl, Band und Wasserflaschen."],
+  ["Leichter & Schwerer", "Liegestütz, Kniebeuge und Brücke in Stufen – die App merkt sich deine und schlägt die nächste vor, wenn du so weit bist."],
+  ["Deine Figur, wie du willst", "Statur, Geschlecht, Hautfarbe und Bart – unter „Du & deine Figur“."],
+  ["Mehr Ruhe, mehr Kontrolle", "Startseite mit höchstens zwei Hinweisen, der Rest lässt sich ausblenden. Bewegung eintragen, Entlastungswoche selbst steuern, „Nach Update suchen“, Backup-Laden mit Rückgängig und Balken im Verlauf."],
 ], old: [
+  { v: "4.7.1", items: [
+  ["Erklärvideos", "„▶ Erklärvideo auf YouTube“ springt direkt auf ein ausgewähltes deutsches Anleitungsvideo zur Übung – im Training unter dem Namen und in jeder Übung unter „So geht's“. Dort steht auch, welches Video es ist; passt es nicht, hilft „Andere Videos suchen“."],
+] },
   { v: "4.6.2", items: [
   ["Sicherheit & Datenschutz", "Die Schriften kommen jetzt aus der App selbst – Selfcare Studio verbindet sich mit niemandem mehr. Dazu strengere Prüfung von Backups und Links."],
 ] },
@@ -987,7 +1046,7 @@ function accentPicker() {
   return `<div class="stack" style="gap:8px"><span class="small muted">Akzentfarbe für Knöpfe, Ringe und Hervorhebungen</span><div class="accents">${Object.entries(ACCENTS).map(([k, o]) => `<button class="acc ${cur === k ? "on" : ""}" data-a="accent" data-k="${k}" aria-pressed="${cur === k}"><span class="dot" style="background:${o[dark ? "d" : "l"][0]}"></span>${o.n}</button>`).join("")}</div></div>`;
 }
 function applyOutfit() {
-  applyAccent();
+  applyAccent(); applyFigure();
   const o = getOutfit(S.outfit); const r = document.documentElement.style;
   if (S.hair && S.hair.color) r.setProperty("--hair", S.hair.color); else r.removeProperty("--hair");
   outfitVars(o).split(";").forEach((kv) => { const [k, v] = kv.split(":"); r.setProperty(k, v); });
@@ -998,7 +1057,7 @@ function hairPicker() {
     ${st === "cap" || st === "ohne" ? "" : `<div class="stack" style="gap:6px"><span class="small muted">Haarfarbe</span><div class="swatches">${HAIRCOL.map(([c, n]) => `<button class="sw ${col === c ? "on" : ""}" style="background:${c || "var(--fig)"}" data-a="haircol" data-c="${c}" aria-label="${n}" title="${n}"></button>`).join("")}</div></div>`}`;
 }
 function figureCard(title, sub) {
-  return `<div class="card" style="gap:12px" id="figcard"><div class="stack" style="gap:2px"><h3>${title}</h3><p class="small muted">${sub}</p></div>${outfitPicker()}${hairPicker()}</div>`;
+  return `<div class="card" style="gap:12px" id="figcard"><div class="stack" style="gap:2px"><h3>${title}</h3><p class="small muted">${sub}</p></div>${outfitPicker()}${figPicker()}${hairPicker()}</div>`;
 }
 function outfitPicker() {
   return `<div class="outfits">${[...OUTFITS, customOutfit()].map((o) => `<button class="outfit ${S.outfit === o.id ? "on" : ""}" data-a="outfit" data-o="${o.id}" style="${outfitVars(o)}" aria-pressed="${S.outfit === o.id}">${figSVG("lateral_kh", "schulter", "sw")}<span>${esc(o.n)}</span></button>`).join("")}</div>${outfitEditor()}`;
@@ -1069,7 +1128,9 @@ function cleanLogs(list, cnt) {
   return arrOf(list).map((q) => {
     if (!q || typeof q !== "object") { cnt.log++; return null; }
     let w = cleanVal(q.w), r = cleanVal(q.r); if (w === null) { cnt.val++; w = ""; } if (r === null) { cnt.val++; r = ""; }
-    return Object.assign({ w, r, done: q.done === true }, q.warm ? { warm: true } : {});
+    const o = Object.assign({ w, r, done: q.done === true }, q.warm ? { warm: true } : {});
+    ["rL", "rR"].forEach((k) => { const v = cleanVal(q[k]); if (v) o[k] = v; }); // 5.0: Haltezeit je Seite
+    return o;
   }).filter(Boolean);
 }
 const cleanReps = (v) => { const r = arrOf(v).map((x) => intIn(x, 1, 300, null)); return r.length === 2 && r[0] && r[1] && r[0] <= r[1] ? r : null; };
@@ -1127,7 +1188,7 @@ function normalizeState(st, notes) {
   st.notes = Object.fromEntries(Object.entries(obj(st.notes)).filter(([, v]) => typeof v === "string").map(([k, v]) => [k, v.slice(0, 300)]));
   st.eqLog = arr(st.eqLog).filter((q) => q && typeof q.e === "string" && Number.isFinite(q.wd) && Number.isFinite(q.h)).slice(-400);
   Object.keys(st.weeks).forEach((k) => { const w = st.weeks[k]; if (!/^\d{4}-W\d{2}$/.test(k) || !w || !Array.isArray(w.slots)) { delete st.weeks[k]; return; }
-    w.slots = w.slots.filter((q) => q && typeof q === "object" && DAY_TYPES.concat(["mini"]).includes(q.type)).map((q) => { q.id = typeof q.id === "string" ? q.id.slice(0, 20) : uid(); q.wd = intIn(q.wd, 0, 7, 0); if (q.groups != null) { q.groups = arr(q.groups).filter((g) => GROUPS[g]); if (!q.groups.length) delete q.groups; } if (q.name != null) q.name = fixName(cleanTxt(q.name, 40)); if (q.factor != null) q.factor = Number.isFinite(+q.factor) ? Math.min(2, Math.max(0.3, +q.factor)) : 1; return q; }); });
+    w.slots = w.slots.filter((q) => q && typeof q === "object" && DAY_TYPES.concat(["mini"]).includes(q.type)).map((q) => { q.id = typeof q.id === "string" ? q.id.slice(0, 20) : uid(); q.wd = intIn(q.wd, 0, 7, 0); if (q.groups != null) { q.groups = arr(q.groups).filter((g) => GROUPS[g]); if (!q.groups.length) delete q.groups; } if (q.name != null) q.name = fixName(cleanTxt(q.name, 40)); if (q.factor != null) q.factor = Number.isFinite(+q.factor) ? Math.min(2, Math.max(0.3, +q.factor)) : 1; if (q.keep != null && typeof q.keep !== "string") delete q.keep; return q; }); });
   st.name = cleanTxt(st.name, 40);
   /* Einstellungen: nur bekannte Werte */
   const pick = (k, ok, def, lbl) => { if (st[k] === undefined) return; if (!ok(st[k])) { c.set.push(lbl); if (def === undefined) delete st[k]; else st[k] = def; } };
@@ -1166,6 +1227,16 @@ function normalizeState(st, notes) {
   st.msgQueue = arrOf(st.msgQueue).filter((k) => typeof k === "string" && MSGK.test(k)).slice(0, 5);
   st.music = typeof st.music === "string" && /^https:\/\/[^\s"'<>]+$/.test(st.music.trim()) ? st.music.trim().slice(0, 500) : "";
   if (st.limitsNone !== true) delete st.limitsNone; if (st.limitsAsked !== true) delete st.limitsAsked; if (typeof st.restTone !== "boolean") delete st.restTone;
+  if (st.callVoice !== "m" && st.callVoice !== "f") delete st.callVoice;
+  /* 5.0: Form halten, Bewegung, ausgeblendete Hinweise */
+  const dk = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
+  if (st.keep != null) st.keep = arrOf(st.keep).filter((p) => p && dk(p.from) && dk(p.to) && p.from <= p.to && KEEP_WHY[p.why] && KEEP_WHERE[p.where]).map((p) => ({ id: typeof p.id === "string" ? p.id.slice(0, 20) : uid(), why: p.why, from: p.from, to: p.to, n: p.n === 3 ? 3 : 2, min: p.min === 30 ? 30 : 20, where: p.where })).slice(-8);
+  if (st.moves != null) st.moves = arrOf(st.moves).filter((m) => m && MOVES[m.k] && dk(m.d)).map((m) => ({ id: typeof m.id === "string" ? m.id.slice(0, 20) : uid(), k: m.k, d: m.d, min: clampInt(m.min, 1, 600, 30) })).slice(-400);
+  if (st.hide != null) st.hide = Object.fromEntries(Object.entries(objOf(st.hide)).filter(([k, v]) => HINTS[k] && v === true));
+  if (st.keepAsk != null && !Number.isInteger(st.keepAsk)) delete st.keepAsk;
+  if (st.active && st.active.home != null && !(Array.isArray(st.active.home) && st.active.home.every((e) => typeof e === "string" && (EQUIP[e] || e === "matte")))) delete st.active.home;
+  if (st.ladder != null) st.ladder = Object.fromEntries(Object.entries(objOf(st.ladder)).filter(([k, v]) => LADDERS[k] && LADDERS[k].ids.includes(v)));
+  if (st.fig != null) { const f = objOf(st.fig); st.fig = {}; if (BUILDS[f.body]) st.fig.body = f.body; if (SEXES[f.sex]) st.fig.sex = f.sex; if (SKINS.some(([c]) => c && c === f.skin)) st.fig.skin = f.skin; if (f.beard === true) st.fig.beard = true; }
   return st;
 }
 /* Gibt einen Grund zurück, wenn eine laufende Einheit nicht sicher fortgesetzt werden kann. */
@@ -1181,7 +1252,9 @@ function activeProblem(A, known, flowKnown) {
   for (const it of A.items) { if (!it || !known(it.ex) || !Array.isArray(it.log) || !cleanReps(it.reps)) return "beschädigte Übung"; const cn = counter(); it.log = cleanLogs(it.log, cn); if (cn.log) return "beschädigte Sätze"; }
   const ids = new Set(A.items.map((it) => it.id));
   if (A.steps.some((q) => !q || !["cardio", "timed", "item"].includes(q.k) || (q.k === "item" && !ids.has(q.id)) || (q.k === "timed" && !EXM[q.ex]))) return "beschädigter Schritt";
-  A.pos = intIn(A.pos, 0, A.steps.length - 1, 0); return "";
+  A.pos = intIn(A.pos, 0, A.steps.length - 1, 0);
+  if (A.hold != null && !holdSane(A.hold)) delete A.hold;
+  return "";
 }
 function normalizeDays(notes) {
   const n0 = Array.isArray(S.days) ? S.days.length : 0;
@@ -1286,11 +1359,12 @@ function baseReps(ex) {
   if (S.backCare && ex.back === "mid") { lo += 2; hi += 2; }
   return [lo, hi];
 }
-const inStudio = (ex) => ex.eq.every((e) => e === "matte" || S.equip[e]);
+/* 5.0: HOME = Ausstattung zu Hause (Form halten), sonst die des Studios. Haus-Übungen gibt es im Studio nicht. */
+const inStudio = (ex) => { const H = keepHome(); return H ? ex.eq.every((e) => e === "matte" || H.includes(e)) : !ex.home && ex.eq.every((e) => e === "matte" || S.equip[e]); };
 const isFree = (ex, busy) => ex.eq.every((e) => e === "matte" || !busy.includes(e));
 function score(ex, g) { let s = ex.m[g] || 0; if (S.backCare && ex.back === "mid") s -= 0.06; if (ex.load === "lim") s -= 0.04; return s; }
 function cands(g, busy, used, bwOnly) {
-  return EX.filter((x) => !x.hidden && (x.m[g] || 0) >= 0.6 && inStudio(x) && isFree(x, busy) && !used.has(x.id) && !limited(x.id) && (!bwOnly || x.eq.every((e) => e === "matte")))
+  return EX.filter((x) => !x.hidden && (x.m[g] || 0) >= 0.6 && inStudio(x) && isFree(x, busy) && !used.has(x.id) && !limited(x.id) && (!bwOnly || keepHome() || x.eq.every((e) => e === "matte")))
     .sort((a, b) => score(b, g) - score(a, g));
 }
 function pickFor(g, busy, used, prevEq) {
@@ -1374,6 +1448,8 @@ function planFor(slot, factor, busy) {
   if (info.custom && info.custom.length) return buildCustom(info.custom, info.factor * factor, busy);
   return buildPlan(info.groups, info.factor * factor, busy);
 }
+/* 5.0: zu Hause mit Band & Stuhl zuerst diese (sofern die Ausstattung passt) */
+const MINI_HOME = ["chair_squat", "chair_push", "chair_row", "couch_ht", "band_rdl", "bottle_press"];
 const MINI_FILL = ["bridge", "bwsquat", "pushup", "donkey", "deadbug", "lunge_bw", "frog", "sideplank", "superman", "sidelift"];
 /* Mini-Training: harte Grenze von 30 geschätzten Minuten inklusive Aufwärmen und Cool-down.
    Gerechnet wird wie in der Vorschau (estMin: Sätze, Pausen, einseitige Übungen je Seite). Passt es nicht,
@@ -1391,14 +1467,15 @@ function buildMini(groups, day) {
     const c = cands(g, [], used, true)[0];
     if (c) { used.add(c.id); items.push({ g, e: 3, ex: c.id, ideal: c.id, sets: MINI_SETS(), reps: baseReps(c), note: "", why: "", core: true }); }
   });
-  for (const id of MINI_FILL) {
+  for (const id of keepHome() && keepHome().length ? MINI_HOME.concat(MINI_FILL) : MINI_FILL) {
     if (items.length >= 6) break;
-    if (used.has(id) || limited(id)) continue;
+    if (used.has(id) || limited(id) || !EXM[id] || !inStudio(EXM[id])) continue;
     const x = EXM[id]; used.add(id);
     items.push({ g: primary(x), e: 3, ex: id, ideal: id, sets: MINI_SETS(), reps: baseReps(x), note: "", why: "" });
   }
   if (S.backCare) items.forEach((it) => { if (EXM[it.ex].back === "mid") it.sets = 2; });
-  const over = () => miniTotal(groups, items, day) > MINI_BUDGET;
+  const budget = (U.setup && U.setup.keepMin) || MINI_BUDGET;
+  const over = () => miniTotal(groups, items, day) > budget;
   while (items.length > 3 && over()) { const k = items.map((it) => !it.core).lastIndexOf(true); items.splice(k >= 0 ? k : items.length - 1, 1); }
   if (over()) items.forEach((it) => { it.sets = Math.min(it.sets, 2); });
   while (items.length > 3 && over()) items.pop();
@@ -1499,7 +1576,7 @@ function syncWeekDays(W, key) {
     if ((q.late ? 0 : q.wd || 0) === want || (q.late && cur && want && want < today)) return;
     if (cur && want && want < today) { q.wd = 0; q.late = true; } else { q.wd = want; delete q.late; delete q.missedOk; }
   });
-  const merged = W.merged || W.slots.some((q) => q.type === "kraft" && !q.dayId && q.groups);
+  const merged = W.merged || W.slots.some((q) => q.type === "kraft" && !q.dayId && q.groups && !q.keep);
   if (!merged) S.days.forEach((d) => { if (W.slots.some((q) => q.dayId === d.id)) return; const want = d.wd || 0, late = cur && want && want < today; W.slots.push(Object.assign({ id: uid(), type: d.type || "kraft", dayId: d.id, wd: late ? 0 : want }, late ? { late: true } : {})); });
   W.daysSig = sig; return true;
 }
@@ -1587,7 +1664,7 @@ function weekFlags(wk, key) {
 }
 function loadFactor() {
   const wk = thisWeek(); let f = 1; const why = [];
-  if (wk.deload && !wk.skipDeload) { f *= 0.6; why.push(wk.deload === "rpe" ? "Entlastungswoche (zuletzt sehr anstrengend)" : "geplante Entlastungswoche"); }
+  if (wk.deload && !wk.skipDeload) { f *= 0.6; why.push(wk.deload === "rpe" ? "Entlastungswoche (zuletzt sehr anstrengend)" : wk.deload === "man" ? "selbst gestartete Entlastungswoche" : "geplante Entlastungswoche"); }
   if (rampLeft()) { f *= 0.75; why.push(`Wiedereinstieg nach der Pause (noch ${rampLeft()} ${rampLeft() === 1 ? "Tag" : "Tage"})`); }
   else if (wk.comeback) { f *= 0.75; why.push("Wiedereinstieg nach einer Pause"); }
   /* Einstieg: Die ersten zwei Krafteinheiten sind etwas leichter (weniger Muskelkater, sicherer Start). */
@@ -1619,11 +1696,12 @@ function loadBars(key, compact) {
     return `<div class="bar"><span class="bl">${esc(GROUPS[g].n)}</span><div class="bt"><i class="rng" style="left:${(lo / max) * 100}%;width:${((hi - lo) / max) * 100}%"></i><i class="val ${st}" style="width:${Math.min(100, (v / max) * 100)}%"></i></div><span class="bv num">${fmt(v, 0)}</span></div>`;
   }).join("")}</div><p class="small muted">Effektive Sätze pro Muskelgruppe. Der helle Bereich ist der Zielbereich für Muskelaufbau.</p>`;
 }
-function weekBanner() {
+function weekBanner(which) {
   const wk = thisWeek(); const lf = loadFactor(); const parts = [];
-  if (wk.deload && !wk.skipDeload) parts.push(`<div class="card" style="background:var(--lav);gap:6px"><b style="color:var(--lav-ink)">Entlastungswoche</b><span class="small" style="color:var(--lav-ink)">${wk.deload === "rpe" ? "Deine letzten Einheiten waren sehr anstrengend." : "Nach einigen Wochen Training ist eine leichtere Woche dran."} Diese Woche gibt es etwa 40 % weniger Sätze bei gleichen Gewichten. So kann dein Körper aufholen und danach weiter zulegen.</span><button class="small link" style="align-self:flex-start;color:var(--lav-ink)" data-a="skipdeload">Diese Woche doch normal trainieren</button></div>`);
+  if (which === "mood") return !wk.mood && S.sessions.length && !S.simple ? `<div class="card" style="gap:10px"><b>Wie wird deine Woche?</b><div class="seg"><button data-a="mood" data-m="relax">Entspannt</button><button data-a="mood" data-m="normal">Normal</button><button data-a="mood" data-m="stress">Stressig</button></div><span class="small muted">Bei einer stressigen Woche wird das Training etwas leichter. Freiwillig.</span></div>` : "";
+  if (wk.deload && !wk.skipDeload) parts.push(`<div class="card" style="background:var(--lav);gap:6px"><b style="color:var(--lav-ink)">Entlastungswoche</b><span class="small" style="color:var(--lav-ink)">${wk.deload === "rpe" ? "Deine letzten Einheiten waren sehr anstrengend." : wk.deload === "man" ? "Du hast diese Woche als Entlastung gestartet." : "Nach einigen Wochen Training ist eine leichtere Woche dran."} Diese Woche gibt es etwa 40 % weniger Sätze bei gleichen Gewichten. So kann dein Körper aufholen und danach weiter zulegen.</span><button class="small link" style="align-self:flex-start;color:var(--lav-ink)" data-a="skipdeload">Diese Woche doch normal trainieren</button></div>`);
   else if (wk.comeback) parts.push(`<div class="card" style="background:var(--mint);gap:6px"><b style="color:var(--mint-ink)">Willkommen zurück</b><span class="small" style="color:var(--mint-ink)">Nach einer Pause startet diese Woche mit etwas weniger Sätzen. Nächste Woche geht es normal weiter.</span></div>`);
-  if (!wk.mood && S.sessions.length && !S.simple) parts.push(`<div class="card" style="gap:10px"><b>Wie wird deine Woche?</b><div class="seg"><button data-a="mood" data-m="relax">Entspannt</button><button data-a="mood" data-m="normal">Normal</button><button data-a="mood" data-m="stress">Stressig</button></div><span class="small muted">Bei einer stressigen Woche wird das Training etwas leichter. Freiwillig.</span></div>`);
+  if (which !== "info" && !wk.mood && S.sessions.length && !S.simple) parts.push(`<div class="card" style="gap:10px"><b>Wie wird deine Woche?</b><div class="seg"><button data-a="mood" data-m="relax">Entspannt</button><button data-a="mood" data-m="normal">Normal</button><button data-a="mood" data-m="stress">Stressig</button></div><span class="small muted">Bei einer stressigen Woche wird das Training etwas leichter. Freiwillig.</span></div>`);
   return parts.join("");
 }
 function formCard() {
@@ -1922,9 +2000,34 @@ function soundSheet() {
     <div class="card" style="gap:6px;background:var(--butter)"><b style="color:var(--butter-ink)">Nichts zu hören?</b><ul class="tipl small" style="color:var(--butter-ink)"><li>Lautlos-Schalter an der Seite des iPhones prüfen. Bei „lautlos“ bleibt der Gong oft stumm.</li><li>Lautstärke hochdrehen, während der Ton läuft.</li><li>App einmal ganz schließen und neu öffnen.</li></ul></div>
     <button class="btn ghost" data-a="sheetclose">Schließen</button>`;
 }
+/* 5.0 (Ringzeit Teil 73/76): große Einblendungen – 3 · 2 · 1 vor jedem Wechsel, „Los!“ und der nächste Satz. Gut zu sehen,
+   auch wenn die Musik laut ist. Bei „Bewegung reduzieren“ ohne Animation, aber nie weggelassen. */
+const LATE_GONG = 5;
+function bigFx(txt, kind) {
+  try {
+    document.querySelectorAll(".bigfx").forEach((e) => e.remove());
+    const el = document.createElement("div"); el.className = "bigfx k-" + (kind || "count") + (reduced ? " still" : ""); el.setAttribute("aria-hidden", "true");
+    el.textContent = txt; document.body.appendChild(el); setTimeout(() => el.remove(), kind === "count" ? 850 : 1300);
+  } catch (e) {}
+}
+const countFx = (c) => bigFx(String(c), "count");
 function flash() {
   if (reduced) return;
   try { const el = document.createElement("div"); el.className = "flashfx"; document.body.appendChild(el); setTimeout(() => el.remove(), 650); } catch (e) {}
+}
+/* 5.0 (aus Ringzeit Teil 40): „Nach Update suchen“ – fragt den Server am Browser-Speicher vorbei. Eine neue Version lädt
+   sich, übernimmt und die Seite lädt neu; sonst „Du hast die neueste Version.“ Ohne Tipp prüft die App beim Zurückkommen
+   leise (siehe unten) und zeigt „Neue Version ist da“. Deine Daten liegen nicht im App-Speicher – ein Update ändert sie nie. */
+function updCard() {
+  return `<div class="card" style="gap:8px"><h3>App-Version</h3><span class="small muted">Installiert: Version ${S_VERSION}. ${U.updateGo ? "Eine neue Version ist da." : "Neue Versionen kommen von selbst – hier kannst du sofort nachsehen."}</span><button class="btn line sm" style="align-self:flex-start;width:auto" data-a="${U.updateGo ? "updnow" : "updcheck"}" ${U.updBusy ? "disabled" : ""}>${U.updateGo ? "Jetzt laden" : U.updBusy ? "Suche …" : "Nach Update suchen"}</button></div>`;
+}
+async function updCheck() {
+  if (U.updateGo) { U.updateGo(); return; }
+  const sw = typeof navigator !== "undefined" && navigator.serviceWorker; if (!sw || !window.scUpdateCheck) return toast("Hier gibt es keine Updates – öffne die App vom Home-Bildschirm.");
+  if (navigator.onLine === false) return toast("Keine Verbindung – später noch einmal versuchen.");
+  U.updBusy = true; render();
+  try { const r = await window.scUpdateCheck(); U.updBusy = false; render(); toast(r === "new" ? "Neue Version wird geladen …" : r === "none" ? "Du hast die neueste Version." : "Keine Verbindung – später noch einmal versuchen."); }
+  catch (e) { U.updBusy = false; render(); toast("Keine Verbindung – später noch einmal versuchen."); }
 }
 window.scUpdateReady = (go) => {
   U.updateGo = go;
@@ -1933,13 +2036,140 @@ window.scUpdateReady = (go) => {
   el.innerHTML = `<span>Neue Version ist da.</span><button data-a="updnow">Jetzt laden</button>`;
 };
 
+/* ---------------- 5.0: Form halten, Bewegung, Entlastung selbst steuern (aus Ringzeit Teil 128/129) ---------------- */
+/* Form halten: Urlaub, Feiertage, Reise – ein Zeitraum (höchstens zwei Monate) mit 2 oder 3 kurzen Einheiten pro Woche à 20
+   oder 30 Minuten. Die Intensität bleibt, nur der Umfang sinkt. Der normale Plan ruht so lange (nichts gilt als verpasst,
+   die Wochenserie bleibt), danach geht es ohne Wiedereinstieg weiter. */
+const KEEP_WHY = { urlaub: "Urlaub", feiertage: "Feiertage", reise: "Reise", sonst: "Sonstiges" };
+const KEEP_WHERE = { bw: { n: "Zu Hause ohne Geräte", l: "zu Hause ohne Geräte", eq: [] }, band: { n: "Zu Hause mit Band & Stuhl", l: "zu Hause mit Band & Stuhl", eq: ["band", "miniband", "stuhl", "flasche"] }, studio: { n: "Im Studio", l: "im Studio", eq: null } };
+const isoDay = (d) => dayKey(d);
+/* „JJJJ-MM-TT“ als Tagesbeginn in der eigenen Zeitzone (new Date("JJJJ-MM-TT") wäre UTC). */
+const dayStart = (k) => { const [y, m, d] = String(k).split("-").map(Number); return new Date(y, m - 1, d); };
+const keepList = () => (Array.isArray(S.keep) ? S.keep : []);
+const keepNow = (d) => { const k = isoDay(d || new Date()); return keepList().find((p) => p.from <= k && k <= p.to) || null; };
+const keepSoon = () => { const t = isoDay(new Date()), in7 = isoDay(addDays(new Date(), 7)); return keepList().find((p) => p.from > t && p.from <= in7) || null; };
+function keepWeekDone(p) {
+  const mon = mondayOf(new Date()), sun = addDays(mon, 6); const a = isoDay(mon) < p.from ? p.from : isoDay(mon), b = isoDay(sun) > p.to ? p.to : isoDay(sun);
+  return S.sessions.filter((s) => { const k = dayKey(new Date(s.date)); return k >= a && k <= b; }).length;
+}
+const fmtDay = (k) => dayStart(k).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
+function keepCard() {
+  const p = keepNow(); if (!p) return "";
+  const done = keepWeekDone(p); const full = done >= p.n;
+  const mv = movesWeek();
+  return `<div class="card hero" style="gap:10px"><span class="eyebrow">Form halten · ${esc(KEEP_WHY[p.why] || "")} · bis ${fmtDay(p.to)}</span><div class="big">Kurz und <em>knackig</em>.</div>
+    <p class="muted">${p.n} Einheiten pro Woche à ${p.min} Minuten, ${esc(KEEP_WHERE[p.where].l)}. Die Intensität bleibt, nur der Umfang sinkt – so hältst du deine Form. Dein normaler Plan ruht, nichts gilt als verpasst.</p>
+    <div class="row" style="gap:8px;align-items:center">${Array.from({ length: p.n }, (_, i) => `<span class="pearl" style="background:${i < done ? "var(--accent)" : "var(--line)"};width:16px;height:16px"></span>`).join("")}<span class="small muted">${full ? "Diese Woche geschafft – stark!" : `Diese Woche: ${Math.min(done, p.n)} von ${p.n}`}</span></div>
+    ${mv.n ? `<span class="small muted">Dazu ${mv.n}× Bewegung, ${mv.min} Min.</span>` : ""}
+    <button class="btn" data-a="keepgo">Kurze Einheit starten (${p.min} Min)</button>
+    <div class="row" style="gap:16px;flex-wrap:wrap"><button class="small link" data-a="moveopen">+ Bewegung eintragen</button><button class="small link" style="color:var(--muted)" data-a="keepedit" data-k="${p.id}">Ändern</button><button class="small link" style="color:var(--muted)" data-a="keepend" data-k="${p.id}">Beenden</button></div></div>`;
+}
+function keepSheet(id) {
+  const old = keepList().find((p) => p.id === id);
+  const t = new Date(); const xm = t.getMonth() === 11 && t.getDate() >= 10;
+  const F = U.keepF = U.keepF && U.keepF.id === (id || "") ? U.keepF : old ? { ...old } : { id: "", why: xm ? "feiertage" : "urlaub", from: isoDay(t), to: isoDay(xm ? new Date(t.getFullYear() + 1, 0, 1) : addDays(t, 13)), n: 2, min: 20, where: "bw" };
+  const seg = (k, opts) => `<div class="seg">${opts.map(([v, n, sub]) => `<button class="${String(F[k]) === String(v) ? "on" : ""}" data-a="keepf" data-k="${k}" data-v="${v}">${n}${sub ? `<small>${sub}</small>` : ""}</button>`).join("")}</div>`;
+  return `<div class="stack" style="gap:4px"><span class="eyebrow">Form halten</span><h2>Wenig Zeit am <em>Stück</em>?</h2><p class="small muted">Für Urlaub, Feiertage oder eine Reise: Statt des normalen Plans gibt es kurze Einheiten. Danach geht es ohne Wiedereinstieg weiter.</p></div>
+    <div class="stack" style="gap:6px"><b class="small">Anlass</b><div class="chips">${Object.entries(KEEP_WHY).map(([k, n]) => `<button class="chip ${F.why === k ? "on" : ""}" data-a="keepf" data-k="why" data-v="${k}">${n}</button>`).join("")}</div></div>
+    <div class="row" style="gap:10px"><label class="grow stack" style="gap:4px"><span class="small muted">Von</span><input type="date" class="field" data-in="keepfrom" value="${F.from}"></label><label class="grow stack" style="gap:4px"><span class="small muted">Bis</span><input type="date" class="field" data-in="keepto" value="${F.to}"></label></div>
+    <div class="stack" style="gap:6px"><b class="small">Einheiten pro Woche</b>${seg("n", [[2, "2"], [3, "3"]])}</div>
+    <div class="stack" style="gap:6px"><b class="small">Dauer</b>${seg("min", [[20, "20 Min"], [30, "30 Min"]])}</div>
+    <div class="stack" style="gap:6px"><b class="small">Wo?</b><div class="stack">${Object.entries(KEEP_WHERE).map(([k, o]) => `<button class="opt ${F.where === k ? "on" : ""}" data-a="keepf" data-k="where" data-v="${k}"><b>${o.n}</b><span class="small muted">${k === "bw" ? "Nur dein Körpergewicht und eine Matte" : k === "band" ? "Widerstandsband, ein stabiler Stuhl, Wasserflaschen" : "Kurze Einheiten mit den Geräten deines Studios"}</span></button>`).join("")}</div></div>
+    ${U.keepErr ? `<p class="note warn">${esc(U.keepErr)}</p>` : ""}
+    <button class="btn" data-a="keepsave">${old ? "Speichern" : "Zeitraum eintragen"}</button>
+    ${old ? `<button class="btn ghost" data-a="keepdel" data-k="${old.id}">Zeitraum löschen</button>` : ""}
+    <button class="btn ghost" data-a="sheetclose">Abbrechen</button>`;
+}
+function keepSave() {
+  const F = U.keepF; if (!F) return;
+  const ok = (k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && !isNaN(Date.parse(k));
+  if (!ok(F.from) || !ok(F.to) || F.to < F.from) { U.keepErr = "Bitte ein gültiges Von- und Bis-Datum wählen."; return renderSheet(); }
+  if ((Date.parse(F.to) - Date.parse(F.from)) / 864e5 > 62) { U.keepErr = "Höchstens zwei Monate am Stück."; return renderSheet(); }
+  if (keepList().some((p) => p.id !== F.id && p.from <= F.to && F.from <= p.to)) { U.keepErr = "Der Zeitraum überschneidet sich mit einem anderen."; return renderSheet(); }
+  const p = { id: F.id || uid(), why: KEEP_WHY[F.why] ? F.why : "urlaub", from: F.from, to: F.to, n: F.n === 3 ? 3 : 2, min: F.min === 30 ? 30 : 20, where: KEEP_WHERE[F.where] ? F.where : "bw" };
+  S.keep = keepList().filter((q) => q.id !== p.id).concat([p]).sort((a, b) => (a.from < b.from ? -1 : 1)).slice(-8);
+  U.keepF = null; U.keepErr = ""; save(); closeSheet(); render(); toast(keepNow() ? "Form halten läuft – kurz und knackig." : "Zeitraum eingetragen.");
+}
+/* Kurze Einheit: Mini-Training in der gewählten Länge, zu Hause nur mit der dortigen Ausstattung. */
+function keepGo() {
+  const p = keepNow(); if (!p) return;
+  const wk = thisWeek(); const today = wdOf(new Date());
+  const studio = p.where === "studio";
+  let slot = wk.slots.find((s) => s.keep === p.id && s.wd === today && !slotDone(s));
+  if (!slot) {
+    /* Im Studio: eine kurze Krafteinheit mit den Muskelgruppen des nächsten Krafttags; zu Hause ein Mini-Training. */
+    const kd = S.days.find((d) => (d.type || "kraft") === "kraft" && d.groups && d.groups.length);
+    slot = studio ? { id: uid(), type: "kraft", wd: today, keep: p.id, name: "Form halten", groups: kd ? kd.groups.slice() : ["po", "quad", "ruecken", "brust"] } : { id: uid(), type: "mini", wd: today, keep: p.id };
+    wk.slots.push(slot);
+  }
+  save(); startSetup(slot.id, studio ? "kurz" : "mini");
+  if (U.setup) { if (studio) U.setup.minutes = 30; else { U.setup.keepMin = p.min; U.setup.home = KEEP_WHERE[p.where].eq; } render(); }
+}
+const keepHome = () => (S.active && Array.isArray(S.active.home) ? S.active.home : U.setup && Array.isArray(U.setup.home) ? U.setup.home : null);
+/* Ab Mitte Dezember einmal fragen (Vorschlag 24.12.–1.1.); „Nein danke“ gilt für die Saison. */
+function holidayAsk() {
+  const t = new Date(); if (t.getMonth() !== 11 || t.getDate() < 14 || t.getDate() > 27) return "";
+  if (S.keepAsk === t.getFullYear() || keepNow() || keepSoon() || pauseNow()) return "";
+  return `<div class="card" style="gap:8px;background:var(--lav)"><b style="color:var(--lav-ink)">Die Feiertage kommen 🎄</b><span class="small" style="color:var(--lav-ink)">Weniger Zeit, andere Abläufe? Mit „Form halten“ trainierst du kurz und zu Hause – und nichts gilt als verpasst.</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" data-a="keepnew">Zeitraum eintragen</button><button class="btn ghost sm" style="width:auto" data-a="keepno">Nein danke</button></div></div>`;
+}
+/* Bewegung: Spaziergang, Rad, Schwimmen … mit einem Tipp. Zählt fürs Dranbleiben (Woche, Rückblick), nicht als Einheit. */
+const MOVES = { walk: ["🚶", "Spaziergang"], bike: ["🚲", "Radfahren"], swim: ["🏊", "Schwimmen"], hike: ["🥾", "Wandern"], dance: ["💃", "Tanzen"], garden: ["🌱", "Garten & Haushalt"], yoga: ["🧘", "Yoga"], other: ["✨", "Sonstiges"] };
+const moveList = () => (Array.isArray(S.moves) ? S.moves : []);
+function movesWeek(mon) { const a = isoDay(mon || mondayOf(new Date())), b = isoDay(addDays(mon || mondayOf(new Date()), 6)); const ms = moveList().filter((m) => m.d >= a && m.d <= b); return { n: ms.length, min: ms.reduce((x, m) => x + m.min, 0), list: ms }; }
+function moveSheet() {
+  const F = U.moveF = U.moveF || { k: "walk", min: 30, d: isoDay(new Date()) };
+  const y = isoDay(addDays(new Date(), -1));
+  return `<div class="stack" style="gap:4px"><span class="eyebrow">Bewegung eintragen</span><h2>Jede Bewegung <em>zählt</em></h2><p class="small muted">Zählt für deine Woche und den Rückblick – nicht als Trainingseinheit.</p></div>
+    <div class="movegrid">${Object.entries(MOVES).map(([k, [ic, n]]) => `<button class="opt ${F.k === k ? "on" : ""}" data-a="movef" data-k="k" data-v="${k}"><span style="font-size:22px">${ic}</span><b class="small">${n}</b></button>`).join("")}</div>
+    <div class="stack" style="gap:6px"><b class="small">Wie lange?</b><div class="seg">${[15, 30, 45, 60, 90].map((m) => `<button class="${F.min === m ? "on" : ""}" data-a="movef" data-k="min" data-v="${m}">${m}<small>Min</small></button>`).join("")}</div></div>
+    <div class="stack" style="gap:6px"><b class="small">Wann?</b><div class="seg"><button class="${F.d === isoDay(new Date()) ? "on" : ""}" data-a="movef" data-k="d" data-v="${isoDay(new Date())}">Heute</button><button class="${F.d === y ? "on" : ""}" data-a="movef" data-k="d" data-v="${y}">Gestern</button></div></div>
+    <button class="btn" data-a="movesave">Eintragen</button><button class="btn ghost" data-a="sheetclose">Abbrechen</button>`;
+}
+function moveLine(mon) {
+  const w = movesWeek(mon); if (!w.n) return "";
+  return `<div class="movel">${w.list.map((m) => `<span class="chip tag">${MOVES[m.k][0]} ${m.min} Min<button class="mvx" data-a="movedel" data-k="${m.id}" aria-label="${MOVES[m.k][1]} löschen">×</button></span>`).join("")}</div>`;
+}
+/* Entlastungswoche selbst steuern: jetzt starten, beenden (auch die geplante), Rückgängig. Eine selbst gestartete Woche
+   setzt den Zähler neu; beendet man sie wieder, gilt der alte Stand. */
+function deloadCard() {
+  const wk = thisWeek(); const key = weekKey(new Date());
+  const ks = krSessions(); const since = S.lastDeload || "";
+  const weeks = new Set(ks.filter((s) => weekKey(new Date(s.date)) > since && weekKey(new Date(s.date)) < key).map((s) => weekKey(new Date(s.date)))).size;
+  const why = { plan: "geplant nach einigen Trainingswochen", rpe: "weil die letzten Einheiten sehr hart waren", man: "von dir gestartet" };
+  let body;
+  if (wk.deload && !wk.skipDeload) body = `<p class="small">Diese Woche ist Entlastung (${why[wk.deload] || "geplant"}): etwa 40 % weniger Sätze bei gleichen Gewichten.</p><button class="btn line sm" style="align-self:flex-start;width:auto" data-a="deloadend">Entlastung beenden</button>`;
+  else if (wk.deload && wk.skipDeload) body = `<p class="small">Die Entlastung dieser Woche hast du beendet – du trainierst normal.</p><button class="btn line sm" style="align-self:flex-start;width:auto" data-a="deloadundo">Rückgängig</button>`;
+  else body = `<p class="small muted">Die nächste geplante Entlastung kommt nach etwa ${Math.max(1, 7 - weeks)} ${7 - weeks === 1 ? "weiteren Trainingswoche" : "weiteren Trainingswochen"} – oder früher, wenn die Einheiten sehr hart werden.</p>${pauseNow() || wk.comeback ? "" : `<button class="btn line sm" style="align-self:flex-start;width:auto" data-a="deloadstart">Entlastungswoche jetzt starten</button>`}`;
+  return `<div class="card" style="gap:8px"><h3>Entlastungswoche</h3>${body}</div>`;
+}
+function deloadAct(a) {
+  const wk = thisWeek(); const key = weekKey(new Date());
+  if (a === "deloadstart") { wk.prevLast = S.lastDeload || ""; wk.deload = "man"; wk.skipDeload = false; S.lastDeload = key; toast("Entlastungswoche gestartet"); }
+  if (a === "deloadend") { if (wk.deload === "man") { S.lastDeload = wk.prevLast || undefined; if (!S.lastDeload) delete S.lastDeload; delete wk.deload; delete wk.prevLast; } else wk.skipDeload = true; toast("Diese Woche normal"); }
+  if (a === "deloadundo") { wk.skipDeload = false; toast("Entlastung wieder an"); }
+  save(); render();
+}
+/* ---------------- 5.0: Ruhigere Startseite (aus Ringzeit Teil 60/130) ----------------
+   Oben stehen die Einheit und höchstens zwei Hinweise nach Wichtigkeit, der Rest gefaltet unter „Weitere Hinweise“.
+   Die meisten Hinweise lassen sich mit × dauerhaft ausblenden; Profil → Darstellung → „Hinweise & Extras“ holt sie zurück. */
+const HINTS = { holiday: "Feiertage & Form halten", backup: "Backup-Erinnerung", check: "6-Wochen-Check", focus: "Fokus-Block-Karte", mood: "Wochenfrage (entspannt, stressig)", year: "Jahresrückblick auf der Startseite", start: "Erste Schritte", install: "Auf den Home-Bildschirm legen", msg: "Botschaften", birthday: "Geburtstagsgruß" };
+const hintOn = (k) => !(S.hide && S.hide[k]);
+function hintStack(list) {
+  const items = list.filter(([k, html]) => html && (!HINTS[k] || hintOn(k))).map(([k, html]) => HINTS[k] ? `<div class="hintw">${html}<button class="hintx" data-a="hidehint" data-k="${k}" aria-label="Hinweis „${esc(HINTS[k])}“ ausblenden">×</button></div>` : html);
+  if (items.length <= 2) return items.join("");
+  return items.slice(0, 2).join("") + `<details class="morehints" ${U.moreHints ? "open" : ""}><summary data-a="morehints">Weitere Hinweise (${items.length - 2})</summary><div class="stack">${items.slice(2).join("")}</div></details>`;
+}
+function hintsPanel() {
+  return `<div class="card" style="gap:8px"><h3>Hinweise &amp; Extras</h3><p class="small muted">Was auf der Startseite erscheinen darf. Ausgeblendetes kannst du hier wieder einschalten.</p>${Object.entries(HINTS).map(([k, n]) => `<div class="row between"><span>${n}</span><button class="toggle ${hintOn(k) ? "on" : ""}" data-a="hinton" data-k="${k}" role="switch" aria-checked="${hintOn(k)}" aria-label="${n}"></button></div>`).join("")}</div>`;
+}
+
 /* ---------------- Pausen, Verpasstes, Nachbartage, Fokus-Blöcke, Fortschritts-Check, Auszug ---------------- */
 const PAUSE_WHY = { ill: ["Krank", "Gute Besserung!"], inj: ["Verletzt", "Gute Besserung! Kläre mit Ärztin oder Arzt, wann es wieder losgehen kann."], vac: ["Urlaub", "Schönen Urlaub!"] };
 const pauseNow = () => !!(S.pause && !S.pause.to);
 /* Wochen, die (teilweise) in einer Pause lagen, unterbrechen die Serie nicht. */
 function pausedWeeks() {
   const out = new Set();
-  (S.pauses || []).concat(S.pause ? [S.pause] : [], S.calms || [], S.calm ? [S.calm] : []).forEach((p) => {
+  (S.pauses || []).concat(S.pause ? [S.pause] : [], S.calms || [], S.calm ? [S.calm] : [], keepList().filter((p) => p.from <= isoDay(new Date())).map((p) => ({ from: dayStart(p.from).toISOString(), to: p.to < isoDay(new Date()) ? dayStart(p.to).toISOString() : null }))).forEach((p) => {
     const a = new Date(p.from); const b = p.to ? new Date(p.to) : new Date();
     for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) out.add(weekKey(d));
   });
@@ -1971,7 +2201,7 @@ function pauseSheet() {
 }
 /* Verpasste Einheiten dieser Woche: Nachholen oder Auslassen (mit Rückgängig). */
 function missedSlots() {
-  if (pauseNow() || calmNow()) return [];
+  if (pauseNow() || calmNow() || keepNow()) return [];
   const wk = thisWeek(); const today = wdOf(new Date());
   return wk.slots.filter((s) => s.wd && s.wd < today && !slotDone(s) && !s.skipped && !s.missedOk && !(S.since && dayKey(addDays(mondayOf(new Date()), s.wd - 1)) < S.since));
 }
@@ -2113,6 +2343,50 @@ function progressInfo(item) {
   return { kind: "w", from: bw, w: nw, t: `${base} Vorschlag: heute ${fmt(nw)} statt ${fmt(bw)} kg${x.eq.includes("kh") ? " (nächstschwerere Hantel)" : x.eq.includes("kb") ? " (nächste Kettlebell)" : ""}.` };
 }
 const progressHint = (item) => (progressInfo(item) || {}).t || "";
+/* ---- 5.0: Stufen für Körpergewicht (aus Ringzeit Teil 120/146) ----
+   Liegestütz, Kniebeuge und Brücke in Stufen. An jeder Übung einer Stufe: „Leichter“ / „Schwerer“. Die gewählte Stufe merkt
+   sich die App (S.ladder) und plant sie künftig ein. Zweimal hintereinander alle Sätze bis zum oberen Ziel → Vorschlag der
+   nächsten Stufe. Nicht verfügbare Stufen (Gerät fehlt, Einschränkung) werden übersprungen. */
+const LADDERS = {
+  push: { n: "Liegestütz", ids: ["wall_push", "chair_push", "pushup_incline", "pushup"] },
+  squat: { n: "Kniebeuge", ids: ["chair_squat", "bwsquat", "lunge_bw", "chair_split"] },
+  bridge: { n: "Brücke", ids: ["bridge", "couch_ht", "ht_single"] },
+};
+const ladderKey = (id) => Object.keys(LADDERS).find((k) => LADDERS[k].ids.includes(id)) || "";
+const ladderOk = (id) => !!EXM[id] && inStudio(EXM[id]) && !limited(id) && !EXM[id].hidden;
+function ladderNav(id) {
+  const k = ladderKey(id); if (!k) return null;
+  const L = LADDERS[k].ids; const i = L.indexOf(id);
+  const down = L.slice(0, i).reverse().find(ladderOk) || null, up = L.slice(i + 1).find(ladderOk) || null;
+  return down || up ? { k, down, up, step: L.filter(ladderOk).indexOf(id) + 1, of: L.filter(ladderOk).length } : null;
+}
+/* Zweimal hintereinander alle Arbeitssätze bis zum oberen Ziel (Wdh. bzw. Sekunden). */
+function topTwice(id) {
+  const hits = [];
+  for (let i = S.sessions.length - 1; i >= 0 && hits.length < 2; i--) {
+    const it = (S.sessions[i].items || []).find((x) => x.ex === id && (x.log || []).some((q) => q.done && !q.warm)); if (!it) continue;
+    const top = Array.isArray(it.reps) ? num(it.reps[1]) : null; const done = it.log.filter((q) => q.done && !q.warm);
+    hits.push(!!top && done.length >= 2 && done.every((q) => (num(q.r) || 0) >= top));
+  }
+  return hits.length === 2 && hits.every(Boolean);
+}
+function ladderLine(it) {
+  const nav = ladderNav(it.ex); if (!nav) return "";
+  const ready = nav.up && topTwice(it.ex);
+  return `<div class="ladder ${ready ? "ready" : ""}"><span class="small muted">${esc(LADDERS[nav.k].n)} · Stufe ${nav.step} von ${nav.of}</span>${ready ? `<span class="small"><b>Zweimal das Ziel geschafft – bereit für „${esc(EXM[nav.up].n)}“?</b></span>` : ""}<div class="row" style="gap:8px;flex-wrap:wrap">${nav.down ? `<button class="btn ghost sm" style="width:auto" data-a="ladder" data-x="${nav.down}">‹ Leichter</button>` : ""}${nav.up ? `<button class="btn ${ready ? "" : "ghost"} sm" style="width:auto" data-a="ladder" data-x="${nav.up}">Schwerer ›</button>` : ""}</div></div>`;
+}
+function ladderSwap(xid) {
+  const A = S.active; const st = curStep(); if (!A || !st || st.k !== "item" || !ladderOk(xid)) return;
+  const k = ladderKey(xid); swapTo(st.id, xid, true);
+  const ni = itemById(curStep().id); if (ni) { ni.ideal = xid; ni.note = ""; ni.why = ni.why && /zählt|zählen/.test(ni.why) ? ni.why : ""; }
+  S.ladder = Object.assign({}, S.ladder, { [k]: xid }); save(); render(); toast(`Ab jetzt: ${EXM[xid].n}`);
+}
+/* Geplante Übungen auf die gewählte Stufe setzen (wenn verfügbar). */
+function applyLadder(items) {
+  const L = S.ladder || {}; const used = new Set(items.map((i) => i.ex));
+  items.forEach((it) => { const k = ladderKey(it.ex); const to = k && L[k]; if (to && to !== it.ex && ladderOk(to) && !used.has(to)) { used.delete(it.ex); used.add(to); it.ex = to; it.ideal = to; it.reps = baseReps(EXM[to]); } });
+  return items;
+}
 function progCard(it) {
   const P = it.prog; if (!P || P.off || P.used || S.active.type === "mini" || doneWork(it).length) return "";
   return `<div class="card" style="gap:8px;background:var(--mint)"><b style="color:var(--mint-ink)">📈 Zeit für den nächsten Schritt?</b><span class="small" style="color:var(--mint-ink)">${esc(P.t)}</span>
@@ -2166,7 +2440,7 @@ function solve(p, front) {
   const t = (p.t * Math.PI) / 180; const u = [Math.sin(t), -Math.cos(t)]; const pr = [Math.cos(t), Math.sin(t)];
   const hip = p.hip; const neck = [hip[0] + u[0] * LEN.torso, hip[1] + u[1] * LEN.torso];
   const head = [neck[0] + u[0] * 10.5, neck[1] + u[1] * 10.5];
-  const sw = p.sw || 0, hw = p.hw || 0;
+  const sw = (p.sw || 0) * FIGW.sh, hw = (p.hw || 0) * FIGW.hp;
   const sh1 = [neck[0] + pr[0] * sw, neck[1] + pr[1] * sw], sh2 = [neck[0] - pr[0] * sw, neck[1] - pr[1] * sw];
   const hp1 = [hip[0] + pr[0] * hw, hip[1] + pr[1] * hw], hp2 = [hip[0] - pr[0] * hw, hip[1] - pr[1] * hw];
   const kp1 = p.kp1 || p.kp || [1, 0], kp2 = p.kp2 || p.kp || (front ? [-1, 0] : [1, 0]);
@@ -2213,7 +2487,7 @@ function buildFig(svg, ex, g) {
   ["leg1a", "leg1b", "foot1"].forEach((n) => (s += `<line data-r="${n}" class="${cls(n, "b1")}"/>`));
   if (hl === "hip") s += `<circle data-r="glute" r="5" class="hic"/>`;
   const hst = (S.hair && S.hair.style) || "zopf"; const hat = (season() || {}).hat;
-  s += `<circle data-r="head" r="6.6" class="hd"/>` + (!front && hst === "zopf" ? `<path data-r="pony" class="pony"/>` : "") + `<g data-r="hair">${hat && hst === "cap" ? "" : hairSVG(hst, front)}${hat ? hatSVG(hat) : ""}</g>`;
+  s += `<circle data-r="head" r="6.6" class="hd"/>` + (!front && hst === "zopf" ? `<path data-r="pony" class="pony"/>` : "") + `<g data-r="hair">${hat && hst === "cap" ? "" : hairSVG(hst, front)}${S.fig && S.fig.beard ? beardSVG(front) : ""}${hat ? hatSVG(hat) : ""}</g>`;
   ["arm1a", "arm1b"].forEach((n) => (s += `<line data-r="${n}" class="${cls(n, "b1")}"/>`));
   if (hl === "shoulder") s += `<circle data-r="shd" r="4.4" class="hic"/>` + (front ? `<circle data-r="shd2" r="4.4" class="hic"/>` : "");
   dyn.forEach((p) => {
@@ -2262,6 +2536,29 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => e
 /* Frisuren: Koordinaten am Kopf (x = Blickrichtung bzw. seitlich, y = nach unten), Kopfradius 6,6. */
 const HAIRS = [["zopf", "Zopf"], ["dutt", "Dutt"], ["kurz", "Kurz"], ["lang", "Lang offen"], ["cap", "Cap"], ["ohne", "Ohne"]];
 const HAIRCOL = [["", "Wie Figur"], ["#4A2E22", "Dunkelbraun"], ["#8A5A3B", "Hellbraun"], ["#1E1A20", "Schwarz"], ["#E2B65E", "Blond"], ["#B4472A", "Rot"], ["#A9A3A8", "Grau"], ["#FF6FAE", "Pink"], ["#8E6BE8", "Lila"]];
+/* 5.0: Figur nach Wunsch – Statur, Geschlecht, Hautfarbe, Bart. Statur ändert die Strichstärken (Arme, Beine, Oberkörper),
+   Geschlecht die Schulter- und Hüftbreite in der Vorderansicht und die vorgeschlagene Frisur. Alles nur Darstellung. */
+const BUILDS = { schlank: { n: "Schlank", limb: 3.9, top: 4.8, leg: 4.3 }, mittel: { n: "Mittel", limb: 4.6, top: 5.6, leg: 5 }, kraeftig: { n: "Kräftig", limb: 5.8, top: 8.4, leg: 6.9 }, rund: { n: "Sehr kräftig", limb: 6.9, top: 11.5, leg: 8.4 } };
+const SEXES = { w: { n: "Frau", sh: 1, hp: 1.12, hair: "zopf" }, m: { n: "Mann", sh: 1.2, hp: 0.95, hair: "kurz" }, d: { n: "Divers", sh: 1.08, hp: 1.04, hair: "kurz" } };
+const SKINS = [["", "Wie die App"], ["#F5D6C6", "Sehr hell"], ["#EBBE9F", "Hell"], ["#D59E78", "Mittel"], ["#B57B52", "Gebräunt"], ["#8A5636", "Dunkel"], ["#5C3824", "Sehr dunkel"]];
+const FIGW = { sh: 1, hp: 1 };
+function applyFigure() {
+  const f = S.fig || {}; const b = BUILDS[f.body] || BUILDS.mittel; const x = SEXES[f.sex] || SEXES.w; const r = document.documentElement;
+  FIGW.sh = x.sh; FIGW.hp = x.hp;
+  r.style.setProperty("--limbw", b.limb); r.style.setProperty("--topw", b.top); r.style.setProperty("--legw", b.leg);
+  if (f.skin) { r.style.setProperty("--skin", f.skin); r.dataset.skin = "1"; } else { r.style.removeProperty("--skin"); delete r.dataset.skin; }
+}
+function beardSVG(front) {
+  return front ? `<path class="beard" d="M-5.6 1.6 Q-5.4 6.9 0 7.2 Q5.4 6.9 5.6 1.6 Q3.6 4.2 0 4.3 Q-3.6 4.2 -5.6 1.6 Z"/>`
+    : `<path class="beard" d="M6.4 1.2 Q6 6.4 1 7 Q-1.8 6.8 -2.6 4.6 Q0.6 5.2 3 3.2 Q4.8 2.2 6.4 1.2 Z"/>`;
+}
+function figPicker() {
+  const f = S.fig || {}; const body = f.body || "mittel", sex = f.sex || "w", skin = f.skin || "";
+  return `<div class="stack" style="gap:6px"><span class="small muted">Statur</span><div class="seg">${Object.entries(BUILDS).map(([k, o]) => `<button class="${body === k ? "on" : ""}" data-a="figbody" data-k="${k}" aria-pressed="${body === k}">${o.n}</button>`).join("")}</div></div>
+    <div class="stack" style="gap:6px"><span class="small muted">Geschlecht der Figur</span><div class="seg">${Object.entries(SEXES).map(([k, o]) => `<button class="${sex === k ? "on" : ""}" data-a="figsex" data-k="${k}" aria-pressed="${sex === k}">${o.n}</button>`).join("")}</div></div>
+    <div class="stack" style="gap:6px"><span class="small muted">Hautfarbe</span><div class="swatches">${SKINS.map(([c, n]) => `<button class="sw ${skin === c ? "on" : ""}" style="background:${c || "var(--fig)"}" data-a="figskin" data-c="${c}" aria-label="${n}" aria-pressed="${skin === c}" title="${n}"></button>`).join("")}</div></div>
+    <div class="row between"><span class="small muted">Bart</span><button class="toggle ${f.beard ? "on" : ""}" data-a="figbeard" role="switch" aria-checked="${!!f.beard}" aria-label="Bart"></button></div>`;
+}
 function hairSVG(st, front) {
   if (st === "ohne") return "";
   if (st === "cap") return front ? `<path class="hcap" d="M-7 -0.5 A7 7 0 0 1 7 -0.5 Z"/><path class="hcapb" d="M-8.2 -0.3 L8.2 -0.3"/>`
@@ -2709,6 +3006,7 @@ function vHome() {
   let hero = "";
   if (pauseNow()) hero = pauseCard();
   else if (calmNow() && !S.active) hero = calmCard();
+  else if (keepNow() && !S.active) hero = keepCard();
   else if (S.active) {
     hero = `<div class="card hero"><span class="eyebrow">Läuft gerade</span><div class="big">${esc(S.active.name)}</div><button class="btn" data-a="resume">Weiter trainieren</button></div>`;
   } else if (nx) {
@@ -2747,23 +3045,18 @@ function vHome() {
     ${!storageOK ? `<div class="card" style="background:var(--warn-soft);color:var(--warn)">Dieser Browser speichert gerade nichts. Öffne die App direkt in Safari, damit deine Daten bleiben.</div>` : ""}
     ${studioPicker()}
     ${repairCard()}
-    ${birthdayCard()}
-    ${msgHome()}
+    ${hintOn("birthday") ? birthdayCard() : ""}
     ${limitAskCard()}
-    ${yearCard()}
     ${hero}
-    ${missedCard()}
-    ${startCard()}
-    ${focusCard()}
-    ${checkCard()}
-    ${pauseNow() ? "" : weekBanner()}
-    ${installCard()}
-    ${backupCard()}
+    ${hintStack([["missed", missedCard()], ["load", pauseNow() ? "" : weekBanner("info")], ["holiday", holidayAsk()], ["backup", backupCard()], ["check", checkCard()], ["focus", focusCard()], ["msg", msgHome()], ["year", yearCard()], ["mood", pauseNow() ? "" : weekBanner("mood")], ["start", startCard()], ["install", installCard()]])}
     ${weekNavigation()}<span class="muted small num">${kDone} von ${krafts.length} Krafteinheiten</span>
     <div class="list week">${rows.join("")}</div>
     <p class="small muted">${isCurrentWeek ? "Tippe eine Einheit an, um sie zu starten oder auf einen anderen Tag zu schieben." : mon > mondayOf(new Date()) ? "Plane diese Woche mit + oder verschiebe ihre Einheiten. Trainiert wird in der aktuellen Woche." : "Vergangene Woche: Gespeicherte Trainings kannst du im Verlauf ansehen und bearbeiten."}</p>
     ${mon >= mondayOf(new Date()) && openK >= 2 ? `<button class="link" style="text-align:left" data-a="less">${isCurrentWeek ? "Weniger Zeit diese Woche? " : ""}Einheiten zusammenlegen</button>` : ""}
+    ${isCurrentWeek ? moveLine(mon) : ""}
+    ${isCurrentWeek ? `<button class="link" style="text-align:left" data-a="moveopen">🚶 Bewegung eintragen – Spaziergang, Rad, Schwimmen …</button>` : ""}
     <button class="link" style="text-align:left" data-a="breathe">🌬️ Kurz durchatmen – geführte Atemübung</button>
+    ${keepNow() || pauseNow() ? "" : `<button class="link" style="text-align:left;color:var(--muted)" data-a="keepnew">Urlaub oder Feiertage? Form halten mit kurzen Einheiten</button>`}
     ${pauseNow() || calmNow() ? "" : `<button class="link" style="text-align:left;color:var(--muted)" data-a="pauseopen">Krank, im Urlaub oder alles zu viel? Pause oder ruhige Phase</button>`}
     ${reviewCard(false)}
     ${S.simple ? "" : lastSessionCard()}
@@ -2771,7 +3064,7 @@ function vHome() {
 }
 function unitBtn(s) {
   const info = slotInfo(s); const done = slotDone(s);
-  const label = s.type === "kraft" ? info.name : TYPES[s.type].n;
+  const label = s.keep ? "Form halten" : s.type === "kraft" ? info.name : TYPES[s.type].n;
   return `<button class="unit ${s.type} ${done ? "done" : ""} ${s.skipped ? "skip" : ""}" data-a="slot" data-s="${s.id}">${done ? `<span class="ck">✓</span>` : ""}${esc(label)}</button>`;
 }
 const PWA = window.SC_PWA || null;
@@ -2817,8 +3110,8 @@ function startSetup(slotId, mode) {
 }
 function setupRawItems() {
   const wk = thisWeek(); const slot = wk.slots.find((s) => s.id === U.setup.slotId); const info = slotInfo(slot);
-  if (U.setup.mode === "mini") return buildMini(info.groups, U.setup.day);
-  return planFor(slot, (U.setup.mode === "kurz" ? 0.65 : 1) * loadFactor().f, U.setup.busy);
+  if (U.setup.mode === "mini") return applyLadder(buildMini(info.groups, U.setup.day));
+  return applyLadder(planFor(slot, (U.setup.mode === "kurz" ? 0.65 : 1) * loadFactor().f, U.setup.busy));
 }
 function setupItems() { const raw = setupRawItems(); return U.setup.mode === "mini" ? raw : setupTimePlan(raw).items; }
 function vSetup() {
@@ -2843,7 +3136,7 @@ function vSetup() {
   }).join("");
   return `<div class="wrap">
     <button class="link" style="text-align:left" data-a="tab" data-v="home">‹ Woche</button>
-    <div class="stack" style="gap:6px"><span class="eyebrow">${mini ? "Mini-Training · nur Körpergewicht" : info.custom ? "Dein eigener Plan" : "Training vorbereiten"}</span><h1>${esc(mini ? "Mini-Training" : info.name)}</h1>${info.groups.length ? `<div class="chips">${info.groups.map(chipG).join("")}</div>` : ""}</div>
+    <div class="stack" style="gap:6px"><span class="eyebrow">${mini && U.setup.keepMin ? (U.setup.home && U.setup.home.length ? "Form halten · zu Hause mit Band & Stuhl" : "Form halten · zu Hause") : mini ? "Mini-Training · nur Körpergewicht" : info.custom ? "Dein eigener Plan" : "Training vorbereiten"}</span><h1>${esc(mini ? "Mini-Training" : info.name)}</h1>${info.groups.length ? `<div class="chips">${info.groups.map(chipG).join("")}</div>` : ""}</div>
     ${slot.type === "kraft" ? `<div class="seg" role="group" aria-label="Umfang">
       <button class="${U.setup.mode === "normal" ? "on" : ""}" data-a="mode" data-m="normal">Normal<small>volles Volumen</small></button>
       <button class="${U.setup.mode === "kurz" ? "on" : ""}" data-a="mode" data-m="kurz">Kurz<small>≈ ⅔ Volumen</small></button>
@@ -2851,7 +3144,7 @@ function vSetup() {
     </div>` : ""}
     ${studioPicker()}
     ${mini ? "" : timeBudgetCard()}
-    ${mini ? `<div class="card" style="background:var(--warn-soft)"><p style="color:var(--warn)"><b>Für Tage mit wenig Energie.</b> Nur Körpergewicht, ${(() => { const r = [...new Set(items.map((i) => i.sets))].sort(); return r.length > 1 ? r.join("–") : r[0] || 2; })()} Runden je Übung, ${fmtRest(miniRest())} Pause. Geplant sind ca. ${total} Minuten inklusive Aufwärmen und Cool-down. Hör auf deinen Körper und lass 2–3 Wiederholungen im Tank.</p></div>` : `
+    ${mini ? `<div class="card" style="background:var(--warn-soft)"><p style="color:var(--warn)">${U.setup.keepMin ? `<b>Kurz und knackig.</b> ${U.setup.home && U.setup.home.length ? "Mit dem, was du zu Hause hast" : "Nur Körpergewicht"}, ` : `<b>Für Tage mit wenig Energie.</b> Nur Körpergewicht, `}${(() => { const r = [...new Set(items.map((i) => i.sets))].sort(); return r.length > 1 ? r.join("–") : r[0] || 2; })()} Runden je Übung, ${fmtRest(miniRest())} Pause. Geplant sind ca. ${total} Minuten inklusive Aufwärmen und Cool-down. Hör auf deinen Körper und lass 2–3 Wiederholungen im Tank.</p></div>` : `
     <div class="card" style="background:var(--calm-soft)"><p style="color:var(--calm)"><b>Im Studio fragt die App bei jeder Übung, ob das Gerät frei ist.</b> Ist es besetzt, bekommst du sofort eine Ausweichübung mit passend umgerechneten Sätzen und Wiederholungen.</p></div>`}
     ${slot.type === "kraft" && !mini && !krSessions().length ? `<div class="card" style="gap:8px;background:var(--mint)"><b style="color:var(--mint-ink)">Dein erstes Training 🌱</b><ul class="tipl small" style="color:var(--mint-ink)"><li>Lieber zu leicht als zu schwer. Der erste Satz jeder Übung ist ein Testsatz – danach passt die App an.</li><li>Erstes Mal an einem Gerät? Die App zeigt dir, wie du es einstellst.</li><li>Die ersten zwei Einheiten sind etwas kürzer, damit der Muskelkater klein bleibt.</li></ul></div>` : ""}
     ${slot.type === "kraft" && !mini && !S.simple ? formCard() : ""}
@@ -3059,12 +3352,12 @@ function setDone() {
   restTone();
   S.flags.firstSet = true; save(); render();
 }
-function restEnd() {
-  const A = S.active; gong(); if (U.sheet && U.sheet.isRead) U.sheet = null;
+function restEnd(late) {
+  const A = S.active; if (!late) gong(); if (U.sheet && U.sheet.isRead) U.sheet = null;
   if (A.restNext === "set") { const it = itemById(curStep().id); const j = it.log.findIndex((s) => !s.done); const s = it.log[j]; const nw = workSets(it).indexOf(s);
     const last = !s.warm && nw === workSets(it).length - 1;
-    const txt = warmAskNow(it) ? "Noch ein Aufwärmsatz?" : s.warm ? "Weiter: Aufwärmsatz" : `${last ? "Letzter Satz" : "Weiter: Satz " + (nw + 1)}${s.w && !isBW(EXM[it.ex]) ? ", " + s.w.replace(",", " Komma ") + " Kilo" : ""}`;
-    setTimeout(() => say(txt), 1100);
+    const txt = warmAskNow(it) ? "Noch ein Aufwärmsatz?" : s.warm ? "Weiter: Aufwärmsatz" : `${last ? "Letzter Satz" : "Weiter: Satz " + (nw + 1)}${s.w && !isBW(EXM[it.ex]) ? ", " + s.w.replace(".", ",").replace(",", " Komma ") + " Kilo" : ""}`;
+    if (!late) { setTimeout(() => say(txt), 1100); bigFx(s.warm ? "Aufwärmsatz" : last ? "Letzter Satz" : `Satz ${nw + 1}`, "go"); }
     A.ph = "sets"; save(); render(); flash(); }
   else advance();
 }
@@ -3143,11 +3436,77 @@ function startTrain() {
   const groups = info.groups.length ? info.groups : [...new Set(items.map((i) => i.g))];
   const fin = !mini && fatFocus() && U.setup.fin !== false;
   const steps = [...(warm ? buildWarm(groups, mode, U.setup.day || S.dayType) : []), ...items.map((it) => ({ k: "item", id: it.id })), ...(fin ? [{ k: "cardio", sec: FIN_SEC, sect: "fin" }] : []), ...(cool ? buildCool(groups) : [])];
-  S.active = { studioId: S.studioId, studioName: studioName(), timeBudget: U.setup.minutes || null, id: uid(), slotId: slot.id, type: mini ? "mini" : "kraft", name: mini ? "Mini-Training" : info.name + (mode === "kurz" ? " (kurz)" : ""), groups, start: Date.now(), busyAt: {}, items, steps, pos: 0, ph: "", msg: "" };
+  S.active = { home: Array.isArray(U.setup.home) ? U.setup.home.slice() : undefined, studioId: S.studioId, studioName: studioName(), timeBudget: U.setup.minutes || null, id: uid(), slotId: slot.id, type: mini ? "mini" : "kraft", name: mini ? "Mini-Training" : info.name + (mode === "kurz" ? " (kurz)" : ""), groups, start: Date.now(), busyAt: {}, items, steps, pos: 0, ph: "", msg: "" };
   wakeLock(); audioSetup(); U.view = "train"; goStep(0);
+}
+/* ---- 5.0: Stoppuhr für Halteübungen (aus Ringzeit Teil 91, 96, 107) ----
+   Unterarmstütz, Seitstütz, Wandsitzen & Co. zählen von 0 hoch. Beim Ziel kommt ein Doppelton und die Uhr läuft weiter, bis
+   „Stopp“ – eingetragen wird die wirklich gehaltene Zeit. Seitstütz und andere Übungen „je Seite“: links → 10 s Seitenwechsel
+   → rechts; es zählt die schwächere Seite (beide stehen im Satz). Läuft die Uhr ohne Stopp bis zur Obergrenze (3 × Ziel,
+   2–5 Min.), wird nichts eingetragen: Die Zeit trägt man dann selbst ein. Eintippen geht weiterhin immer. */
+const HOLD_SWITCH = 10;
+const holdEx = (x) => !!x && x.cat === "kraft" && x.unit === "s";
+const holdCap = (goal) => Math.min(300, Math.max(120, 3 * goal));
+function holdSane(h) {
+  if (!h || typeof h !== "object") return false;
+  const okT = (v) => v == null || (Number.isFinite(v) && v > 0);
+  if (!okT(h.t0) || !okT(h.sw) || !["", "links", "rechts"].includes(h.side) || !Number.isFinite(h.goal) || h.goal < 1 || h.goal > 3600) return false;
+  h.got = objOf(h.got); Object.keys(h.got).forEach((k) => { if (!["links", "rechts"].includes(k) || !Number.isFinite(h.got[k])) delete h.got[k]; });
+  return true;
+}
+const holdSecs = (h) => (h && h.t0 ? Math.max(0, Math.floor((Date.now() - h.t0) / 1000)) : 0);
+function holdCard(it, s, target) {
+  const A = S.active; const h = A.hold; const x = EXM[it.ex]; const goal = num(target) || it.reps[0];
+  const sw = h && h.sw ? Math.max(0, Math.ceil((h.sw - Date.now()) / 1000)) : 0;
+  const t = h ? holdSecs(h) : 0;
+  const sideTxt = x.side ? (h ? (h.side === "rechts" ? "Rechte Seite" : "Linke Seite") : "Erst links, dann rechts") : "";
+  const got = h && h.got && h.got.links != null ? `<span class="small muted">Links: ${fmtClock(h.got.links)}</span>` : "";
+  return `<div class="holdw ${h && t >= goal ? "hit" : ""}" aria-live="off"><span class="eyebrow">${sw ? "Seitenwechsel" : h ? "Halten" : "Stoppuhr"}${sideTxt && !sw ? " · " + sideTxt : ""}</span><b id="hw" class="num">${sw ? sw : fmtClock(t)}</b><span class="small muted" id="hg">Ziel ${fmtClock(goal)}${h && t >= goal ? " ✓ – weiter, so lange es sauber geht" : ""}</span>${got}</div>`;
+}
+function holdBar() {
+  const A = S.active; const h = A.hold;
+  if (!h) return `<button class="btn big" data-a="holdgo">▶ Halten starten</button><button class="btn line" style="width:auto" data-a="setdone" aria-label="Satz mit selbst eingetragener Zeit abschließen">✓ Fertig</button>`;
+  if (h.sw) return `<button class="btn ghost" data-a="holdcancel">Abbrechen</button>`;
+  return `<button class="btn big" data-a="holdstop">■ Stopp · Zeit eintragen</button>`;
+}
+function holdGo() {
+  const A = S.active; const it = itemById(curStep().id); const x = EXM[it.ex]; const s = it.log.find((q) => !q.done); if (!s) return;
+  unlockAudio();
+  A.hold = { t0: Date.now(), side: x.side ? "links" : "", got: {}, goal: num(s.r) || it.reps[0], hit: false };
+  gong(); say(x.side ? "Halten, links" : "Halten"); save(); render();
+}
+function holdTick() {
+  const A = S.active; const h = A.hold; const it = itemById(curStep().id); if (!it) { A.hold = null; return; }
+  if (h.sw) {
+    const left = (h.sw - Date.now()) / 1000; const c = Math.ceil(left);
+    const el = document.getElementById("hw"); if (el) el.textContent = Math.max(0, c);
+    if (left > 0 && left <= 3 && h.cd !== c) { h.cd = c; countFx(c); if (left > c - 0.9) beep(1046); }
+    if (left <= 0) { const late = -left > LATE_GONG; h.sw = null; h.t0 = Date.now(); h.hit = false; h.cd = 0; if (!late) { gong(); bigFx("Los!", "go"); say("Halten, rechts"); } save(); render(); }
+    return;
+  }
+  const t = holdSecs(h);
+  const el = document.getElementById("hw"); if (el) el.textContent = fmtClock(t);
+  if (!h.hit && t >= h.goal) {
+    h.hit = true; save();
+    if (t - h.goal <= LATE_GONG) { playSnd("goal", 988); say("Ziel erreicht. Halten, so lange es sauber geht"); }
+    document.querySelector(".holdw")?.classList.add("hit"); const g = document.getElementById("hg"); if (g) g.textContent = `Ziel ${fmtClock(h.goal)} ✓ – weiter, so lange es sauber geht`;
+  }
+  if (t >= holdCap(h.goal)) { A.hold = null; A.msg = "Zeitlimit erreicht – bitte die gehaltene Zeit selbst eintragen."; gong(); save(); render(); }
+}
+function holdStop() {
+  const A = S.active; const h = A.hold; if (!h || !h.t0) return;
+  const it = itemById(curStep().id); const s = it.log.find((q) => !q.done); if (!s) { A.hold = null; return render(); }
+  const t = holdSecs(h);
+  if (h.side === "links") { h.got.links = t; h.side = "rechts"; h.t0 = null; h.sw = Date.now() + HOLD_SWITCH * 1000; h.cd = 0; gong(); say("Jetzt die andere Seite"); save(); render(); return; }
+  if (h.side === "rechts") { h.got.rechts = t; s.rL = String(h.got.links || 0); s.rR = String(t); s.r = String(Math.min(h.got.links || 0, t)); }
+  else s.r = String(t);
+  A.hold = null;
+  if (num(s.r) <= 0) { A.msg = "Keine Zeit gemessen – bitte die gehaltene Zeit selbst eintragen."; save(); render(); return; }
+  setDone();
 }
 function trainTick() {
   const A = S.active; if (!A || A.flow || U.view !== "train" || A.paused) return;
+  if (A.ph === "sets" && A.hold) return holdTick();
   if (!["prep", "work", "rest"].includes(A.ph)) return;
   const left = Math.max(0, (A.end - Date.now()) / 1000);
   const st = curStep(); const dur = A.ph === "prep" ? 10 : A.ph === "rest" ? A.total : st.sec;
@@ -3155,12 +3514,15 @@ function trainTick() {
   const r = document.getElementById("ring"); if (r) r.setAttribute("stroke-dashoffset", String(276.5 * (1 - left / dur)));
   if (A.ph === "work" && st.k === "cardio" && st.sec - left > st.sec - 60 && !A.cue) { A.cue = 1; say("Letzte Minute. Etwas zügiger."); }
   if (A.ph === "rest" && left <= 10 && !A.beeped) { A.beeped = true; say("Noch 10 Sekunden"); }
-  if ((A.ph === "prep" || A.ph === "rest") && left > 0 && left <= 3) { const c = Math.ceil(left); if (A.cd !== c + ":" + A.pos + A.ph) { A.cd = c + ":" + A.pos + A.ph; beep(1046); } }
+  if (left > 0 && left <= 3 && (A.ph !== "work" || st.sec > 5)) { const c = Math.ceil(left); if (A.cd !== c + ":" + A.pos + A.ph) { A.cd = c + ":" + A.pos + A.ph; countFx(c); if (A.ph !== "work" && left > c - 0.9) beep(1046); } }
   const ring = document.querySelector(".tr .ringwrap"); if (ring) ring.classList.toggle("hot", (A.ph === "rest" || A.ph === "work") && left <= 10 && left > 0);
   if (left > 0) return;
-  if (A.ph === "prep") { gong(); flash(); A.ph = "work"; A.cue = 0; A.end = Date.now() + st.sec * 1000; save(); render(); }
-  else if (A.ph === "work") { gong(); st.done = true; advance(); }
-  else if (A.ph === "rest") restEnd();
+  /* 5.0 (Ringzeit Teil 134): Ein Wechsel, den das Handy bis zu 5 s zu spät bemerkt (gedrosselte Seite), bekommt seinen Gong
+     noch; ältere (z. B. nach gesperrtem Bildschirm) bleiben still – keine Gong-Salve beim Entsperren. */
+  const late = (Date.now() - A.end) / 1000 > LATE_GONG;
+  if (A.ph === "prep") { if (!late) { gong(); bigFx("Los!", "go"); } flash(); A.ph = "work"; A.cue = 0; A.end = Date.now() + st.sec * 1000; save(); render(); }
+  else if (A.ph === "work") { if (!late) gong(); st.done = true; advance(); }
+  else if (A.ph === "rest") restEnd(late);
 }
 /* Ansicht */
 const SECT = { warm: "Aufwärmen", cool: "Cool-down", fin: "Ausdauer" };
@@ -3230,12 +3592,15 @@ function vTrain() {
       const nW = W.indexOf(s) + 1; const nWarm = it.log.filter((q) => q.warm).indexOf(s) + 1;
       const target = s.r || String(s.warm ? s.r : x.unit === "s" ? it.reps[0] : midReps(it));
       const lt = lastText(it);
+      const hold = holdEx(x) && !s.warm;
       body = `${figSVG(x.id, it.g, "tr-fig")}${head}
         ${!s.warm ? progCard(it) : ""}
+        ${!s.warm && !A.hold ? ladderLine(it) : ""}
         <div class="card setc">
           <div class="row between"><span class="eyebrow" style="color:var(--accent)">${s.warm ? `Aufwärmsatz ${nWarm} · leicht` : `Satz ${nW} von ${W.length}`}${!s.warm && nW === 1 && it.est ? " · Testsatz" : ""}${!s.warm && W.length > 1 && nW === W.length ? ` <span class="lastset">Letzter Satz!</span>` : ""}</span><button class="small link" data-a="info" data-x="${x.id}">Tipps</button></div>
           ${!bw ? `<div class="stp"><span class="lbl">${isAssist(x) ? "Hilfe" : "Gewicht"}</span><button class="pm" data-a="sw" data-v="-1" aria-label="weniger Gewicht">−</button><input id="sw" class="num" inputmode="decimal" value="${esc(s.w)}" placeholder="kg" data-in="sw" aria-label="Gewicht in kg"><button class="pm" data-a="sw" data-v="1" aria-label="mehr Gewicht">+</button><span class="u">kg</span></div>` : `<div class="small muted" style="text-align:center">${x.eq.includes("band") ? "Mit Band" : "Mit Körpergewicht"}</div>`}
-          <div class="stp"><span class="lbl">${unit === "Sek." ? "Sekunden" : "Wiederh."}</span><button class="pm" data-a="sr" data-v="-1" aria-label="weniger">−</button><input id="sr" class="num" inputmode="numeric" value="${esc(target)}" data-in="sr" aria-label="${unit}"><button class="pm" data-a="sr" data-v="1" aria-label="mehr">+</button><span class="u">${s.warm ? "" : `${it.reps[0]}–${it.reps[1]}`}</span></div>
+          ${hold ? holdCard(it, s, target) : ""}
+          <div class="stp"><span class="lbl">${unit === "Sek." ? (hold ? "Oder selbst" : "Sekunden") : "Wiederh."}</span><button class="pm" data-a="sr" data-v="-1" aria-label="weniger">−</button><input id="sr" class="num" inputmode="numeric" value="${esc(target)}" data-in="sr" aria-label="${unit}"><button class="pm" data-a="sr" data-v="1" aria-label="mehr">+</button><span class="u">${s.warm ? "" : `${it.reps[0]}–${it.reps[1]}`}</span></div>
           ${!bw && wHint(x) ? `<span class="small muted">${wHint(x)}</span>` : ""}
           ${!s.warm && nW === 1 && it.est ? `<p class="small muted">Geschätzt aus einer ähnlichen Übung – das ist ein Testsatz. Passe das Gewicht so an, dass du ${it.reps[1]} Wdh. schaffst und noch 1–2 übrig hättest.</p>` : ""}
           ${!s.warm && nW === 1 && !w0?.w && !bw && x.unit !== "s" ? `<p class="small muted">Erstes Mal: Wähle ein Gewicht, mit dem du ${it.reps[1]} Wdh. schaffst und noch 1–2 übrig hättest. Die App merkt es sich.</p>` : ""}
@@ -3246,7 +3611,7 @@ function vTrain() {
         ${s.warm && !s.done ? `<button class="small link" style="align-self:center" data-a="warmcancel">Doch kein Aufwärmsatz – direkt loslegen</button>` : !s.warm && !doneWork(it).length && !bw && A.type !== "mini" ? `<button class="small link" style="align-self:center" data-a="warminstead">Stattdessen erst einen Aufwärmsatz</button>` : ""}
         ${ideal && !noAsk(ideal) && inStudio(ideal) ? `<button class="small link" style="align-self:center" data-a="backideal">${esc(ideal.n)} ist jetzt frei</button>` : ""}
         <div class="row" style="justify-content:center;gap:18px;flex-wrap:wrap">${noAsk(x) ? "" : `<button class="small link" data-a="occupied">Gerät weg? Tauschen</button>`}<button class="small link" style="color:var(--muted)" data-a="tr-addset">+ Satz</button><button class="small link" style="color:var(--muted)" data-a="tr-skip">Übung beenden</button></div>`;
-      bar = `<button class="btn big" data-a="setdone">${IC.check} ${s.warm ? "Aufwärmsatz geschafft" : "Satz geschafft"}</button>`;
+      bar = hold ? holdBar() : `<button class="btn big" data-a="setdone">${IC.check} ${s.warm ? "Aufwärmsatz geschafft" : "Satz geschafft"}</button>`;
     } else if (A.ph === "rest") {
       const left = A.paused ? Math.ceil(A.paused / 1000) : Math.max(0, Math.ceil((A.end - Date.now()) / 1000));
       let next = "";
@@ -3332,22 +3697,21 @@ function finishSession() {
   }).filter(Boolean);
   U.done = { sess, ups, prs, badges, msg }; go("done");
 }
-/* Audio-Modus wie in Ringzeit: ambient mischt mit Musik, auto überlässt dem System die Unterbrechung. */
+/* Audio-Modus wie in Ringzeit: „ambient“ mischt mit Musik, „auto“ überlässt dem System die Unterbrechung. */
 const audioSessionOk = () => typeof navigator !== "undefined" && !!navigator.audioSession;
-/* 4.6.1: Auf dem iPhone holt sich die Sprachausgabe (speechSynthesis) die Tonausgabe exklusiv – Spotify & Co. halten an und
-   laufen danach nicht weiter. Webseiten können Sprache dort nicht mit Musik mischen. Deshalb: Solange „Musik weiterlaufen
-   lassen“ an ist, spricht die App auf dem iPhone nicht (auch nicht die stumme Vorab-Ansage) – Signaltöne mischen sich mit
-   der Musik und sagen, wann es weitergeht. Ohne Musik-Einstellung oder auf anderen Geräten bleibt die Sprachansage. */
-const musicGuard = () => S.mixMusic !== false && audioSessionOk();
+/* Auf dem iPhone holt sich die iPhone-Stimme (speechSynthesis) die Tonausgabe exklusiv – Spotify & Co. halten an und laufen
+   danach nicht weiter. Deshalb spricht im Musik-Modus auf dem iPhone nur die aufgenommene Stimme (Web Audio). */
+const musicGuard = () => musicMode() && audioSessionOk();
 const speechOn = () => S.voice !== false && !musicGuard();
 function applyAudioMode() {
-  try { if (audioSessionOk()) { const mode = S.mixMusic !== false ? "ambient" : "auto"; if (navigator.audioSession.type !== mode) navigator.audioSession.type = mode; } } catch (e) {}
+  try { if (audioSessionOk()) { const mode = musicMode() ? "ambient" : "auto"; if (navigator.audioSession.type !== mode) navigator.audioSession.type = mode; } } catch (e) {}
 }
+/* Beim Umschalten einen frischen Audio-Baustein: iOS merkt sich die Sitzungsart, unter der er entstanden ist. */
+function resetAudioCtx() { try { if (actx && actx.close) actx.close(); } catch (e) {} actx = null; Object.keys(WBUF).forEach((k) => delete WBUF[k]); voiceDropDecoded(); }
 function musicModeCard() {
-  if (!audioSessionOk()) return "";
-  return `<div class="card" style="gap:8px"><div class="row between"><div class="grow"><b>Musik weiterlaufen lassen</b><p class="small muted">Für Spotify, Apple Music oder Podcasts im Training.</p></div><button class="toggle ${S.mixMusic !== false ? "on" : ""}" data-a="audiomode" role="switch" aria-checked="${S.mixMusic !== false}" aria-label="Musik weiterlaufen lassen"></button></div><p class="small muted">${S.mixMusic !== false ? "An: Deine Musik läuft durch, Gong und Countdown kommen dazu. Die Sprachansage pausiert so lange – das iPhone würde die Musik sonst anhalten und nicht wieder starten." : "Aus: Die Sprachansage spricht, das iPhone hält dafür deine Musik an. Danach musst du sie selbst wieder starten."} Den Lautlos-Schalter am iPhone ausschalten, sonst sind die Töne stumm.</p></div>`;
+  return `<div class="card" style="gap:8px"><div class="row between"><div class="grow"><b>Musik weiterlaufen lassen</b><p class="small muted">Für Spotify, Apple Music oder Podcasts im Training.</p></div><button class="toggle ${musicMode() ? "on" : ""}" data-a="audiomode" role="switch" aria-checked="${musicMode()}" aria-label="Musik weiterlaufen lassen"></button></div><p class="small muted">${musicMode() ? "An: Deine Musik läuft durch. Gong, Countdown und Ansagen kommen über die Musik – die Ansagen mit der eingebauten Stimme." : "Aus: Gong und Ansagen unterbrechen deine Musik. Danach musst du sie selbst wieder starten."} Den Lautlos-Schalter am iPhone ausschalten, sonst sind die Töne stumm.${musicMode() && audioTaken && audioSessionOk() ? ` <b>Damit die Musik sicher weiterläuft: die App einmal ganz schließen und neu öffnen.</b>` : ""}</p></div>`;
 }
-function audioSetup() { unlockAudio(); primeAudio(); }
+function audioSetup() { unlockAudio(); primeAudio(); voiceLoad(); if (musicMode() && audioTaken && audioSessionOk() && !U.takenHint) { U.takenHint = true; toast("Damit deine Musik weiterläuft: App einmal ganz schließen und neu öffnen."); } }
 /* 4.4: kurzer, leiser Ton beim Start der Satzpause – so weiß sie auch mit Musik im Ohr, dass die Pause läuft. Abschaltbar unter Ton & Musik. */
 function restTone() { if (S.restTone === false || (S.sound || "gong") === "aus") return; try { playSnd("low", 784); } catch (e) {} }
 function gong() { const k = S.sound || "gong"; if (k === "aus") return; playSnd(k, SOUNDS[k]?.f || 660); }
@@ -3365,13 +3729,91 @@ function spokenText(t) {
     .replace(/(\d)\s*kg\b/g, "$1 Kilo").replace(/(\d)\s*%/g, "$1 Prozent").replace(/(\d)\s*s\b/g, "$1 Sekunden")
     .replace(/\s*\/\s*/g, " ").replace(/\s{2,}/g, " ").trim();
 }
-/* Die einzige Stelle, an der gesprochen wird (auch das Vorwärmen nutzt sie). */
-function makeUtterance(t) { const u = new SpeechSynthesisUtterance(spokenText(t) || " "); u.lang = "de-DE"; u.rate = 1.02; return u; }
-function say(t) {
-  if (!speechOn() || !t) return;
-  applyAudioMode();
-  try { const u = makeUtterance(t); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+/* ---- Eingebaute Stimme (5.0, aus Ringzeit Teil 80–84) ----
+   Alles, was das Training sagen kann, ist vorab mit einer freien Computerstimme aufgenommen (Piper, „Kerstin“ bzw.
+   „Thorsten“, beide CC0) – gemacht mit tools/voice/. Der Text wird an Satzzeichen in Teile zerlegt; jeder Teil ist eine
+   Aufnahme. Die Teile laufen nacheinander über Web Audio, also auch über laufender Musik. Fehlt ein Teil (z. B. bei einer
+   eigenen Übung), spricht ohne Musik-Modus die iPhone-Stimme den ganzen Satz; im Musik-Modus auf dem iPhone endet die
+   Ansage dort (der Rest steht ja auf dem Bildschirm). Geladen wird nur die gewählte Stimme, einmal (ca. 2–3 MB). */
+const VOICE_V = "f247f6b858";
+const VOICES = { f: "Weiblich (Kerstin)", m: "Männlich (Thorsten)" };
+const voiceKey = () => (S.callVoice === "m" ? "de-m" : "de-f");
+const voiceSegs = (t) => spokenText(t).split(/[.,;:!?]+/).map((x) => x.replace(/\s+/g, " ").trim().toLowerCase()).filter(Boolean);
+/* Sätze, die das Training aus Bausteinen zusammensetzt und die tools/voice/inventory.cjs nicht im Code findet. */
+const SAY_EXTRA = ["Weiter: Aufwärmsatz", "Letzter Satz", "Noch ein Aufwärmsatz?", "Ziel erreicht. Halten, so lange es sauber geht", "Jetzt die andere Seite", "Halten", "Stopp", "Pause"];
+const VPACK = {};
+let voiceErr = "";
+function voiceLoad(k) {
+  k = k || voiceKey();
+  if (VPACK[k] !== undefined || typeof fetch !== "function" || S.voice === false) return;
+  if (typeof location !== "undefined" && !/^https?:/.test(location.protocol)) return;
+  VPACK[k] = "loading";
+  Promise.all([
+    fetch(`voice/${k}.json?v=${VOICE_V}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))),
+    fetch(`voice/${k}.bin?v=${VOICE_V}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("HTTP " + r.status)))),
+  ]).then(([idx, bin]) => {
+    const clips = idx && idx.clips && typeof idx.clips === "object" ? idx.clips : {};
+    VPACK[k] = { idx: clips, bin, dec: new Map() }; voiceErr = "";
+    if (U.view === "prof" && U.psec === "ton") render();
+  }).catch((e) => { if (VPACK[k] === "loading") delete VPACK[k]; voiceErr = (e && e.message) || "offline"; });
 }
+function voiceReady() { const p = VPACK[voiceKey()]; if (p === undefined) voiceLoad(); return !!(p && p.idx); }
+function voiceDropDecoded() { Object.values(VPACK).forEach((p) => { if (p && p.dec) p.dec.clear(); }); }
+/* Jeder Teil des Textes ist aufgenommen. */
+function voiceCovers(t) {
+  const p = VPACK[voiceKey()]; if (!p || !p.idx) return false;
+  const keys = voiceSegs(t); return keys.length > 0 && keys.every((k) => p.idx[k]);
+}
+function voiceStatus() {
+  const p = VPACK[voiceKey()]; const n = p && p.idx ? Object.keys(p.idx).length : 0;
+  return n ? `Bereit (${n} Bausteine)` : p === "loading" ? "Wird geladen …" : voiceErr ? `Noch nicht geladen – Internet nötig (${voiceErr})` : "Noch nicht geladen – lädt beim nächsten Öffnen mit Internet";
+}
+let vSrc = [], vEpoch = 0, vEnd = 0;
+function voiceStop() { vEnd = 0; vEpoch++; vSrc.forEach((x) => { try { x.stop(); } catch (e) {} }); vSrc = []; }
+function voiceBuf(p, k) {
+  // Entschlüsselte Bausteine bleiben für Ansagen, die wiederkommen; die ältesten gehen, wenn es viele werden.
+  if (p.dec.has(k)) { const hit = p.dec.get(k); p.dec.delete(k); p.dec.set(k, hit); return hit; }
+  while (p.dec.size >= 160) p.dec.delete(p.dec.keys().next().value);
+  const [o, n] = p.idx[k];
+  const pr = new Promise((res, rej) => { const r = actx.decodeAudioData(p.bin.slice(o, o + n), res, rej); if (r && r.then) r.then(res, rej); });
+  p.dec.set(k, pr); return pr;
+}
+/* Die vorderen aufgenommenen Teile als eine Ansage; eine neue Ansage ersetzt die laufende (queue: hängt sich an). */
+async function voiceSay(t, queue) {
+  const p = VPACK[voiceKey()]; if (!p || !p.idx) return 0;
+  const keys = []; for (const k of voiceSegs(t)) { if (!p.idx[k]) break; keys.push(k); }
+  if (!keys.length) return 0;
+  if (!queue) voiceStop();
+  const ep = vEpoch;
+  try {
+    const c = wakeCtx(); if (!c) return 0;
+    const bufs = await Promise.all(keys.map((k) => voiceBuf(p, k)));
+    if (ep !== vEpoch) return 0;
+    if (c.state !== "running") await c.resume();
+    let t0 = Math.max(c.currentTime + 0.05, queue ? vEnd : 0);
+    for (const b of bufs) { const src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(t0); vSrc.push(src); t0 += b.duration + 0.1; }
+    vEnd = t0;
+  } catch (e) { voiceErr = "Abspielen: " + ((e && (e.message || e.name)) || "Fehler"); return 0; }
+  return keys.length;
+}
+/* Die einzige Stelle, an der gesprochen wird. */
+function makeUtterance(t) { const u = new SpeechSynthesisUtterance(spokenText(t) || " "); u.lang = "de-DE"; u.rate = 1.02; return u; }
+function say(t, queue) {
+  if (S.voice === false || !t) return;
+  if (voiceCovers(t) || (musicGuard() && voiceReady())) { voiceSay(t, queue); return; }
+  if (!speechOn()) return;
+  applyAudioMode(); audioTaken = true;
+  try { const u = makeUtterance(t); if (!queue) speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+function sayStop() { voiceStop(); try { if (!musicGuard() && window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+/* „Ansage testen“: weckt im Tipp den Audio-Baustein, lädt die Stimme wenn nötig und spricht eine Probe. */
+async function voiceTest() {
+  tapAudio(); voiceLoad();
+  for (let i = 0; i < 50 && VPACK[voiceKey()] === "loading"; i++) await new Promise((r) => setTimeout(r, 100));
+  const v = S.voice; S.voice = true; say("Weiter: Satz 2, 20 Kilo"); S.voice = v;
+  if (U.sheet) renderSheet(); else render();
+}
+
 
 function sparks() {
   const C = ["var(--accent)", "#FFD84D", "#B79CF0", "#9FE3CC", "#FFAE94"];
@@ -3449,12 +3891,12 @@ function startFlow(slot, cat, theme, min) {
   save(); go("flow");
 }
 /* Pilates & Mobility: Ansage beim Bereitmachen, Signalton bei Start und Ende jeder Position, Countdown in den letzten 3 Sekunden. */
-function flowGoto(i, phaseName) {
+function flowGoto(i, phaseName, late) {
   const A = S.active; A.i = i; A.phase = phaseName; A.cd = "";
   const b = A.blocks[i]; const x = EXM[b.ex];
   A.end = Date.now() + 1000 * (phaseName === "prep" ? 10 : b.sec); A.paused = 0;
-  if (phaseName === "prep") { const pb = A.blocks[i - 1]; const sw = pb && pb.ex === b.ex && b.side; say(sw ? `Seitenwechsel: ${b.side}` : `Gleich: ${x ? x.n : ""}${b.side ? ", " + b.side : ""}`); }
-  if (phaseName === "work") { gong(); flash(); setTimeout(() => say(b.sec >= 60 ? `${Math.round(b.sec / 60) === 1 ? "Eine Minute" : Math.round(b.sec / 60) + " Minuten"}. Ruhig atmen.` : `${b.sec} Sekunden. Ruhig atmen.`), 1100); }
+  if (phaseName === "prep" && !late) { const pb = A.blocks[i - 1]; const sw = pb && pb.ex === b.ex && b.side; say(sw ? `Seitenwechsel: ${b.side}` : `Gleich: ${x ? x.n : ""}${b.side ? ", " + b.side : ""}`); }
+  if (phaseName === "work") { if (!late) { gong(); bigFx("Los!", "go"); setTimeout(() => say(b.sec >= 60 ? `${Math.round(b.sec / 60) === 1 ? "Eine Minute" : Math.round(b.sec / 60) + " Minuten"}. Ruhig atmen.` : `${b.sec} Sekunden. Ruhig atmen.`), 1100); } flash(); }
   save(); render();
 }
 function vFlow() {
@@ -3484,12 +3926,13 @@ function flowTick() {
   const b = A.blocks[A.i]; const dur = A.phase === "prep" ? 10 : b.sec;
   const t = document.getElementById("fl-t"); if (t) t.textContent = Math.ceil(left);
   const r = document.getElementById("ring"); if (r) r.setAttribute("stroke-dashoffset", String(276.5 * (1 - left / dur)));
-  if (left > 0 && left <= 3) { const c = Math.ceil(left); const key = c + ":" + A.i + A.phase; if (A.cd !== key) { A.cd = key; beep(1046); } }
-  if (A.phase === "work" && b.sec >= 30 && left <= 10 && !A.ten) { A.ten = A.i + 1; say("Noch 10 Sekunden"); }
+  if (left > 0 && left <= 3) { const c = Math.ceil(left); const key = c + ":" + A.i + A.phase; if (A.cd !== key) { A.cd = key; countFx(c); if (left > c - 0.9) beep(1046); } }
+  if (A.phase === "work" && b.sec >= 30 && left <= 10 && left > 9 && !A.ten) { A.ten = A.i + 1; say("Noch 10 Sekunden"); }
   if (left <= 0) {
-    if (A.phase === "prep") { A.ten = 0; flowGoto(A.i, "work"); }
-    else if (A.i + 1 < A.blocks.length) { b.secDone = b.sec; b.skipped = false; gong(); A.ten = 0; flowGoto(A.i + 1, "prep"); }
-    else { b.secDone = b.sec; b.skipped = false; gong(); say("Geschafft. Schön, dass du dir die Zeit genommen hast."); finishFlow(true); }
+    const late = (Date.now() - A.end) / 1000 > LATE_GONG;
+    if (A.phase === "prep") { A.ten = 0; flowGoto(A.i, "work", late); }
+    else if (A.i + 1 < A.blocks.length) { b.secDone = b.sec; b.skipped = false; if (!late) gong(); A.ten = 0; flowGoto(A.i + 1, "prep", late); }
+    else { b.secDone = b.sec; b.skipped = false; if (!late) { gong(); say("Geschafft. Schön, dass du dir die Zeit genommen hast."); } finishFlow(true); }
   }
 }
 /* Tatsächlich gehaltene Zeit der aktuellen Position merken: ab der Hälfte zählt sie, sonst gilt sie als übersprungen. */
@@ -3674,10 +4117,17 @@ function vHist() {
       const useW = p.some((q) => q.w != null); const vals = p.map((q) => (useW ? q.w : q.r)).filter((v) => v != null);
       const first = vals[0], last = vals[vals.length - 1];
       const asst = useW && isAssist(EXM[id]); const d = asst ? first - last : last - first;
-      return `<button class="li" data-a="info" data-x="${id}">${spark(vals)}<div class="grow stack" style="gap:2px"><b>${esc(EXM[id].n)}</b><span class="small muted num">${p.length}× trainiert · ${fmt(first)} → ${fmt(last)} ${useW ? (asst ? "kg Hilfe" : "kg") : "Wdh."}${useW && !asst && EXM[id].type === "c" && weightAt(p[p.length - 1].d) ? ` · ${fmt(last / weightAt(p[p.length - 1].d), 2)}× Körpergewicht` : ""}</span></div>${d > 0 ? `<span class="note ok num">+${fmt(d)}</span>` : ""}</button>`;
+      return `<button class="li" data-a="info" data-x="${id}">${spark(vals)}<div class="grow stack" style="gap:2px"><b>${esc(EXM[id].n)}</b>${bars8(p.slice(-8), useW, EXM[id])}<span class="small muted num">${p.length}× trainiert · ${fmt(first)} → ${fmt(last)} ${useW ? (asst ? "kg Hilfe" : "kg") : "Wdh."}${useW && !asst && EXM[id].type === "c" && weightAt(p[p.length - 1].d) ? ` · ${fmt(last / weightAt(p[p.length - 1].d), 2)}× Körpergewicht` : ""}</span></div>${d > 0 ? `<span class="note ok num">+${fmt(d)}</span>` : ""}</button>`;
     }).join("") || `<div class="li muted">Noch keine Kraftübungen.</div>`}</div>`;
   }
   return `<div class="wrap"><h1>Verlauf</h1>${studioPicker()}${seg}${body}</div>`;
+}
+/* 5.0 (aus Ringzeit Teil 94): kleine Balken der letzten 8 Einheiten – mit Gewicht das beste Gewicht, sonst die meisten
+   Wiederholungen bzw. Sekunden. Der Wert steht als Titel (Antippen/Überfahren) und für Bildschirmleser im Text. */
+function bars8(p, useW, x) {
+  const vals = p.map((q) => (useW ? q.w : q.r)).map((v) => (v == null ? 0 : v)); if (vals.length < 2) return "";
+  const hi = Math.max(...vals) || 1; const u = useW ? " kg" : x && x.unit === "s" ? " Sek." : " Wdh.";
+  return `<span class="bars8" role="img" aria-label="Letzte ${vals.length} Einheiten: ${vals.map((v) => fmt(v) + u).join(", ")}">${vals.map((v, i) => `<i style="height:${Math.max(8, Math.round((v / hi) * 100))}%" title="${dShort(new Date(p[i].d))}: ${fmt(v)}${u}"></i>`).join("")}</span>`;
 }
 function spark(vals) {
   const W = 64, H = 30; if (vals.length < 2) return `<svg width="${W}" height="${H}" class="chart" style="width:64px;flex:none" aria-hidden="true"><circle class="dt" cx="${W / 2}" cy="${H / 2}" r="3"/></svg>`;
@@ -3714,7 +4164,7 @@ function vProf() {
     ich: () => `${head("Du &amp; deine Figur")}
     <div class="card"><label class="small muted" for="pname">Name</label><input id="pname" class="field" data-in="name" value="${esc(S.name)}" placeholder="Wie heißt du?"></div>
     ${bodyCard(false)}
-    ${figureCard("Deine Figur", "Outfit und Frisur – so trainiert deine Figur in allen Animationen.")}`,
+    ${figureCard("Deine Figur", "Outfit, Statur, Hautfarbe und Frisur – so trainiert deine Figur in allen Animationen.")}`,
     ziel: () => `${head("Ziel &amp; Belastung", "Wie die App Sätze, Wiederholungen und Übungen für dich auswählt.")}
     <div class="card"><h3>Wiederholungen</h3><div class="seg">${opt("mittel", "Aufbau", "8–15")}${opt("hoch", "Aufbau+", "10–20")}${opt("ausdauer", "Kraftausdauer", "15–25")}</div>
       <div class="row between"><div class="grow"><b>Rücken schonen</b><p class="small muted">Keine schweren Rückenübungen, dort mehr Wiederholungen mit weniger Gewicht.</p></div><button class="toggle ${S.backCare ? "on" : ""}" data-a="back" role="switch" aria-checked="${S.backCare}" aria-label="Rücken schonen"></button></div>
@@ -3722,10 +4172,12 @@ function vProf() {
     </div>
     <div class="card"><h3>Einschränkungen</h3><p class="small muted">Übungen, die diese Bereiche stark belasten, schlägt die App nicht mehr vor.</p>${limitChips()}</div>
     <div class="card" style="gap:8px"><h3>Dein Alltag</h3><p class="small muted">Bestimmt das Aufwärmen beim Mini-Training. Du kannst es vor jedem Mini-Training ändern.</p><div class="chips">${Object.entries(DAYMOB).map(([k, o]) => `<button class="chip ${(S.dayType || "mix") === k ? "on" : ""}" data-a="daytype" data-k="${k}">${o.n}</button>`).join("")}</div></div>
-    <div class="card" style="gap:8px"><h3>Pause &amp; Fokus</h3><div class="row" style="gap:8px;flex-wrap:wrap">${pauseNow() ? `<button class="btn sm" data-a="pauseend">Pause beenden</button>` : `<button class="btn line sm" data-a="pauseopen">Pause eintragen</button>`}<button class="btn line sm" data-a="focusopen">${focusOn() ? `Fokus: ${FOCI[S.focus.id].n}` : "Fokus-Block starten"}</button></div><span class="small muted">Pause bei Krankheit, Verletzung oder Urlaub. Fokus-Block: 6 Wochen mit Schwerpunkt.</span></div>`,
+    <div class="card" style="gap:8px"><h3>Pause &amp; Fokus</h3><div class="row" style="gap:8px;flex-wrap:wrap">${pauseNow() ? `<button class="btn sm" data-a="pauseend">Pause beenden</button>` : `<button class="btn line sm" data-a="pauseopen">Pause eintragen</button>`}<button class="btn line sm" data-a="focusopen">${focusOn() ? `Fokus: ${FOCI[S.focus.id].n}` : "Fokus-Block starten"}</button></div><span class="small muted">Pause bei Krankheit, Verletzung oder Urlaub. Fokus-Block: 6 Wochen mit Schwerpunkt.</span></div>
+    ${deloadCard()}
+    <div class="card" style="gap:8px"><h3>Form halten</h3><p class="small muted">Urlaub, Feiertage, Reise: kurze Einheiten statt des normalen Plans – nichts gilt als verpasst.</p>${keepList().filter((p) => p.to >= isoDay(new Date())).map((p) => `<button class="li" data-a="keepedit" data-k="${p.id}"><div class="grow"><b>${esc(KEEP_WHY[p.why])}: ${fmtDay(p.from)} – ${fmtDay(p.to)}</b><div class="small muted">${p.n}× pro Woche · ${p.min} Min · ${esc(KEEP_WHERE[p.where].n)}</div></div><span class="chev">›</span></button>`).join("")}<button class="btn line sm" style="align-self:flex-start;width:auto" data-a="keepnew">Zeitraum eintragen</button></div>`,
     pause: () => `${head("Satzpause")}<div class="card" style="gap:12px"><p class="small muted">Pause zwischen zwei Sätzen. Jetzt: ${restLine()}</p>${restPicker()}</div>`,
     ton: () => `${head("Ton &amp; Musik")}
-    <div class="card" style="gap:12px"><div class="row between"><div class="grow"><b>Sprachansage</b><p class="small muted">Sagt Übung, Satz und Gewicht an.${S.voice !== false && musicGuard() ? ` <b>Gerade stumm, weil „Musik weiterlaufen lassen“ an ist.</b>` : ""} <button class="link" style="font-size:13px" data-a="soundtest">Töne wählen &amp; testen</button></p></div><button class="toggle ${S.voice !== false ? "on" : ""}" data-a="ptoggle" data-k="voice" role="switch" aria-checked="${S.voice !== false}" aria-label="Sprachansage"></button></div></div>
+    <div class="card" style="gap:12px"><div class="row between"><div class="grow"><b>Sprachansage</b><p class="small muted">Sagt Übung, Satz und Gewicht an – mit der eingebauten Stimme, auch über deiner Musik.</p></div><button class="toggle ${S.voice !== false ? "on" : ""}" data-a="ptoggle" data-k="voice" role="switch" aria-checked="${S.voice !== false}" aria-label="Sprachansage"></button></div>${S.voice !== false ? `<div class="stack" style="gap:6px"><b class="small">Stimme</b><div class="seg">${Object.entries(VOICES).map(([k, n]) => `<button class="${(S.callVoice === "m" ? "m" : "f") === k ? "on" : ""}" data-a="callvoice" data-k="${k}">${n.split(" ")[0]}</button>`).join("")}</div><span class="small muted">Eingebaute Stimme: ${esc(voiceStatus())}</span><button class="btn line sm" style="align-self:flex-start" data-a="voicetest">Ansage testen</button></div>` : ""}</div>
     <button class="card" style="flex-direction:row;align-items:center;gap:12px;text-align:left;width:100%" data-a="soundtest"><div class="grow stack" style="gap:2px"><b>Signalton · ${SOUNDS[S.sound || "gong"].n}</b><span class="small muted">Countdown: ${TICKS[S.tick || "piep"].n} · antippen zum Wählen und Anhören</span></div><span class="chev">›</span></button>
     ${musicModeCard()}
     <div class="card" style="gap:8px"><h3>Deine Musik</h3><input id="pmusic" class="field" data-in="music" inputmode="url" value="${esc(S.music || "")}" placeholder="Link zur Playlist (Spotify, Apple Music …)"><span class="small muted">Im Training erscheint dann oben ein ♪, der deine Playlist öffnet. Den Link bekommst du in der Musik-App über Teilen → Link kopieren.</span></div>`,
@@ -3735,6 +4187,7 @@ function vProf() {
       <div class="row between"><div class="grow"><b>Tipp beim Start</b><p class="small muted">Beim Öffnen ein kurzer Tipp rund ums Training, überspringbar.</p></div><button class="toggle ${S.tips !== false ? "on" : ""}" data-a="tipstg" role="switch" aria-checked="${S.tips !== false}" aria-label="Tipp beim Start"></button></div>
       <div class="row between"><div class="grow"><b>Jahreszeiten &amp; Feste</b><p class="small muted">Deine Figur zieht sich passend zur Jahreszeit an, dazu Blüten, Blätter oder Schnee, Grüße zu Festtagen und Konfetti an deinem Geburtstag.</p></div><button class="toggle ${S.design !== false ? "on" : ""}" data-a="designtg" role="switch" aria-checked="${S.design !== false}" aria-label="Jahreszeiten und Feste"></button></div>
       <div class="row between"><div class="grow"><b>Zoomen erlauben</b><p class="small muted">Mit zwei Fingern vergrößern, z. B. für kleine Schrift. Aus verhindert versehentliches Zoomen im Training.</p></div><button class="toggle ${S.zoom ? "on" : ""}" data-a="zoomtg" role="switch" aria-checked="${!!S.zoom}" aria-label="Zoomen erlauben"></button></div></div>
+    ${hintsPanel()}
     <div class="card" style="gap:8px"><h3>Kalender</h3><p class="small muted">Trägt deine Trainingstage als wiederkehrende Termine mit Erinnerung 30 Minuten vorher in den iPhone-Kalender ein.</p><div class="row" style="flex-wrap:wrap;gap:8px"><label class="small muted" for="caltime">Uhrzeit</label><input id="caltime" class="field" type="time" style="width:auto" value="${S.calTime || "18:00"}" data-in="caltime"><button class="btn sm" data-a="calexport">In den Kalender</button></div></div>`,
     hilfe: () => `${head("Hilfe &amp; Infos")}
     <div class="list">
@@ -3754,6 +4207,8 @@ function vProf() {
       <button class="li" data-a="report"><div class="grow"><b>Auszug für Physio oder Trainerin</b><div class="small muted">Die letzten 4 Wochen als Text</div></div><span class="chev">›</span></button>
       ${PWA ? `<button class="li" data-a="sharelink"><div class="grow"><b>Selfcare Studio weitergeben</b><div class="small muted">Link zur Installationsanleitung teilen</div></div><span class="chev">›</span></button><a class="li" style="color:inherit;text-decoration:none" href="${PWA.install}"><div class="grow"><b>Installationsanleitung</b><div class="small muted">App auf den Home-Bildschirm legen</div></div><span class="chev">›</span></a>` : ""}
     </div>
+    ${importUndoAt() != null ? `<div class="card" style="gap:8px;background:var(--butter)"><b style="color:var(--butter-ink)">Sicherheitskopie vom ${importUndoAt() ? dShort(new Date(importUndoAt())) : "letzten Laden"}</b><span class="small" style="color:var(--butter-ink)">Deine Daten von vor dem letzten Backup-Laden. Passt alles, kannst du sie verwerfen.</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" style="width:auto" data-a="importundo">Rückgängig</button><button class="btn ghost sm" style="width:auto" data-a="importdrop">Verwerfen</button></div></div>` : ""}
+    ${updCard()}
     <div class="list"><button class="li" data-a="reset"><div class="grow"><b style="color:var(--warn)">Alle Daten löschen</b><div class="small muted">Kann nicht rückgängig gemacht werden</div></div></button></div>`,
   };
   if (sec && PAGES[sec]) return `<div class="wrap">${PAGES[sec]()}</div>`;
@@ -3851,7 +4306,7 @@ const customUses = (k) => S.days.reduce((a, d) => a + (d.custom || []).filter((c
 const exCountFor = (k) => EX.filter((x) => x.eq.includes(k)).length + CARDIO.filter((c) => c.eq === k).length;
 function eqGroups() {
   const seen = new Set(EQ_GROUPS.flatMap(([, ks]) => ks));
-  const rest = Object.keys(EQUIP).filter((k) => k !== "matte" && !seen.has(k));
+  const rest = Object.keys(EQUIP).filter((k) => k !== "matte" && !seen.has(k) && !HOME_EQ.includes(k));
   return [...EQ_GROUPS, ...(rest.length ? [["Eigene Geräte", rest]] : [])].map(([n, ks]) => {
     const on = ks.filter((k) => S.equip[k]).length;
     return `<div class="card" style="gap:10px"><div class="row between"><h3>${n}</h3><button class="small link" data-a="eqgrp" data-ks="${ks.join(",")}" data-v="${on === ks.length ? 0 : 1}">${on === ks.length ? "Alle aus" : "Alle an"}</button></div>
@@ -3876,7 +4331,7 @@ function vOb() {
     ${figSVG("ht_m", "po")}
     <div class="card"><label for="obname" class="small muted">Wie heißt du?</label><input id="obname" class="field" data-in="name" value="${esc(S.name)}" placeholder="Vorname"></div>
     <div class="card"><label for="obbday" class="small muted">Wann hast du Geburtstag? <span style="opacity:.75">Freiwillig – dann feiern wir mit dir.</span></label><input id="obbday" class="field" type="date" data-in="bdate" value="${(S.body && S.body.birth) || ""}" min="1920-01-01" max="${new Date().getFullYear() - 10}-12-31"></div>
-    ${figureCard("Deine Figur", "Outfit und Frisur für alle Übungs-Animationen. Änderbar im Profil.")}`;
+    ${figureCard("Deine Figur", "Outfit, Statur, Hautfarbe und Frisur für alle Übungs-Animationen. Änderbar im Profil.")}`;
   if (st === 1) body = `<div class="stack" style="gap:6px">${eb("Ziel")}<h1>Was möchtest du <em>erreichen</em>?</h1><p class="muted">Danach richten sich Sätze und Wiederholungen. Mehr Wiederholungen mit etwas weniger Gewicht bauen Muskeln auf und schonen Gelenke und Rücken.</p></div>
     <div class="stack">${[["mittel", "Muskelaufbau", "8–12 Wdh. bei Grundübungen, 10–15 bei Isolation"], ["hoch", "Muskelaufbau mit mehr Wiederholungen", "10–15 Wdh. bei Grundübungen, 12–20 bei Isolation. Empfohlen."], ["ausdauer", "Kraftausdauer", "15–20 Wdh., leichteres Gewicht"]].map(([k, n, s]) => `<button class="opt ${S.reps === k ? "on" : ""}" data-a="reps" data-k="${k}"><b>${n}</b><span class="small muted">${s}</span></button>`).join("")}</div>
     <div class="card"><div class="row between"><div class="grow"><b>Rücken schonen</b><p class="small muted">Keine schweren Übungen mit Last auf dem unteren Rücken. Wo der Rücken mitarbeitet, gibt es mehr Wiederholungen mit weniger Gewicht.</p></div><button class="toggle ${S.backCare ? "on" : ""}" data-a="back" role="switch" aria-checked="${S.backCare}" aria-label="Rücken schonen"></button></div></div>
@@ -4031,24 +4486,43 @@ function toast(msg, undo) {
 }
 
 /* ---------------- Audio & Wake Lock ----------------
-   Lehre aus Ringzeit: Auf dem iPhone schläft Web-Audio nach Sprachansagen oder Stille ein („interrupted“).
-   Darum spielen Gong und Pieptöne als echte Audiodateien (in der App erzeugte WAVs), freigeschaltet beim ersten Antippen.
-   Web-Audio bleibt nur als Rückfall und wird vor jedem Ton aufgeweckt. Ein dauerhafter „stiller Ton“ wird bewusst nicht
-   verwendet, weil er auf dem iPhone die Musik die ganze Zeit leiser machen würde. */
+   5.0 – aus Ringzeit (Teil 69–84 und 134, auf dem iPhone mit Spotify bestätigt):
+   - „Musik weiterlaufen lassen“ (Standard): Jeder Ton kommt nur aus Web Audio unter der Sitzung „ambient“ – so läuft er
+     über der Musik. Kein <audio>-Element und keine iPhone-Stimme: Beide übernehmen auf dem iPhone die Wiedergabe, halten die
+     Musik an, und das bleibt bis zum Schließen der App so. Ansagen kommen als vorab aufgenommene Stimme (voice/*.bin), die
+     ebenfalls über Web Audio läuft.
+   - „Aus“: Signaltöne als in der App erzeugte WAVs über feste <audio>-Elemente (zuverlässig, auch wenn Web Audio schläft),
+     Ansagen mit der aufgenommenen Stimme oder – wo ein Teil fehlt – mit der iPhone-Stimme.
+   Ein dauerhafter „stiller Ton“ wird bewusst nicht verwendet: Er würde laufende Musik die ganze Zeit leiser machen. */
 let actx = null;
-function wavURL(parts, dur) {
-  const rate = 22050, n = Math.floor(rate * dur), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
-  const w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+const musicMode = () => S.mixMusic !== false;
+/* In diesem App-Lauf hat schon ein <audio>-Ton oder die iPhone-Stimme die Wiedergabe übernommen (z. B. vorher mit
+   „Musik weiterlaufen lassen“ aus). Auf dem iPhone bleibt das bis zum Schließen der App hängen – die App sagt es dann einmal. */
+let audioTaken = false;
+function newCtx() { return new (window.AudioContext || window.webkitAudioContext)(); }
+function wakeCtx() {
+  try { actx = actx || newCtx(); if (actx.state !== "running") { const p = actx.resume(); if (p && p.catch) p.catch(() => {}); } } catch (e) { actx = actx || null; }
+  return actx;
+}
+/* Teiltöne [Frequenz, Lautstärke, Abklingzeit, Einsatz] → Abtastwerte (für die WAV-Datei und für Web Audio dieselben). */
+function synthSamples(parts, dur, rate) {
+  const n = Math.floor(rate * dur), out = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const t = i / rate; let x = 0;
     parts.forEach(([f, a, d, at]) => { if (t >= (at || 0)) { const tt = t - (at || 0); x += a * Math.sin(2 * Math.PI * f * tt) * Math.exp(-tt / d) * Math.min(1, tt * 400); } });
-    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 30000, true);
+    out[i] = Math.max(-1, Math.min(1, x)) * 0.915;
   }
+  return out;
+}
+function wavURL(parts, dur) {
+  const rate = 22050, s = synthSamples(parts, dur, rate), n = s.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(s[i] * 32767), true);
   return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
-/* Signaltöne: Teiltöne [Frequenz, Lautstärke, Abklingzeit, Einsatz] – in der App als WAV erzeugt, kein Download. */
+/* Signaltöne: Teiltöne [Frequenz, Lautstärke, Abklingzeit, Einsatz] – in der App erzeugt, kein Download. */
 const rep3 = (parts, gap, n) => Array.from({ length: n }, (_, i) => parts.map(([f, a, d]) => [f, a, d, i * gap])).flat();
 const SOUNDS = {
   gong: { n: "Gong", sub: "Warm, zweistufig", parts: [[660, 0.45, 0.5], [1822, 0.15, 0.25], [990, 0.4, 0.6, 0.18], [2733, 0.12, 0.3, 0.18]], dur: 1.4, f: 660 },
@@ -4060,25 +4534,47 @@ const SOUNDS = {
   aus: { n: "Kein Ton", sub: "Nur Ansage, falls eingeschaltet", parts: null },
 };
 const TICKS = { piep: { n: "Piep" }, tick: { n: "Leises Ticken" }, aus: { n: "Aus" } };
+function sndSpec(k) {
+  if (k === "beep") return [[[1046, 0.5, 0.06]], 0.18];
+  if (k === "low") return [[[784, 0.5, 0.07]], 0.2];
+  if (k === "tick") return [[[2400, 0.35, 0.012], [1200, 0.25, 0.02]], 0.08];
+  if (k === "goal") return [[[988, 0.45, 0.18], [1976, 0.12, 0.1], [988, 0.45, 0.18, 0.26], [1976, 0.12, 0.1, 0.26]], 0.8]; // Doppelton: Haltezeit erreicht
+  if (SOUNDS[k] && SOUNDS[k].parts) return [SOUNDS[k].parts.map(([f, a, d, t]) => [f, a * (SOUNDS[k].g || 1), d, t]), SOUNDS[k].dur];
+  return null;
+}
 const SND = {};
 function sndGet(k) {
   if (SND[k] !== undefined) return SND[k];
-  try {
-    if (k === "beep") SND[k] = wavURL([[1046, 0.5, 0.06]], 0.18);
-    else if (k === "low") SND[k] = wavURL([[784, 0.5, 0.07]], 0.2);
-    else if (k === "tick") SND[k] = wavURL([[2400, 0.35, 0.012], [1200, 0.25, 0.02]], 0.08);
-    else if (SOUNDS[k] && SOUNDS[k].parts) SND[k] = wavURL(SOUNDS[k].parts.map(([f, a, d, t]) => [f, a * (SOUNDS[k].g || 1), d, t]), SOUNDS[k].dur);
-    else SND[k] = null;
-  } catch (e) { SND[k] = null; }
+  try { const sp = sndSpec(k); SND[k] = sp ? wavURL(sp[0], sp[1]) : null; } catch (e) { SND[k] = null; }
   return SND[k];
 }
 function sndInit() { if (SND.ready) return; SND.ready = true; sndGet(S.sound || "gong"); sndGet("beep"); sndGet(S.tick === "tick" ? "tick" : "low"); }
+/* Web-Audio-Puffer je Ton (nur im Musik-Modus): einmal berechnet, danach wiederverwendet. */
+const WBUF = {};
+function webBuf(k) {
+  if (WBUF[k]) return WBUF[k];
+  const sp = sndSpec(k); if (!sp || !actx) return null;
+  const s = synthSamples(sp[0], sp[1], actx.sampleRate); const b = actx.createBuffer(1, s.length, actx.sampleRate);
+  b.getChannelData(0).set(s); return (WBUF[k] = b);
+}
+function webPlay(k, fallbackF) {
+  const c = wakeCtx(); if (!c) return;
+  const go = () => {
+    try {
+      const b = webBuf(k); if (!b) return synthNow(fallbackF);
+      const src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(c.currentTime + 0.02);
+    } catch (e) {}
+  };
+  if (c.state === "running") go(); else { try { const p = c.resume(); if (p && p.then) p.then(go, go); else go(); } catch (e) { go(); } }
+}
 /* iPhone: Safari spielt nur Ton-Elemente, die bei einer Berührung einmal gestartet wurden. Darum gibt es pro Ton ein festes
-   Element, das bei jeder Berührung (stumm) freigeschaltet und danach immer wieder verwendet wird – statt jedes Mal ein neues. */
+   Element, das bei jeder Berührung (stumm) freigeschaltet und danach immer wieder verwendet wird – statt jedes Mal ein neues.
+   Nur ohne Musik-Modus: Im Musik-Modus entsteht gar kein <audio>-Element. */
 const POOL = {};
-const poolKeys = () => [S.sound && S.sound !== "aus" ? S.sound : "gong", "beep", "low", "tick"];
+const poolKeys = () => [S.sound && S.sound !== "aus" ? S.sound : "gong", "beep", "low", "tick", "goal"];
 function primeAudio() {
   applyAudioMode();
+  if (musicMode()) return;
   poolKeys().forEach((k) => {
     const url = sndGet(k); if (!url) return;
     let el = POOL[k]; if (!el) { el = POOL[k] = new Audio(); el.preload = "auto"; el.setAttribute("playsinline", ""); }
@@ -4090,40 +4586,40 @@ function primeAudio() {
 }
 function playSnd(k, fallbackF) {
   applyAudioMode();
+  if (musicMode()) return webPlay(k, fallbackF);
   sndInit(); const url = sndGet(k);
-  if (!url) return synth(fallbackF);
-  const el = POOL[k];
+  if (!url) return synthNow(fallbackF);
+  const el = POOL[k]; audioTaken = true;
   try {
-    if (el && el._src === url) { el.muted = false; el.pause(); el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => synth(fallbackF)); return; }
-    const a = new Audio(url); const p = a.play(); if (p && p.catch) p.catch(() => synth(fallbackF)); return;
+    if (el && el._src === url) { el.muted = false; el.pause(); el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => synthNow(fallbackF)); return; }
+    const a = new Audio(url); const p = a.play(); if (p && p.catch) p.catch(() => synthNow(fallbackF)); return;
   } catch (e) {}
-  synth(fallbackF);
+  synthNow(fallbackF);
 }
-function synth(f) {
-  applyAudioMode();
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const go = () => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f || 880; g.gain.setValueAtTime(0.0001, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.25, actx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.35); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.4); };
-    if (actx.state === "running") return go();
-    const p = actx.resume(); if (p && p.then) p.then(go, go); else go();
-  } catch (e) {}
+function synthNow(f) {
+  const c = wakeCtx(); if (!c) return;
+  const go = () => { try { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f || 880; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.25, c.currentTime + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.3); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.32); } catch (e) {} };
+  if (c.state === "running") go(); else { try { const p = c.resume(); if (p && p.then) p.then(go, go); else go(); } catch (e) { go(); } }
 }
 function beep(f) { const t = S.tick || "piep"; if (t === "aus") return; if (t === "tick") return playSnd("tick", 2400); playSnd(f && f < 900 ? "low" : "beep", f || 1046); }
-/* Freischalten beim ersten Antippen irgendwo in der App (iOS erlaubt Ton erst nach einer Berührung). */
+/* Freischalten bei Berührungen (iOS erlaubt Ton erst nach einer Berührung): ein stiller Web-Audio-Baustein im Tipp,
+   ohne Musik-Modus zusätzlich die <audio>-Töne und die iPhone-Stimme. */
+function tapAudio() {
+  applyAudioMode();
+  try { const c = wakeCtx(); if (c) { const src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, 22050); src.connect(c.destination); src.start(0); } } catch (e) {}
+  if (!musicMode()) primeAudio();
+}
 let audioUnlocked = false;
 function unlockAudio() {
-  applyAudioMode();
+  tapAudio();
   if (audioUnlocked) return; audioUnlocked = true;
-  sndInit();
-  primeAudio();
-  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== "running") actx.resume(); } catch (e) {}
-  try { if (speechOn() && window.speechSynthesis) { const u = makeUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+  if (!musicMode()) { sndInit(); try { if (speechOn() && window.speechSynthesis) { const u = makeUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {} }
+  voiceLoad();
 }
 document.addEventListener("pointerdown", unlockAudio, { once: true, capture: true });
 document.addEventListener("touchend", unlockAudio, { once: true, capture: true });
-/* Bei jeder Berührung prüfen, ob alle Töne (auch ein neu gewählter Signalton) freigeschaltet sind; WebAudio wieder wecken. */
-document.addEventListener("touchend", () => { primeAudio(); try { if (actx && actx.state !== "running") actx.resume(); } catch (e) {} }, { capture: true, passive: true });
-document.addEventListener("click", () => primeAudio(), { capture: true, passive: true });
+document.addEventListener("touchend", tapAudio, { capture: true, passive: true });
+document.addEventListener("click", () => { if (!musicMode()) primeAudio(); }, { capture: true, passive: true });
 let wl = null;
 async function wakeLock() { try { if (navigator.wakeLock) wl = await navigator.wakeLock.request("screen"); } catch (e) {} }
 
@@ -4359,6 +4855,11 @@ function limitAskCard() {
    auch wenn man sie selbst nicht findet. Ziele in HELP_GO: v = Ansicht, p = Profilbereich, h = Verlaufsansicht,
    sel = Stelle (die erste sichtbare passende), run = eigene Aktion. Ein laufendes Training wird nicht angefasst. */
 const HELP_GO = {
+  keep: { v: "prof", p: "ziel", sel: "[data-a=keepnew]" },
+  move: { v: "home", now: true, sel: "[data-a=moveopen]" },
+  deload: { v: "prof", p: "ziel", sel: "[data-a=deloadstart], [data-a=deloadend], [data-a=deloadundo]" },
+  hints: { v: "prof", p: "app", sel: "[data-a=hinton]" },
+  update: { v: "prof", p: "daten", sel: "[data-a=updcheck], [data-a=updnow]" },
   start: { v: "home", now: true, sel: "[data-a=start], [data-a=resume], .unit" },
   week: { v: "home", now: true, sel: ".unit" },
   weeknext: { v: "home", sel: "[data-a=weeknext]" },
@@ -4377,7 +4878,7 @@ const HELP_GO = {
   cex: { v: "lib", sel: "[data-a=cexnew]" },
   voice: { v: "prof", p: "ton", sel: "[data-a=ptoggle][data-k=voice]" },
   sound: { v: "prof", p: "ton", sel: "[data-a=soundtest]" },
-  music: { v: "prof", p: "ton", sel: "#pmusic" },
+  music: { v: "prof", p: "ton", sel: "[data-a=audiomode], #pmusic" },
   progress: { v: "hist", h: "prog" },
   sessions: { v: "hist", h: "list", sel: "[data-a=sessionedit], .card" },
   meas: { v: "hist", h: "meas", sel: "[id^=m-]" },
@@ -4423,8 +4924,9 @@ const HELP = [
   ["Übungen", "Kann ich eine eigene Übung anlegen?", "Ja, unter Übungen „Eigene Übung“. Sie richtet sich nach einer Vorlage – so gelten Einschränkungen und Gewichtsvorschläge auch für sie.", "cex", "lib"],
   ["Ton", "Ich höre im Training nichts.", "Prüfe den Lautlos-Schalter am iPhone und die Lautstärke während eines Tons. Unter Ton & Musik kannst du alles testen; manchmal hilft es, die App einmal ganz zu schließen.", "sound", "prof"],
   ["Ton", "Wie schalte ich die Sprachansage aus?", "Unter Ton & Musik → Sprachansage. Signaltöne bleiben, wenn du willst.", "voice", "prof"],
-  ["Ton", "Kann meine Musik weiterlaufen?", "Ja, mit „Musik weiterlaufen lassen“ unter Ton & Musik. Gong und Countdown kommen dann über deine Musik; die Sprachansage pausiert so lange, weil das iPhone für Sprache die Musik anhalten würde.", "music", "prof"],
-  ["Ton", "Meine Musik stoppt bei Ansagen und startet nicht wieder.", "Schalte unter Ton & Musik „Musik weiterlaufen lassen“ ein. Dann spricht die App auf dem iPhone nicht mehr, und die Musik läuft durch – die Signaltöne sagen dir, wann es weitergeht.", "music", "prof"],
+  ["Ton", "Kann meine Musik weiterlaufen?", "Ja, mit „Musik weiterlaufen lassen“ unter Ton & Musik (Standard). Gong, Countdown und Ansagen kommen dann über deine Musik – die Ansagen mit der eingebauten Stimme. Lautlos-Schalter am iPhone aus.", "music", "prof"],
+  ["Ton", "Meine Musik stoppt trotzdem.", "Hat vorher etwas die Wiedergabe übernommen (z. B. mit ausgeschalteter Musik-Einstellung), bleibt das auf dem iPhone hängen: die App einmal ganz schließen und neu öffnen. Danach läuft die Musik durch.", "music", "prof"],
+  ["Ton", "Wie klingt die Stimme – und gibt es eine andere?", "Unter Ton & Musik → Stimme: weiblich oder männlich, mit „Ansage testen“. Die Stimme lädt einmal mit Internet (ca. 3–4 MB) und funktioniert danach auch offline.", "voice", "prof"],
   ["Fortschritt", "Wo sehe ich meine Fortschritte?", "Unter Verlauf → Fortschritt siehst du je Übung, wie sich Gewicht und Wiederholungen entwickeln, dazu Rekorde und Abzeichen.", "progress", "hist home"],
   ["Fortschritt", "Wie trage ich Körpermaße ein?", "Unter Verlauf → Maße. Taille, Hüfte und mehr – am besten immer zur gleichen Tageszeit.", "meas", "hist"],
   ["Fortschritt", "Was sind die Perlen nach dem Training?", "Jede Einheit des Monats ist eine Perle – Kraft, Mini, Pilates und Mobility in eigenen Farben. Kein Ziel, nur was du geschafft hast.", "", "hist home"],
@@ -4432,7 +4934,7 @@ const HELP = [
   ["App", "Wie viele Kalorien brauche ich ungefähr?", "Unter „Zum Lesen“ gibt es einen Rechner: Grundumsatz mal Aktivität, nur als grobe Schätzung. Nichts davon wird gespeichert.", "read", "home prof"],
   ["Fortschritt", "Gibt es einen Jahresrückblick?", "Ja: Ab Dezember auf der Startseite, jederzeit unter Verlauf → Rückblick.", "review", "hist"],
   ["Fortschritt", "Wo trage ich Größe, Gewicht oder Geburtstag ein?", "Im Profil unter „Du & deine Figur“. Freiwillig – an deinem Geburtstag feiert die App mit dir.", "body", "prof"],
-  ["Aussehen", "Wie ändere ich Outfit und Frisur meiner Figur?", "Im Profil unter „Du & deine Figur“. So trainiert deine Figur in allen Animationen.", "figure", "prof"],
+  ["Aussehen", "Wie ändere ich meine Figur?", "Im Profil unter „Du & deine Figur“: Outfit, Statur, Geschlecht, Hautfarbe, Frisur und Bart. So trainiert deine Figur in allen Animationen.", "figure", "prof"],
   ["Aussehen", "Die App zeigt mir zu viele Zahlen.", "Unter Darstellung „Einfach“ wählen – dann siehst du nur das Wichtigste.", "view", "prof home"],
   ["Aussehen", "Hell, dunkel oder andere Farbe?", "Unter Darstellung wählst du Hell, Dunkel oder Automatisch und deine Akzentfarbe.", "theme", "prof"],
   ["Aussehen", "Wie schalte ich Schnee, Blüten und Festtagsgrüße aus?", "Unter Darstellung → „Jahreszeiten & Feste“.", "design", "prof"],
@@ -4441,6 +4943,14 @@ const HELP = [
   ["Daten", "Wie mache ich ein Backup?", "Unter Daten & Backup → „Backup speichern“ und die Datei z. B. in Dateien oder per Mail sichern.", "backup", "prof"],
   ["Daten", "Neues Handy – wie bekomme ich meine Daten rüber?", "Auf dem alten Handy ein Backup speichern, auf dem neuen die App installieren und unter Daten & Backup „Backup laden“.", "restore", "prof"],
   ["Daten", "Kann ich meiner Physiotherapeutin zeigen, was ich mache?", "Unter Daten & Backup → „Auszug für Physio oder Trainerin“: die letzten 4 Wochen als Text zum Teilen.", "report", "prof"],
+  ["Training", "Wie funktioniert die Stoppuhr beim Halten?", "Bei Unterarmstütz, Seitstütz, Wandsitzen & Co. „Halten starten“ antippen. Beim Ziel kommt ein Doppelton, die Uhr läuft weiter, bis du „Stopp“ tippst – eingetragen wird die wirklich gehaltene Zeit. Seitstütz: erst links, 10 s Wechsel, dann rechts; es zählt die schwächere Seite.", "", "home"],
+  ["Training", "Was heißt „Leichter“ und „Schwerer“?", "Liegestütz, Kniebeuge und Brücke gibt es in Stufen – von der Wand bis zum Boden, vom Stuhl bis zum einbeinigen Split Squat. Die gewählte Stufe merkt sich die App. Zweimal hintereinander das Ziel geschafft? Dann schlägt sie die nächste vor.", "", "home"],
+  ["Training", "Urlaub oder Feiertage – was mache ich mit meinem Plan?", "Trag unter Ziel & Belastung „Form halten“ ein: 2–3 kurze Einheiten pro Woche, zu Hause oder im Studio. Dein Plan ruht, nichts gilt als verpasst, danach geht es normal weiter.", "keep", "home prof"],
+  ["Training", "Ich war spazieren oder schwimmen – zählt das?", "Ja: Auf der Startseite „Bewegung eintragen“. Es zählt für deine Woche, nicht als Trainingseinheit.", "move", "home"],
+  ["Training", "Kann ich eine Entlastungswoche selbst starten oder beenden?", "Ja, unter Ziel & Belastung → Entlastungswoche: jetzt starten, beenden oder rückgängig machen.", "deload", "prof"],
+  ["Aussehen", "Zu viele Hinweise auf der Startseite?", "Die meisten Hinweise haben ein × zum Ausblenden. Zurückholen kannst du sie unter Darstellung → „Hinweise & Extras“.", "hints", "home prof"],
+  ["Daten", "Ich habe ein falsches Backup geladen.", "Unter Daten & Backup → „Rückgängig“: Die App hat direkt vor dem Laden eine Sicherheitskopie angelegt.", "backup", "prof"],
+  ["App", "Wie bekomme ich die neueste Version?", "Unter Daten & Backup → „Nach Update suchen“. Neue Versionen kommen sonst von selbst beim nächsten Öffnen. Deine Daten bleiben dabei immer erhalten.", "update", "prof"],
   ["App", "Kann ich die Tour nochmal sehen?", "Ja – sie zeigt dir in acht Stationen die wichtigsten Stellen.", "tour", "home prof"],
   ["App", "Was ist neu?", "Hier stehen alle Neuerungen der letzten Versionen.", "news", "prof"],
   ["App", "Wo finde ich Hintergrundwissen?", "Unter „Zum Lesen“: Krafttraining ab 40, Rücken, Beckenboden, Gleichgewicht, Erholung und mehr – mit Quellen.", "read", "home prof"],
@@ -4694,6 +5204,19 @@ function checkBackup(o) {
   } catch (e) { console.error(e); return { ok: false, why: "Das Backup ist beschädigt und lässt sich nicht sicher übernehmen.", err: String((e && e.message) || e) }; }
   finally { S = old; registerCustom(); U.hist = oldU.hist; U.view = oldU.view; NOSAVE = false; }
 }
+/* 5.0 (aus Ringzeit Teil 41): Direkt vor dem Ersetzen eine Sicherheitskopie der bisherigen Daten. Unter Daten & Backup
+   gibt es dann „Rückgängig“ (zurück zum Stand vor dem Laden) und „Verwerfen“. Passt keine Kopie mehr in den Speicher,
+   fragt die App noch einmal, bevor sie ohne Rückweg ersetzt. */
+const UNDO_KEY = KEY + ".vorImport";
+function importCopy() {
+  try { const raw = localStorage.getItem(KEY); if (raw == null) return true; localStorage.setItem(UNDO_KEY, raw); localStorage.setItem(UNDO_KEY + "At", new Date().toISOString()); return localStorage.getItem(UNDO_KEY) === raw; } catch (e) { try { localStorage.removeItem(UNDO_KEY); localStorage.removeItem(UNDO_KEY + "At"); } catch (e2) {} return false; }
+}
+function importUndoAt() { try { return localStorage.getItem(UNDO_KEY) ? localStorage.getItem(UNDO_KEY + "At") || "" : null; } catch (e) { return null; } }
+function importUndo() {
+  try { const raw = localStorage.getItem(UNDO_KEY); if (!raw) return toast("Keine Sicherheitskopie vorhanden."); safeParse(raw); localStorage.setItem(KEY, raw); localStorage.removeItem(UNDO_KEY); localStorage.removeItem(UNDO_KEY + "At"); location.reload(); }
+  catch (e) { toast("Die Sicherheitskopie ließ sich nicht wiederherstellen."); }
+}
+function importDrop() { try { localStorage.removeItem(UNDO_KEY); localStorage.removeItem(UNDO_KEY + "At"); } catch (e) {} render(); toast("Sicherheitskopie verworfen"); }
 function applyBackup(chk) {
   const old = S; S = chk.st; registerCustom(); save();
   if (!storageOK) { S = old; registerCustom(); storageOK = true; save(); toast("Das Backup konnte nicht gespeichert werden. Deine bisherigen Daten bleiben."); return false; }
@@ -4709,7 +5232,8 @@ document.getElementById("imp").addEventListener("change", (e) => {
     pendingImport = chk;
     const d = new Date(o.exported); const ds = isNaN(d) ? "unbekanntem Datum" : d.toLocaleDateString("de-DE");
     const rep = chk.notes.length ? ` Beim Prüfen wird repariert: ${chk.notes.join("; ")}.` : "";
-    openSheet(() => confirmSheet("Backup laden?", `Backup vom ${ds} mit ${chk.n} ${chk.n === 1 ? "Einheit" : "Einheiten"}. Es ersetzt alle Daten auf diesem Gerät.${rep}`, "import2", "Backup laden"));
+    const now = `Jetzt auf diesem Gerät: ${S.sessions.length} ${S.sessions.length === 1 ? "Einheit" : "Einheiten"}.`;
+    openSheet(() => confirmSheet("Backup laden?", `Backup vom ${ds} mit ${chk.n} ${chk.n === 1 ? "Einheit" : "Einheiten"} und ${chk.st.days.length} ${chk.st.days.length === 1 ? "Trainingstag" : "Trainingstagen"}. ${now} Das Backup ersetzt alle Daten auf diesem Gerät – vorher legt die App eine Sicherheitskopie an, du kannst es also rückgängig machen.${rep}`, "import2", "Backup laden"));
   });
 });
 
@@ -4789,6 +5313,10 @@ document.addEventListener("click", (e) => {
     case "daytype": S.dayType = d.k; save(); render(); break;
     case "setupday": U.setup.day = d.k; render(); break;
     case "hair": S.hair = Object.assign({}, S.hair, { style: d.k }); save(); render(); break;
+    case "figbody": S.fig = Object.assign({}, S.fig, { body: BUILDS[d.k] ? d.k : "mittel" }); save(); applyOutfit(); render(); break;
+    case "figsex": { const was = (S.fig || {}).sex || "w"; S.fig = Object.assign({}, S.fig, { sex: SEXES[d.k] ? d.k : "w" }); const h = S.hair || {}; if (!h.style || h.style === SEXES[was].hair) S.hair = Object.assign({}, h, { style: SEXES[S.fig.sex].hair }); save(); applyOutfit(); render(); break; }
+    case "figskin": S.fig = Object.assign({}, S.fig, { skin: SKINS.some(([c]) => c === d.c) ? d.c : "" }); save(); applyOutfit(); render(); break;
+    case "figbeard": S.fig = Object.assign({}, S.fig, { beard: !(S.fig || {}).beard }); save(); render(); break;
     case "haircol": S.hair = Object.assign({}, S.hair, { color: d.c }); save(); applyOutfit(); render(); break;
     case "ocolor": S.outfitCustom = Object.assign(customOutfit(), { [d.k]: d.c }); delete S.outfitCustom.id; delete S.outfitCustom.n; save(); applyOutfit(); render(); break;
     case "calexport": calExport(); break;
@@ -4803,6 +5331,10 @@ document.addEventListener("click", (e) => {
     case "sharego": { const dd = S.days[+d.i]; const url = PWA.base + "?tag=" + dayCode(dd); if (navigator.share) navigator.share({ title: "Trainingstag: " + dd.name, text: `${S.name || "Ich"} teilt einen Trainingstag aus Selfcare Studio`, url }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Link kopiert"), () => {}); break; }
     case "sharecopy": { const ta = document.getElementById("sharecode"); try { navigator.clipboard.writeText(ta.value).then(() => toast("Kopiert"), () => { ta.select(); }); } catch (err) { ta.select(); } break; }
     case "importopen": openSheet(() => importSheet()); break;
+    case "importundo": openSheet(() => confirmSheet("Zurück zum Stand vor dem Laden?", "Die Daten vor dem letzten Backup-Laden kommen zurück. Was seitdem trainiert wurde, geht dabei verloren.", "importundo2", "Zurückholen")); break;
+    case "importundo2": importUndo(); break;
+    case "importdrop": importDrop(); break;
+    case "updcheck": updCheck(); break;
     case "importcheck": { const v = (document.getElementById("importcode")?.value || "").trim(); const m = v.match(/[?&]tag=([A-Za-z0-9_-]+)/); const code = m ? m[1] : v; openSheet(() => importSheet(code)); break; }
     case "rescue-finish": rescueFinish(); break;
     case "repairok": U.repair = null; render(); break;
@@ -4816,7 +5348,7 @@ document.addEventListener("click", (e) => {
     case "breathe": U.breath = { min: (S.breathMin || 4), run: false }; go("breathe"); break;
     case "breathmin": S.breathMin = +d.k; U.breath.min = +d.k; save(); render(); break;
     case "breathgo": U.breath = { min: U.breath.min, run: true, start: Date.now(), ph: "" }; unlockAudio(); wakeLock(); gong(); render(); break;
-    case "breathstop": U.breath.run = false; U.breath.done = true; render(); break;
+    case "breathstop": U.breath.run = false; U.breath.done = true; sayStop(); render(); break;
     case "flowtheme": U.flowSel.theme = d.k; renderSheet(); break;
     case "flowmin": U.flowSel.min = +d.k; S.flowPref = S.flowPref || {}; S.flowPref[U.flowSel.cat] = { min: +d.k }; save(); renderSheet(); break;
     case "flowcat": U.flowSel.cat = d.k; U.flowSel.theme = d.k === "mobility" ? "abends" : "mitte"; renderSheet(); break;
@@ -4833,7 +5365,9 @@ document.addEventListener("click", (e) => {
     case "backupsnooze": S.backupSnooze = new Date().toISOString(); save(); render(); break;
     case "feedback": openSheet(feedbackSheet); break;
     case "fbcopy": { const ta = document.getElementById("fbtext"); try { navigator.clipboard.writeText(ta.value).then(() => toast("Kopiert"), () => ta.select()); } catch (err) { ta.select(); } break; }
-    case "audiomode": S.mixMusic = S.mixMusic === false; applyAudioMode(); save(); render(); break;
+    case "audiomode": S.mixMusic = S.mixMusic === false; resetAudioCtx(); applyAudioMode(); save(); render(); if (musicMode() && audioTaken && audioSessionOk()) toast("Damit deine Musik weiterläuft: App einmal ganz schließen und neu öffnen."); break;
+    case "callvoice": S.callVoice = d.k === "m" ? "m" : "f"; voiceStop(); save(); render(); voiceTest(); break;
+    case "voicetest": voiceTest(); break;
     case "soundtest": openSheet(soundSheet); break;
     case "soundpick": unlockAudio(); S.sound = d.k; save(); renderSheet(); primeAudio(); setTimeout(gong, 60); break;
     case "resttone": unlockAudio(); S.restTone = d.k === "1"; save(); renderSheet(); if (S.restTone) { primeAudio(); setTimeout(restTone, 60); } break;
@@ -4843,7 +5377,7 @@ document.addEventListener("click", (e) => {
     case "limit": S.limits = S.limits || {}; S.limits[d.k] = !S.limits[d.k]; delete S.limitsNone; if (U.view === "home" && !S.limitsAsked) U.limAsking = true; else S.limitsAsked = true; save(); render(); break;
     case "limitnone": S.limits = {}; S.limitsNone = true; S.limitsAsked = true; save(); render(); if (U.view === "home") toast("Danke! Änderbar im Profil unter Einschränkungen."); break;
     case "limitok": S.limitsAsked = true; save(); render(); toast("Danke! Diese Übungen schlägt die App nicht mehr vor."); break;
-    case "ptoggle": S[d.k] = d.k === "voice" ? S.voice === false : !S[d.k]; save(); render(); if (d.k === "voice" && S.voice !== false) say("Sprachansage ist an."); break;
+    case "ptoggle": S[d.k] = d.k === "voice" ? S.voice === false : !S[d.k]; save(); render(); if (d.k === "voice") { if (S.voice !== false) { voiceLoad(); say("Sprachansage ist an."); } else sayStop(); } break;
     case "news": openSheet(newsSheet); break;
     case "tour": tourStart(); break;
     case "readlist": openSheet(readList()); break;
@@ -4857,6 +5391,26 @@ document.addEventListener("click", (e) => {
     case "busy": { const b = U.setup.busy; const i = b.indexOf(d.e); i >= 0 ? b.splice(i, 1) : b.push(d.e); render(); break; }
     case "go-train": startTrain(); break;
     case "setdone": setDone(); break;
+    case "holdgo": holdGo(); break;
+    case "keepnew": U.keepF = null; U.keepErr = ""; openSheet(() => keepSheet("")); break;
+    case "keepedit": U.keepF = null; U.keepErr = ""; openSheet(() => keepSheet(d.k)); break;
+    case "keepf": { const F = U.keepF; if (!F) break; F[d.k] = d.k === "n" || d.k === "min" ? +d.v : d.v; renderSheet(); break; }
+    case "keepsave": keepSave(); break;
+    case "keepdel": S.keep = keepList().filter((p) => p.id !== d.k); save(); closeSheet(); render(); toast("Zeitraum gelöscht"); break;
+    case "keepend": { const y = isoDay(addDays(new Date(), -1)); S.keep = keepList().map((p) => (p.id === d.k ? { ...p, to: y < p.from ? p.from : y } : p)).filter((p) => !(p.id === d.k && y < p.from)); save(); render(); toast("Form halten beendet – dein Plan läuft wieder."); break; }
+    case "keepno": S.keepAsk = new Date().getFullYear(); save(); render(); break;
+    case "keepgo": keepGo(); break;
+    case "moveopen": U.moveF = null; openSheet(moveSheet); break;
+    case "movef": { const F = U.moveF; if (!F) break; F[d.k] = d.k === "min" ? +d.v : d.v; renderSheet(); break; }
+    case "movesave": { const F = U.moveF; if (!F || !MOVES[F.k]) break; S.moves = moveList().concat([{ id: uid(), k: F.k, min: F.min, d: F.d }]).slice(-400); U.moveF = null; save(); closeSheet(); render(); toast(`${MOVES[F.k][1]} eingetragen – jede Bewegung zählt.`); break; }
+    case "movedel": { const m = moveList().find((x) => x.id === d.k); S.moves = moveList().filter((x) => x.id !== d.k); save(); render(); if (m) toast("Bewegung gelöscht", () => { S.moves = moveList().concat([m]); save(); render(); }); break; }
+    case "deloadstart": case "deloadend": case "deloadundo": deloadAct(a); break;
+    case "hidehint": S.hide = Object.assign({}, S.hide, { [d.k]: true }); save(); render(); toast("Ausgeblendet. Zurückholen: Profil → Darstellung → Hinweise & Extras", () => { delete S.hide[d.k]; save(); render(); }); break;
+    case "hinton": { S.hide = Object.assign({}, S.hide); if (S.hide[d.k]) delete S.hide[d.k]; else S.hide[d.k] = true; save(); render(); break; }
+    case "morehints": U.moreHints = !U.moreHints; break;
+    case "ladder": ladderSwap(d.x); break;
+    case "holdstop": holdStop(); break;
+    case "holdcancel": { const A = S.active; A.hold = null; save(); render(); break; }
     case "cardio": { const A = S.active; const st = curStep(); st.ex = d.x; st.eq = (CARDIO.find((c) => c.id === d.x) || {}).eq || ""; if (st.eq) markBusy([]); A.ph = "prep"; A.end = Date.now() + 10000; say(`Gleich: ${EXM[d.x].n}`); save(); render(); break; }
     case "warmyes": { const it = itemById(curStep().id); addWarmSet(it); S.active.msg = ""; save(); render(); break; }
     case "warmcancel": { const it = itemById(curStep().id); const j = it.log.findIndex((q) => !q.done); if (j >= 0 && it.log[j].warm) it.log.splice(j, 1); it.warmAsk = false; S.active.msg = ""; save(); render(); break; }
@@ -4888,7 +5442,7 @@ document.addEventListener("click", (e) => {
     case "tr-jump": closeSheet(); jumpTo(+d.p); break;
     case "tr-remove": { removeStep(+d.p); save(); renderSheet(); render(); break; }
     case "tr-restore": { restoreStep(+d.p); save(); renderSheet(); render(); const q = S.active.steps[+d.p]; toast(`${q && q.k === "item" ? EXM[itemById(q.id).ex].n : "Die Übung"} ist wieder dabei.`); break; }
-    case "tr-pause": { const A = S.active; if (A && (A.ph === "prep" || A.ph === "work") && !A.paused) A.paused = Math.max(0, A.end - Date.now()); save(); go("home"); break; }
+    case "tr-pause": { const A = S.active; if (A && (A.ph === "prep" || A.ph === "work") && !A.paused) A.paused = Math.max(0, A.end - Date.now()); sayStop(); save(); go("home"); break; }
     case "finish": closeSheet(); finishPrompt(false); break;
     case "finish2": closeSheet(); finishSession(); break;
     case "discard": openSheet(() => confirmSheet("Einheit verwerfen?", "Nichts von heute wird gespeichert.", "discard2", "Verwerfen")); break;
@@ -4962,7 +5516,7 @@ document.addEventListener("click", (e) => {
       else openSheet(() => copySheet(txt));
       break;
     }
-    case "import2": if (pendingImport) { const chk = pendingImport; pendingImport = null; closeSheet(); if (applyBackup(chk)) { toast(chk.notes.length ? "Backup geladen – mit Reparaturen" : "Backup geladen"); U.view = S.setup ? (S.active ? (S.active.flow ? "flow" : "train") : "home") : "ob"; } render(); } break;
+    case "import2": if (pendingImport) { if (!importCopy() && !U.noCopyOk) { U.noCopyOk = true; openSheet(() => confirmSheet("Ohne Sicherheitskopie laden?", "Für eine Sicherheitskopie deiner bisherigen Daten ist kein Platz mehr. Wenn du jetzt lädst, gibt es keinen Weg zurück. Speichere am besten vorher ein Backup.", "import2", "Trotzdem laden")); break; } U.noCopyOk = false; const chk = pendingImport; pendingImport = null; closeSheet(); if (applyBackup(chk)) { toast(chk.notes.length ? "Backup geladen – mit Reparaturen" : "Backup geladen"); U.view = S.setup ? (S.active ? (S.active.flow ? "flow" : "train") : "home") : "ob"; } render(); } break;
     case "reset": openSheet(() => confirmSheet("Alle Daten löschen?", "Plan, Verlauf und Einstellungen werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.", "reset2", "Endgültig löschen")); break;
     case "reset2": S = defaults(); registerCustom(); save(); U.ob = 0; U.view = "ob"; closeSheet(); render(); break;
     case "sheetclose": closeSheet(); render(); break;
@@ -5003,6 +5557,7 @@ document.addEventListener("input", (e) => {
   if (k === "sessionlog" && U.sessionEdit) U.sessionEdit.data.items[+t.dataset.i].log[+t.dataset.j][t.dataset.k]=t.value;
   if (k === "sessionflow" && U.sessionEdit) U.sessionEdit.data.items[+t.dataset.i].sec=t.value;
   if (k === "name") { S.name = t.value.trim(); save(); }
+  if ((k === "keepfrom" || k === "keepto") && U.keepF) U.keepF[k === "keepfrom" ? "from" : "to"] = t.value;
   if (k && k.startsWith("kcal-")) { U.kcal = U.kcal || {}; U.kcal[k.slice(5)] = t.value; const o = document.getElementById("kcalout"); if (o) o.innerHTML = kcalOut(); return; }
   if (k === "helpq") { U.helpQ = t.value; const L = document.getElementById("helplist"); if (L) L.innerHTML = helpList(U.helpQ); return; }
   if (k === "cex" && U.cex) { U.cex[t.dataset.f] = t.value; if (t.dataset.f === "base") renderSheet(); }
@@ -5034,6 +5589,9 @@ setInterval(() => {
   const el = document.getElementById("elapsed"); if (el && S.active) el.textContent = Math.floor((Date.now() - S.active.start) / 60000) + " Min";
 }, 250);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.active) wakeLock(); });
+/* 5.0: Die eingebaute Stimme lädt 8 s nach dem Start im Hintergrund (nur mit Internet und eingeschalteter Ansage) –
+   nicht erst im ersten Training. Danach liegt sie im eigenen Speicher und übersteht App-Updates. */
+setTimeout(() => { try { if (S.setup && S.voice !== false && navigator.onLine !== false) voiceLoad(); } catch (e) {} }, 8000);
 
 /* Start: gespeicherte Daten prüfen, erst jetzt sind alle Tabellen definiert. Wird etwas repariert, bleibt die
    Originalfassung unter „satzwerk.v1.vorReparatur“ liegen und ein Hinweis erscheint – nichts verschwindet still. */
@@ -5080,7 +5638,19 @@ if ("serviceWorker" in navigator) {
       const offer = (w) => { if (w && navigator.serviceWorker.controller && window.scUpdateReady) window.scUpdateReady(() => w.postMessage({ type: "skip" })); };
       if (reg.waiting) offer(reg.waiting);
       reg.addEventListener("updatefound", () => { const w = reg.installing; if (w) w.addEventListener("statechange", () => { if (w.state === "installed") offer(w); }); });
-      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+      /* Zurück im Vordergrund: höchstens alle 30 Minuten leise nachsehen */
+      let last = Date.now();
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - last > 30 * 60 * 1000) { last = Date.now(); reg.update().catch(() => {}); } });
+      /* „Nach Update suchen“: fragt sofort; eine neue Version übernimmt nach dem Installieren direkt (Seite lädt neu). */
+      window.scUpdateCheck = async () => {
+        last = Date.now();
+        try { await reg.update(); } catch (e) { return "offline"; }
+        const w = reg.installing || reg.waiting; if (!w) return "none";
+        const go = () => w.postMessage({ type: "skip" });
+        if (w.state === "installed") go(); else w.addEventListener("statechange", () => { if (w.state === "installed") go(); });
+        setTimeout(() => location.reload(), 10000);
+        return "new";
+      };
     }).catch(() => {});
   });
   let reloaded = false;

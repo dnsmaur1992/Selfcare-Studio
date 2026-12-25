@@ -15,11 +15,29 @@ Offene Wünsche für die nächsten Versionen. Erledigtes steht unten mit Version
 - [ ] **Auf Android prüfen** (bisher nur iPhone).
 - [ ] **Arbeitsweise:** Das Repo direkt in die Claude-Sitzung einbinden (wie bei Ringzeit; claude.ai → Einstellungen → Konnektoren → GitHub). Dann kann Claude `TODO.md`, Doku und Code im Repo lesen und mit Schreibrechten direkt committen, statt dass jede Datei per Handy hochgeladen werden muss. Quellcode dann wie bei Ringzeit unter `src/`, `index.html` wird daraus gebaut.
 
+## 5.0 auf dem iPhone prüfen
+- [ ] Spotify an, „Musik weiterlaufen lassen“ an, App frisch geöffnet: Training mit Satzpause – Gong, Countdown und Ansage („Weiter: Satz 2 …“) über der Musik, Spotify läuft weiter.
+- [ ] Ton & Musik → „Ansage testen“ mit weiblicher und männlicher Stimme; Zustand „Bereit (610 Bausteine)“.
+- [ ] Seitstütz mit Stoppuhr: links, Seitenwechsel, rechts; Eintrag im Verlauf.
+- [ ] Form halten eintragen, kurze Einheit zu Hause starten; Leichter/Schwerer an Liegestütz.
+- [ ] „Nach Update suchen“ nach dem Hochladen.
+
 ## Ideen (besprochen, noch nicht beauftragt)
 - **Aus Ringzeit, noch nicht übernommen:** Fastenzeit-/Ramadan-Modus (leichtere Einheiten); Englisch; Release-Werkzeug mit Dev- und stabiler App (erst sinnvoll mit Code im Repo statt Einzeldatei).
 
+## Aus Ringzeit bewusst nicht übernommen (5.0)
+- **Plyo-Teil in jeder Krafteinheit** (Sprungkniebeugen, Klatsch-Liegestütz): Mit Rücken- und Gelenkrücksicht ab 40 kein Standard. Halten zum Abschluss ebenfalls nicht gewählt.
+- **Profil-Unterseiten eine Ebene tiefer:** Das Selfcare-Profil ist schon nach Themen aufgeteilt.
+
 ## Bewusst nicht umgesetzt
 - **Unhörbarer Dauerton** gegen das Einschlafen der Audioausgabe (Ringzeit-Idee): Er würde laufende Musik auf dem iPhone dauerhaft leiser stellen. Stattdessen Gong als echte Tondatei und Freischalten beim ersten Antippen.
+
+## Erledigt in Version 5.0
+- [x] Ton im Musik-Modus nur über Web Audio, aufgenommene Stimme (Kerstin/Thorsten, CC0), große 3 · 2 · 1, Gong bei verspätetem Takt.
+- [x] Stoppuhr für Halteübungen mit Seiten; Stufen Leichter/Schwerer; 15 Haus-Übungen.
+- [x] Form halten, Bewegung eintragen, Entlastungswoche selbst steuern.
+- [x] Figur: Statur, Geschlecht, Hautfarbe, Bart.
+- [x] Ruhigere Startseite mit ausblendbaren Hinweisen, Nach Update suchen, Backup-Laden mit Rückgängig, Balken im Verlauf.
 
 ## Erledigt in Version 4.3
 - [x] Zeitbudget vor Krafttraining und Kürzen der verbleibenden Einheit mit Vorschau; geschaffte Sätze bleiben erhalten.
