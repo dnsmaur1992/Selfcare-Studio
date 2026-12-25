@@ -101,7 +101,11 @@ const stF = JSON.parse(JSON.stringify(S)); stF.fig = { body: "rund", sex: "m", s
 ok(JSON.stringify(stF.fig) === '{"body":"rund","sex":"m","skin":"#5C3824","beard":true}', "Figur-Einstellungen bleiben erhalten");
 const stF2 = JSON.parse(JSON.stringify(S)); stF2.fig = { body: "riesig", sex: "q", skin: "red;}", beard: "ja" }; normalizeState(stF2, []);
 ok(JSON.stringify(stF2.fig) === "{}", "Unbekannte Figur-Werte werden verworfen");
-ok(Object.keys(BUILDS).length === 4 && Object.keys(SEXES).length === 3 && SKINS.length === 7, "Vier Staturen, drei Geschlechter, sechs Hautfarben");
+ok(Object.keys(BUILDS).length === 6 && Object.keys(SEXES).length === 3 && SKINS.length === 7, "Sechs Staturen, drei Geschlechter, sechs Hautfarben");
+S.fig = { body: "curvy", shape: { b: 3, x: 9 }, tone: "muscle" }; const fs0 = figShape();
+ok(fs0.c === 3 && fs0.p === 3 && fs0.b === 3 && fs0.tone === "muscle" && !("x" in fs0), "Rundungen: Vorgabe der Statur, einzeln überschreibbar");
+const stS = JSON.parse(JSON.stringify(S)); stS.fig.shape = { b: 3, c: 7, evil: 1 }; stS.fig.tone = "x"; normalizeState(stS, []);
+ok(JSON.stringify(stS.fig.shape) === '{"b":3}' && !stS.fig.tone, "Rundungen aus Backups geprüft"); S.fig = {};
 ok(/data-a="figskin"/.test(figPicker()) && /data-a="figbody"/.test(figPicker()) && /data-a="figsex"/.test(figPicker()) && /data-a="figbeard"/.test(figPicker()), "Figur-Auswahl im Profil");
 /* Eingebaute Stimme */
 ok(VOICE_V === vhash, "VOICE_V passt zu den Sprachdateien (" + vhash + ")");
