@@ -125,7 +125,7 @@ Eine Web-App für den Home-Bildschirm: kein App Store, kein Konto, alle Daten bl
 - **15 neue Übungen für zu Hause** mit Stuhl, Couch, Band, Handtuch, Wand und Wasserflaschen – alle mit Animation und Tipps. Die mit Stuhl, Couch, Handtuch oder Flaschen plant die App im Studio nicht ein.
 - **Bewegung eintragen:** Spaziergang, Rad, Schwimmen, Wandern, Tanzen, Garten, Yoga – zählt für die Woche, nicht als Einheit.
 - **Entlastungswoche selbst steuern:** jetzt starten, beenden, rückgängig – unter Ziel & Belastung.
-- **Deine Figur:** Statur (schlank bis sehr kräftig), Geschlecht der Figur, sechs Hautfarben und Bart.
+- **Deine Figur:** sechs Staturen (Schlank, Mittel, Curvy, Muskulös, Kräftig, Sehr kräftig) mit echten Rundungen an Oberkörper, Brust, Armen, Po und Bauch; unter „Rundungen anpassen“ jede Stelle einzeln (0–3) und als weich oder muskulös. Dazu Geschlecht der Figur, sechs Hautfarben und Bart.
 - **Ruhigere Startseite:** oben die Einheit und höchstens zwei Hinweise, der Rest gefaltet; die meisten Hinweise mit × ausblendbar, zurück unter Darstellung → „Hinweise & Extras“.
 - **Nach Update suchen** unter Daten & Backup; beim Zurückkommen prüft die App leise (höchstens alle 30 Minuten). Die App-Seite wird am Browser-Speicher vorbei geladen.
 - **Backup laden mit Rückgängig:** Vorschau, Sicherheitskopie direkt vor dem Ersetzen, danach „Rückgängig“ oder „Verwerfen“.

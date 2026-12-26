@@ -141,6 +141,11 @@ svg.fig .shoe { stroke: var(--shoe); stroke-width: 5.2; }
 /* 5.0: Hautfarbe – helle Töne bekommen eine feine Kontur, damit die Figur auf jedem Hintergrund klar bleibt */
 :root[data-skin] svg.fig .b1:not(.top):not(.legs):not(.shoe):not(.hi):not(.hi2), :root[data-skin] svg.fig .b2:not(.top):not(.legs):not(.shoe):not(.hi):not(.hi2), :root[data-skin] svg.fig .hd { filter: drop-shadow(0 0 .45px rgba(42, 31, 48, .75)); }
 svg.fig .beard { fill: var(--hair, var(--fig)); }
+svg.fig .bodt { fill: var(--top); } svg.fig .bodp { fill: var(--legs); }
+svg.fig .armr { fill: var(--skin, var(--fig)); } svg.fig .armr.bk { opacity: .5; }
+[data-sz="lang"] svg.fig .armr, [data-sz="kurz"] svg.fig .armr { fill: var(--top); }
+svg.fig .armr.hi-f { fill: var(--accent); }
+.figfine > summary { cursor: pointer; color: var(--accent); font-size: 14px; list-style: none; } .figfine > summary::before { content: "▸ "; } .figfine[open] > summary::before { content: "▾ "; }
 svg.fig .bk { opacity: .5; }
 svg.fig .hi { stroke: var(--accent); }
 svg.fig .hi2 { stroke: var(--accent); opacity: .55; }
@@ -824,7 +829,7 @@ const NEWS = { v: "5.0", items: [
   ["Stoppuhr fürs Halten", "Unterarmstütz, Seitstütz & Co. zählen hoch, beim Ziel kommt ein Doppelton. Eingetragen wird, was du wirklich gehalten hast – beim Seitstütz links und rechts."],
   ["Form halten", "Urlaub, Feiertage, Reise: kurze Einheiten zu Hause oder im Studio statt des normalen Plans. Nichts gilt als verpasst. Neu dafür: Übungen mit Stuhl, Band und Wasserflaschen."],
   ["Leichter & Schwerer", "Liegestütz, Kniebeuge und Brücke in Stufen – die App merkt sich deine und schlägt die nächste vor, wenn du so weit bist."],
-  ["Deine Figur, wie du willst", "Statur, Geschlecht, Hautfarbe und Bart – unter „Du & deine Figur“."],
+  ["Deine Figur, wie du willst", "Sechs Staturen von schlank über Curvy und muskulös bis sehr kräftig, mit echten Rundungen an Oberkörper, Brust, Armen, Po und Bauch – einzeln anpassbar, weich oder muskulös. Dazu Geschlecht, Hautfarbe und Bart."],
   ["Mehr Ruhe, mehr Kontrolle", "Startseite mit höchstens zwei Hinweisen, der Rest lässt sich ausblenden. Bewegung eintragen, Entlastungswoche selbst steuern, „Nach Update suchen“, Backup-Laden mit Rückgängig und Balken im Verlauf."],
 ], old: [
   { v: "4.7.1", items: [
@@ -1236,7 +1241,7 @@ function normalizeState(st, notes) {
   if (st.keepAsk != null && !Number.isInteger(st.keepAsk)) delete st.keepAsk;
   if (st.active && st.active.home != null && !(Array.isArray(st.active.home) && st.active.home.every((e) => typeof e === "string" && (EQUIP[e] || e === "matte")))) delete st.active.home;
   if (st.ladder != null) st.ladder = Object.fromEntries(Object.entries(objOf(st.ladder)).filter(([k, v]) => LADDERS[k] && LADDERS[k].ids.includes(v)));
-  if (st.fig != null) { const f = objOf(st.fig); st.fig = {}; if (BUILDS[f.body]) st.fig.body = f.body; if (SEXES[f.sex]) st.fig.sex = f.sex; if (SKINS.some(([c]) => c && c === f.skin)) st.fig.skin = f.skin; if (f.beard === true) st.fig.beard = true; }
+  if (st.fig != null) { const f = objOf(st.fig); st.fig = {}; if (BUILDS[f.body]) st.fig.body = f.body; if (f.shape && typeof f.shape === "object") { const sh = Object.fromEntries(Object.entries(objOf(f.shape)).filter(([k, v]) => SHAPE_PARTS.some(([q]) => q === k) && Number.isInteger(v) && v >= 0 && v <= 3)); if (Object.keys(sh).length) st.fig.shape = sh; } if (TONES[f.tone]) st.fig.tone = f.tone; if (SEXES[f.sex]) st.fig.sex = f.sex; if (SKINS.some(([c]) => c && c === f.skin)) st.fig.skin = f.skin; if (f.beard === true) st.fig.beard = true; }
   return st;
 }
 /* Gibt einen Grund zurück, wenn eine laufende Einheit nicht sicher fortgesetzt werden kann. */
@@ -2480,6 +2485,15 @@ function buildFig(svg, ex, g) {
   const cls = (n, base) => base + role(n) + (hs && hs.includes(n) ? (n === hs[0] ? " hi" : " hi2") : "");
   ["leg2a", "leg2b", "foot2", "arm2a", "arm2b"].forEach((n) => (s += `<line data-r="${n}" class="${front ? cls(n, "b1") : cls(n, "b2") + " bk"}"/>`));
   if (hs) s += `<line data-r="gl1" class="gl"/>` + (front && hs[1] ? `<line data-r="gl2" class="gl"/>` : "");
+  /* 5.0: Rundungen (figShape): hinterer Arm, Po, Oberkörper, Bauch, Brust – unter den Strichen, damit Gelenke sichtbar bleiben */
+  const SH = figShape(); const R0 = { o: [0, 1.2, 2.2, 3.2], c: [0, 1.6, 2.6, 3.6], a: [0, 0.9, 1.6, 2.3], p: [0, 1.8, 3, 4.2], b: [0, 1.6, 3, 4.4] };
+  const sz = Object.fromEntries(Object.keys(R0).map((k) => [k, R0[k][SH[k]] || 0]));
+  const armHi = hs && hs.includes("arm1a") ? " hi-f" : "";
+  if (sz.a) s += `<ellipse data-r="ar2" class="armr bk${front ? "" : ""}"/>`;
+  if (sz.p) s += `<ellipse data-r="bp" class="bodp"/>` + (front ? "" : "");
+  if (sz.o || (front && (sz.c || sz.b || sz.p))) s += `<path data-r="bo" class="bodt"/>`;
+  if (sz.b) s += `<ellipse data-r="bb" class="bodt"/>`;
+  if (sz.c) s += front ? `<ellipse data-r="bc1" class="bodt"/><ellipse data-r="bc2" class="bodt"/>` : `<ellipse data-r="bc1" class="bodt"/>`;
   if (hl === "hip") s += `<circle data-r="glg" r="9" class="glc"/>`;
   if (hl === "shoulder") s += `<circle data-r="gls" r="8" class="glc"/>`;
   if (front) s += `<line data-r="shl" class="b1 top"/><line data-r="hpl" class="b1 legs"/>`;
@@ -2488,6 +2502,7 @@ function buildFig(svg, ex, g) {
   if (hl === "hip") s += `<circle data-r="glute" r="5" class="hic"/>`;
   const hst = (S.hair && S.hair.style) || "zopf"; const hat = (season() || {}).hat;
   s += `<circle data-r="head" r="6.6" class="hd"/>` + (!front && hst === "zopf" ? `<path data-r="pony" class="pony"/>` : "") + `<g data-r="hair">${hat && hst === "cap" ? "" : hairSVG(hst, front)}${S.fig && S.fig.beard ? beardSVG(front) : ""}${hat ? hatSVG(hat) : ""}</g>`;
+  if (sz.a) s += `<ellipse data-r="ar1" class="armr${armHi}"/>`;
   ["arm1a", "arm1b"].forEach((n) => (s += `<line data-r="${n}" class="${cls(n, "b1")}"/>`));
   if (hl === "shoulder") s += `<circle data-r="shd" r="4.4" class="hic"/>` + (front ? `<circle data-r="shd2" r="4.4" class="hic"/>` : "");
   dyn.forEach((p) => {
@@ -2512,6 +2527,7 @@ function buildFig(svg, ex, g) {
       const gp = front ? [P.hip[0], P.hip[1] + 2] : [P.hip[0] - P.pr[0] * 2.6, P.hip[1] - P.pr[1] * 2.6];
       setC(R.glute, gp); setC(R.glg, gp); setC(R.shd, P.sh1); setC(R.shd2, P.sh2); setC(R.gls, P.sh1);
       setC(R.head, P.head);
+      drawShape(R, P, front, sz, SH.tone, SH.top / 2);
       if (R.hair) R.hair.setAttribute("transform", `translate(${P.head[0].toFixed(1)} ${P.head[1].toFixed(1)}) rotate(${(Math.atan2(P.u[0], -P.u[1]) * 180 / Math.PI).toFixed(1)})`);
       if (R.pony) {
         const b = [-P.pr[0], -P.pr[1]]; const sw = Math.sin((time || 0) / 380) * 1.4;
@@ -2530,6 +2546,33 @@ function buildFig(svg, ex, g) {
     },
   };
 }
+/* Rundungen an das Skelett hängen: Ellipsen entlang Oberkörper bzw. Oberarm (P.u = nach oben, P.pr = nach vorn/zur Seite). */
+function drawShape(R, P, front, sz, tone, tw) {
+  const deg = (v) => (Math.atan2(v[1], v[0]) * 180) / Math.PI;
+  const at = (p, u, du, dp) => [p[0] + P.u[0] * du + P.pr[0] * dp, p[1] + P.u[1] * du + P.pr[1] * dp];
+  const E = (el, c, rx, ry, ang) => { if (!el) return; el.setAttribute("cx", c[0].toFixed(1)); el.setAttribute("cy", c[1].toFixed(1)); el.setAttribute("rx", Math.max(0.1, rx).toFixed(1)); el.setAttribute("ry", Math.max(0.1, ry).toFixed(1)); el.setAttribute("transform", `rotate(${ang.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})`); };
+  const mus = tone === "muscle"; const a = deg(P.u);
+  if (front) {
+    const w = Math.abs(P.sh1[0] - P.sh2[0]) / 2 || 9;
+    if (R.bc1) { const r = sz.c * (mus ? 0.85 : 1); const dy = mus ? 7 : 10; E(R.bc1, at(P.neck, P.u, -dy, w * 0.42), mus ? 4.2 : r + 1, mus ? r * 0.8 + 1 : r + 0.6, a + 90); E(R.bc2, at(P.neck, P.u, -dy, -w * 0.42), mus ? 4.2 : r + 1, mus ? r * 0.8 + 1 : r + 0.6, a + 90); }
+    if (R.bb) E(R.bb, at(P.hip, P.u, 10, 0), 6 + sz.b * 1.3, tw + sz.b * 1.1, a + 90);
+    if (R.bp) E(R.bp, at(P.hip, P.u, -1, 0), Math.abs(P.hp1[0] - P.hp2[0]) / 2 + 2.5 + sz.p * (mus ? 0.8 : 1.2), 4 + sz.p * 0.7, a + 90);
+    if (R.bo) {
+      /* Vorn ein Rumpf statt nur eines Strichs: Schultern → Taille → Hüfte; Curvy mit schmaler Taille, Bauch macht die Taille breiter */
+      const hw0 = Math.abs(P.hp1[0] - P.hp2[0]) / 2; const curvy = !mus && sz.c >= 2.6 && sz.p >= 3;
+      const ws = w * 0.62 + sz.o * (mus ? 1.1 : 0.7), ww = tw + 1.2 + sz.b * 1.25 + (curvy ? -0.6 : 0), wh = hw0 + 1.8 + sz.p * (mus ? 0.5 : 0.85);
+      const pt = (du, dp) => at(P.hip, P.u, du, dp).map((v) => v.toFixed(1)).join(" "); const T = LEN.torso;
+      R.bo.setAttribute("d", `M${pt(T - 1, ws)} Q${pt(T * 0.62, ws * 0.95)} ${pt(12, ww)} Q${pt(5, wh + 0.6)} ${pt(-1, wh)} L${pt(-1, -wh)} Q${pt(5, -wh - 0.6)} ${pt(12, -ww)} Q${pt(T * 0.62, -ws * 0.95)} ${pt(T - 1, -ws)} Z`);
+    }
+  } else {
+    if (R.bc1) { const r = sz.c; mus ? E(R.bc1, at(P.neck, P.u, -6.5, tw + r * 0.35), 5.2, r * 0.55 + 0.6, a) : E(R.bc1, at(P.neck, P.u, -9.5, tw + r * 0.5), 3 + r * 0.55, r * 0.95, a); }
+    if (R.bb) E(R.bb, at(P.hip, P.u, 11, tw + sz.b * 0.45), 6 + sz.b, sz.b * 1.05, a);
+    if (R.bp) E(R.bp, at(P.hip, P.u, mus ? 0.5 : -0.5, -(tw * 0.25 + sz.p * 0.4)), 4.8 + sz.p * (mus ? 0.6 : 0.85), sz.p * (mus ? 0.85 : 1) + 2.2, a);
+    if (R.bo) { const d = tw + sz.o * 0.8; const p1 = at(P.neck, P.u, -2, d), p2 = at(P.neck, P.u, -2, -d * 0.7), p3 = at(P.hip, P.u, 6, -tw), p4 = at(P.hip, P.u, 6, tw + (mus ? 0 : sz.o * 0.3)); R.bo.setAttribute("d", `M${p1.map((v) => v.toFixed(1))} Q${at(P.neck, P.u, 2, 0).map((v) => v.toFixed(1))} ${p2.map((v) => v.toFixed(1))} L${p3.map((v) => v.toFixed(1))} L${p4.map((v) => v.toFixed(1))} Z`); }
+  }
+  const arm = (el, s0, e0) => { if (!el) return; const v = [e0[0] - s0[0], e0[1] - s0[1]]; const L = Math.hypot(v[0], v[1]) || 1; const k = mus ? 0.58 : 0.45; const c = [s0[0] + v[0] * k, s0[1] + v[1] * k]; E(el, c, L * (mus ? 0.36 : 0.44), sz.a * (mus ? 1.05 : 0.9) + 1.6, deg(v)); };
+  arm(R.ar1, P.sh1, P.e1); arm(R.ar2, P.sh2, P.e2);
+}
 const FIGS = new Set();
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { const f = e.target._fig; if (f) f.visible = e.isIntersecting; })) : null;
@@ -2538,7 +2581,24 @@ const HAIRS = [["zopf", "Zopf"], ["dutt", "Dutt"], ["kurz", "Kurz"], ["lang", "L
 const HAIRCOL = [["", "Wie Figur"], ["#4A2E22", "Dunkelbraun"], ["#8A5A3B", "Hellbraun"], ["#1E1A20", "Schwarz"], ["#E2B65E", "Blond"], ["#B4472A", "Rot"], ["#A9A3A8", "Grau"], ["#FF6FAE", "Pink"], ["#8E6BE8", "Lila"]];
 /* 5.0: Figur nach Wunsch – Statur, Geschlecht, Hautfarbe, Bart. Statur ändert die Strichstärken (Arme, Beine, Oberkörper),
    Geschlecht die Schulter- und Hüftbreite in der Vorderansicht und die vorgeschlagene Frisur. Alles nur Darstellung. */
-const BUILDS = { schlank: { n: "Schlank", limb: 3.9, top: 4.8, leg: 4.3 }, mittel: { n: "Mittel", limb: 4.6, top: 5.6, leg: 5 }, kraeftig: { n: "Kräftig", limb: 5.8, top: 8.4, leg: 6.9 }, rund: { n: "Sehr kräftig", limb: 6.9, top: 11.5, leg: 8.4 } };
+/* Statur: Strichstärken plus Rundungen (0–3) an Oberkörper (o), Brust (c), Armen (a), Po (p) und Bauch (b);
+   tone "soft" = weich (Fett, Kurven), "muscle" = Muskeln (Brustmuskel statt Brust, Bizeps, fester Po, V-Form). */
+const BUILDS = {
+  schlank: { n: "Schlank", limb: 3.9, top: 4.8, leg: 4.3, sh: { o: 0, c: 0, a: 0, p: 0, b: 0 }, tone: "soft" },
+  mittel: { n: "Mittel", limb: 4.6, top: 5.6, leg: 5, sh: { o: 0, c: 1, a: 0, p: 1, b: 0 }, tone: "soft" },
+  curvy: { n: "Curvy", limb: 4.8, top: 6, leg: 5.6, sh: { o: 0, c: 3, a: 1, p: 3, b: 1 }, tone: "soft" },
+  muskel: { n: "Muskulös", limb: 5.4, top: 6.4, leg: 6, sh: { o: 3, c: 2, a: 3, p: 2, b: 0 }, tone: "muscle" },
+  kraeftig: { n: "Kräftig", limb: 5.8, top: 8.4, leg: 6.9, sh: { o: 1, c: 2, a: 2, p: 2, b: 2 }, tone: "soft" },
+  rund: { n: "Sehr kräftig", limb: 6.9, top: 11.5, leg: 8.4, sh: { o: 2, c: 3, a: 3, p: 3, b: 3 }, tone: "soft" },
+};
+const SHAPE_PARTS = [["o", "Oberkörper"], ["c", "Brust"], ["a", "Arme"], ["p", "Po"], ["b", "Bauch"]];
+const TONES = { soft: "Weich", muscle: "Muskulös" };
+/* Aktuelle Form: Vorgabe der Statur, einzeln überschreibbar (S.fig.shape, S.fig.tone). */
+function figShape() {
+  const f = S.fig || {}; const B = BUILDS[f.body] || BUILDS.mittel; const o = Object.assign({}, B.sh);
+  Object.entries(objOf(f.shape)).forEach(([k, v]) => { if (k in o && Number.isInteger(v) && v >= 0 && v <= 3) o[k] = v; });
+  return { ...o, tone: TONES[f.tone] ? f.tone : B.tone, top: B.top, leg: B.leg, limb: B.limb };
+}
 const SEXES = { w: { n: "Frau", sh: 1, hp: 1.12, hair: "zopf" }, m: { n: "Mann", sh: 1.2, hp: 0.95, hair: "kurz" }, d: { n: "Divers", sh: 1.08, hp: 1.04, hair: "kurz" } };
 const SKINS = [["", "Wie die App"], ["#F5D6C6", "Sehr hell"], ["#EBBE9F", "Hell"], ["#D59E78", "Mittel"], ["#B57B52", "Gebräunt"], ["#8A5636", "Dunkel"], ["#5C3824", "Sehr dunkel"]];
 const FIGW = { sh: 1, hp: 1 };
@@ -2554,7 +2614,13 @@ function beardSVG(front) {
 }
 function figPicker() {
   const f = S.fig || {}; const body = f.body || "mittel", sex = f.sex || "w", skin = f.skin || "";
-  return `<div class="stack" style="gap:6px"><span class="small muted">Statur</span><div class="seg">${Object.entries(BUILDS).map(([k, o]) => `<button class="${body === k ? "on" : ""}" data-a="figbody" data-k="${k}" aria-pressed="${body === k}">${o.n}</button>`).join("")}</div></div>
+  const sh = figShape();
+  return `<div class="stack" style="gap:6px"><span class="small muted">Statur</span><div class="chips">${Object.entries(BUILDS).map(([k, o]) => `<button class="chip ${body === k ? "on" : ""}" data-a="figbody" data-k="${k}" aria-pressed="${body === k}">${o.n}</button>`).join("")}</div>
+    <details class="figfine" ${U.figFine ? "open" : ""}><summary data-a="figfine">Rundungen anpassen</summary><div class="stack" style="gap:8px;margin-top:8px"><span class="small muted">0 = keine, 3 = viel. Weich: Kurven und Polster. Muskulös: Brustmuskel, Bizeps, fester Po, breite Schultern.</span>
+      <div class="row between" style="gap:8px"><span class="small">Art</span><div class="seg" style="max-width:240px">${Object.entries(TONES).map(([k, n]) => `<button class="${sh.tone === k ? "on" : ""}" data-a="figtone" data-k="${k}">${n}</button>`).join("")}</div></div>
+      ${SHAPE_PARTS.map(([k, n]) => `<div class="row between" style="gap:8px"><span class="small">${n}</span><div class="seg" style="max-width:240px">${[0, 1, 2, 3].map((v) => `<button class="${sh[k] === v ? "on" : ""}" data-a="figpart" data-k="${k}" data-v="${v}" aria-label="${n} ${["keine", "wenig", "mittel", "viel"][v]}">${v}</button>`).join("")}</div></div>`).join("")}
+      <button class="small link" style="align-self:flex-start" data-a="figpartreset">Zurück zur Vorgabe von „${esc((BUILDS[body] || BUILDS.mittel).n)}“</button>
+    </div></details></div>
     <div class="stack" style="gap:6px"><span class="small muted">Geschlecht der Figur</span><div class="seg">${Object.entries(SEXES).map(([k, o]) => `<button class="${sex === k ? "on" : ""}" data-a="figsex" data-k="${k}" aria-pressed="${sex === k}">${o.n}</button>`).join("")}</div></div>
     <div class="stack" style="gap:6px"><span class="small muted">Hautfarbe</span><div class="swatches">${SKINS.map(([c, n]) => `<button class="sw ${skin === c ? "on" : ""}" style="background:${c || "var(--fig)"}" data-a="figskin" data-c="${c}" aria-label="${n}" aria-pressed="${skin === c}" title="${n}"></button>`).join("")}</div></div>
     <div class="row between"><span class="small muted">Bart</span><button class="toggle ${f.beard ? "on" : ""}" data-a="figbeard" role="switch" aria-checked="${!!f.beard}" aria-label="Bart"></button></div>`;
@@ -4934,7 +5000,7 @@ const HELP = [
   ["App", "Wie viele Kalorien brauche ich ungefähr?", "Unter „Zum Lesen“ gibt es einen Rechner: Grundumsatz mal Aktivität, nur als grobe Schätzung. Nichts davon wird gespeichert.", "read", "home prof"],
   ["Fortschritt", "Gibt es einen Jahresrückblick?", "Ja: Ab Dezember auf der Startseite, jederzeit unter Verlauf → Rückblick.", "review", "hist"],
   ["Fortschritt", "Wo trage ich Größe, Gewicht oder Geburtstag ein?", "Im Profil unter „Du & deine Figur“. Freiwillig – an deinem Geburtstag feiert die App mit dir.", "body", "prof"],
-  ["Aussehen", "Wie ändere ich meine Figur?", "Im Profil unter „Du & deine Figur“: Outfit, Statur, Geschlecht, Hautfarbe, Frisur und Bart. So trainiert deine Figur in allen Animationen.", "figure", "prof"],
+  ["Aussehen", "Wie ändere ich meine Figur?", "Im Profil unter „Du & deine Figur“: Outfit, Statur (mit „Rundungen anpassen“ für Oberkörper, Brust, Arme, Po und Bauch – weich oder muskulös), Geschlecht, Hautfarbe, Frisur und Bart. So trainiert deine Figur in allen Animationen.", "figure", "prof"],
   ["Aussehen", "Die App zeigt mir zu viele Zahlen.", "Unter Darstellung „Einfach“ wählen – dann siehst du nur das Wichtigste.", "view", "prof home"],
   ["Aussehen", "Hell, dunkel oder andere Farbe?", "Unter Darstellung wählst du Hell, Dunkel oder Automatisch und deine Akzentfarbe.", "theme", "prof"],
   ["Aussehen", "Wie schalte ich Schnee, Blüten und Festtagsgrüße aus?", "Unter Darstellung → „Jahreszeiten & Feste“.", "design", "prof"],
@@ -5313,7 +5379,11 @@ document.addEventListener("click", (e) => {
     case "daytype": S.dayType = d.k; save(); render(); break;
     case "setupday": U.setup.day = d.k; render(); break;
     case "hair": S.hair = Object.assign({}, S.hair, { style: d.k }); save(); render(); break;
-    case "figbody": S.fig = Object.assign({}, S.fig, { body: BUILDS[d.k] ? d.k : "mittel" }); save(); applyOutfit(); render(); break;
+    case "figbody": { const f = Object.assign({}, S.fig, { body: BUILDS[d.k] ? d.k : "mittel" }); delete f.shape; delete f.tone; S.fig = f; save(); applyOutfit(); render(); break; }
+    case "figpart": S.fig = Object.assign({}, S.fig, { shape: Object.assign({}, (S.fig || {}).shape, { [d.k]: +d.v }) }); save(); render(); break;
+    case "figtone": S.fig = Object.assign({}, S.fig, { tone: TONES[d.k] ? d.k : "soft" }); save(); render(); break;
+    case "figpartreset": { const f = Object.assign({}, S.fig); delete f.shape; delete f.tone; S.fig = f; save(); render(); break; }
+    case "figfine": U.figFine = !U.figFine; break;
     case "figsex": { const was = (S.fig || {}).sex || "w"; S.fig = Object.assign({}, S.fig, { sex: SEXES[d.k] ? d.k : "w" }); const h = S.hair || {}; if (!h.style || h.style === SEXES[was].hair) S.hair = Object.assign({}, h, { style: SEXES[S.fig.sex].hair }); save(); applyOutfit(); render(); break; }
     case "figskin": S.fig = Object.assign({}, S.fig, { skin: SKINS.some(([c]) => c === d.c) ? d.c : "" }); save(); applyOutfit(); render(); break;
     case "figbeard": S.fig = Object.assign({}, S.fig, { beard: !(S.fig || {}).beard }); save(); render(); break;
