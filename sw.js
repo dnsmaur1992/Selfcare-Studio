@@ -1,4 +1,4 @@
-const CACHE = "selfcare-studio-5.0";
+const CACHE = "selfcare-studio-5.1";
 // 5.0: Die eingebaute Stimme hat einen eigenen Speicher, benannt nach ihrem Inhalt – er übersteht App-Updates und wird nur
 // ersetzt, wenn sich die Aufnahmen ändern (aus Ringzeit Teil 111). Der Name passt zu VOICE_V in index.html.
 const VCACHE = "selfcare-studio-voice-f247f6b858";

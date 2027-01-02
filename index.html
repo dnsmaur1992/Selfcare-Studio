@@ -309,6 +309,9 @@ a.tr-x { text-decoration: none; color: var(--accent); }
 @keyframes hot { 50% { transform: scale(1.04); } }
 .updbar { position: fixed; left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 80; background: var(--fg); color: var(--bg); border-radius: 999px; padding: 8px 8px 8px 16px; display: flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); max-width: calc(100% - 32px); }
 .updbar button { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 7px 12px; font-weight: 600; }
+.updbar button.balx { background: transparent; color: var(--bg); padding: 7px 8px; font-size: 18px; line-height: 1; }
+.balst { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--surface2); color: var(--muted); }
+.balst.on { background: var(--ok); color: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .ringwrap.hot { animation: none; } }
 .unit.skip { opacity: .5; text-decoration: line-through; }
 .toastbtn { margin-left: 10px; color: var(--accent); font-weight: 700; }
@@ -823,15 +826,19 @@ function wHint(x) {
   if (x.eq.includes("kabel")) return "Wie am Steckgewicht angezeigt.";
   return "";
 }
-const S_VERSION = "5.0";
-const NEWS = { v: "5.0", items: [
+const S_VERSION = "5.1";
+const NEWS = { v: "5.1", items: [
+  ["Neu: Selfcare Balance", "Das Gegenstück zu Selfcare Studio fürs Essen, Trinken und Schlafen – ganz ohne Druck. Unter Profil → Selfcare Balance gleichst du beide Apps ab: Deine Einheiten, deine Figur und deine Farben gehen nach Balance, Gewicht und Maße kommen zurück."],
+  ["Nur auf Knopfdruck", "Der Abgleich läuft über die Zwischenablage, nie im Hintergrund und nie übers Internet. Was du isst, bleibt in Balance – Selfcare Studio sieht davon nichts."],
+], old: [
+  { v: "5.0", items: [
   ["Musik läuft wirklich weiter", "Mit „Musik weiterlaufen lassen“ kommen Gong, Countdown und Ansagen jetzt über deine Musik – Spotify & Co. halten nicht mehr an. Die Ansagen spricht eine eingebaute Stimme (weiblich oder männlich, unter Ton & Musik). Dazu große 3 · 2 · 1 und „Los!“."],
   ["Stoppuhr fürs Halten", "Unterarmstütz, Seitstütz & Co. zählen hoch, beim Ziel kommt ein Doppelton. Eingetragen wird, was du wirklich gehalten hast – beim Seitstütz links und rechts."],
   ["Form halten", "Urlaub, Feiertage, Reise: kurze Einheiten zu Hause oder im Studio statt des normalen Plans. Nichts gilt als verpasst. Neu dafür: Übungen mit Stuhl, Band und Wasserflaschen."],
   ["Leichter & Schwerer", "Liegestütz, Kniebeuge und Brücke in Stufen – die App merkt sich deine und schlägt die nächste vor, wenn du so weit bist."],
   ["Deine Figur, wie du willst", "Sechs Staturen von schlank über Curvy und muskulös bis sehr kräftig, mit echten Rundungen an Oberkörper, Brust, Armen, Po und Bauch – einzeln anpassbar, weich oder muskulös. Dazu Geschlecht, Hautfarbe und Bart."],
   ["Mehr Ruhe, mehr Kontrolle", "Startseite mit höchstens zwei Hinweisen, der Rest lässt sich ausblenden. Bewegung eintragen, Entlastungswoche selbst steuern, „Nach Update suchen“, Backup-Laden mit Rückgängig und Balken im Verlauf."],
-], old: [
+] },
   { v: "4.7.1", items: [
   ["Erklärvideos", "„▶ Erklärvideo auf YouTube“ springt direkt auf ein ausgewähltes deutsches Anleitungsvideo zur Übung – im Training unter dem Namen und in jeder Übung unter „So geht's“. Dort steht auch, welches Video es ist; passt es nicht, hilft „Andere Videos suchen“."],
 ] },
@@ -1233,6 +1240,11 @@ function normalizeState(st, notes) {
   st.music = typeof st.music === "string" && /^https:\/\/[^\s"'<>]+$/.test(st.music.trim()) ? st.music.trim().slice(0, 500) : "";
   if (st.limitsNone !== true) delete st.limitsNone; if (st.limitsAsked !== true) delete st.limitsAsked; if (typeof st.restTone !== "boolean") delete st.restTone;
   if (st.callVoice !== "m" && st.callVoice !== "f") delete st.callVoice;
+  /* 5.1: Abgleich mit Selfcare Balance – nur Zeitstempel, Zähler und der eigene Profil-Stempel */
+  if (st.bal != null) { const b = obj(st.bal), p = obj(b.p), t = (v) => (Number.isFinite(Number(v)) && Number(v) > 0 && Number(v) < 1e14 ? Number(v) : undefined);
+    st.bal = { at: t(b.at), copyAt: t(b.copyAt), nw: clampInt(b.nw, 0, 1e5, 0), nm: clampInt(b.nm, 0, 1e5, 0), prof: b.prof === true, used: b.used === true,
+      p: b.p ? { birth: validBirth(p.birth) ? p.birth : "", height: intIn(p.height, 100, 230, null) ? String(intIn(p.height, 100, 230, null)) : "", at: t(p.at) || 0 } : null };
+    Object.keys(st.bal).forEach((k) => st.bal[k] === undefined && delete st.bal[k]); }
   /* 5.0: Form halten, Bewegung, ausgeblendete Hinweise */
   const dk = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
   if (st.keep != null) st.keep = arrOf(st.keep).filter((p) => p && dk(p.from) && dk(p.to) && p.from <= p.to && KEEP_WHY[p.why] && KEEP_WHERE[p.where]).map((p) => ({ id: typeof p.id === "string" ? p.id.slice(0, 20) : uid(), why: p.why, from: p.from, to: p.to, n: p.n === 3 ? 3 : 2, min: p.min === 30 ? 30 : 20, where: p.where })).slice(-8);
@@ -4265,6 +4277,7 @@ function vProf() {
       ${go2("tab", "legal", "Hinweise &amp; Datenschutz", "Sicherheit, Haftung, deine Daten", "§")}
     </div>
     <div class="card" style="gap:6px"><h3>Hinweise</h3><p class="small muted">Selfcare Studio ersetzt keine Trainerin und keine ärztliche Beratung. Bei Schmerzen die Übung abbrechen. Mit Beschwerden oder nach Verletzungen vorher ärztlich abklären.</p><button class="small link" style="align-self:flex-start" data-a="news">Was ist neu in Version ${NEWS.v}?</button></div>`,
+    balance: () => `${head("Selfcare Balance", "Dein Gegenstück fürs Essen – abgleichen, wann du willst.")}${balPage()}`,
     daten: () => `${head("Daten &amp; Backup", "Deine Daten bleiben nur auf diesem Gerät. Mach ab und zu ein Backup, damit bei einem Handywechsel nichts verloren geht.")}
     <div class="list">
       <button class="li" data-a="backup"><div class="grow"><b>Backup speichern</b><div class="small muted">${S.lastBackup ? "Zuletzt: " + dShort(new Date(S.lastBackup)) : "Alle Daten als Datei sichern"}</div></div><span class="chev">›</span></button>
@@ -4292,6 +4305,7 @@ function vProf() {
     </div></div>
     <div class="stack"><span class="eyebrow">App</span><div class="list">
       ${li("app", "Darstellung &amp; Kalender", `${{ auto: "Automatisch", light: "Hell", dark: "Dunkel" }[S.theme || "auto"]} · ${ACCENTS[S.accent || "pink"].n} · Kalender ${S.calTime || "18:00"} Uhr`, "🎨")}
+      ${li("balance", "Selfcare Balance", balOf().at ? "Zuletzt abgeglichen: " + dShort(new Date(balOf().at)) : "Essen, Trinken, Schlaf – Abgleich", "🥣")}
       ${li("daten", "Daten &amp; Backup", S.lastBackup ? "Letztes Backup: " + dShort(new Date(S.lastBackup)) : "Noch kein Backup", "💾")}
       ${li("hilfe", "Hilfe &amp; Infos", "Tour, Zum Lesen, Was ist neu, Feedback", "❔")}
     </div></div>
@@ -4487,6 +4501,108 @@ function confirmSheet(title, text, act, label, extra) {
 }
 function copySheet(text) {
   return `<div class="stack" style="gap:6px"><h2>Backup als Text</h2><p class="small muted">Markiere den Text und kopiere ihn, zum Beispiel in eine Notiz. Zum Wiederherstellen fügst du ihn in eine .json-Datei ein.</p></div><textarea id="cptxt" class="field" rows="8" readonly style="font-size:12px;font-family:ui-monospace,monospace">${esc(text)}</textarea><button class="btn ghost" data-a="sheetclose">Schließen</button>`;
+}
+/* ---------------- Selfcare Balance (5.1): Abgleich über die Zwischenablage ----------------
+   Balance ist das Gegenstück fürs Essen (eigene App, eigenes Repo selfcare-balance). Beide Apps sind auf dem iPhone getrennt
+   (eigener Speicher je Home-Bildschirm-App) und tauschen nur auf Knopfdruck über die Zwischenablage aus – nie im Hintergrund.
+   Paket (gleich in Selfcare Balance, src/app/19-abgleich.js):
+   { sync: "selfcare-sync", v: 1, from: "selfcare-studio" | "selfcare-balance", at: ISO,
+     range: { from, to }              – nur von Studio: Zeitraum, den log abdeckt (Balance ersetzt genau diesen Zeitraum)
+     profile: { birth, height, at }   – neuere Änderung gewinnt, leere Werte überschreiben nie
+     weights: [{ date, kg }], measures: [{ date, waist, hip, glutes, thigh }] – beide Richtungen, nur ergänzt: am selben Tag bleibt der eigene Wert
+     log: [{ date, minutes, type, rpe }] – nur Studio → Balance: abgeschlossene Einheiten, ohne Übungen und Gewichte
+     figure: { outfit, outfitCustom, hair, body }, look: { theme, accent } – nur Studio → Balance }
+   Das Tagebuch von Balance (was jemand isst) kommt nie hierher. */
+const BAL_TAG = "selfcare-sync";
+const BAL_MEAS = { taille: "waist", huefte: "hip", po: "glutes", ober: "thigh" };
+const balDk = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
+const balOf = () => objOf(S.bal);
+function balStamp() {
+  const b = S.body || {}, cur = { birth: b.birth || "", height: b.height ? String(b.height) : "" }, l = objOf(balOf().p);
+  if (l.birth !== cur.birth || String(l.height || "") !== cur.height) { S.bal = Object.assign({}, balOf(), { p: Object.assign({}, cur, { at: cur.birth || cur.height ? Date.now() : 0 }) }); save(); }
+  return S.bal.p;
+}
+function balPacket() {
+  const now = new Date(), from = dayKey(addDays(now, -120)), to = dayKey(now);
+  const log = (S.sessions || []).map((x) => ({ date: dayKey(new Date(x.date)), minutes: clampInt(x.dur, 0, 600, 0), type: ["kraft", "mini", "pilates", "mobility"].includes(x.type) ? x.type : "kraft", ...(Number.isInteger(x.rpe) && x.rpe >= 1 && x.rpe <= 10 ? { rpe: x.rpe } : {}) }))
+    .filter((e) => e.date >= from && e.date <= to && e.minutes > 0);
+  const W = {}, M = {};
+  (S.measures || []).forEach((q) => { const d = dayKey(new Date(q.d)); if (q.gewicht) W[d] = q.gewicht; Object.entries(BAL_MEAS).forEach(([k, e]) => { if (q[k]) (M[d] = M[d] || { date: d })[e] = q[k]; }); });
+  return JSON.stringify({ sync: BAL_TAG, v: 1, from: "selfcare-studio", at: now.toISOString(), range: { from, to }, profile: balStamp(),
+    weights: Object.entries(W).map(([date, kg]) => ({ date, kg })).slice(-400), measures: Object.values(M).slice(-200), log,
+    figure: { outfit: S.outfit || "lavendel", ...(S.outfitCustom ? { outfitCustom: S.outfitCustom } : {}), ...(S.hair ? { hair: S.hair } : {}), ...(S.fig ? { body: S.fig } : {}) },
+    look: { theme: S.theme || "auto", accent: S.accent || "pink" } });
+}
+function balParse(txt) {
+  if (typeof txt !== "string" || txt.length > 5e6) return null;
+  let o = null; try { o = safeParse(txt.trim()); } catch (e) { return null; }
+  return o && typeof o === "object" && o.sync === BAL_TAG && o.v === 1 ? o : null;
+}
+/* Paket von Selfcare Balance übernehmen: Gewichte und Maße nur ergänzen, Profil nach „neuer gewinnt“ */
+function balMerge(o) {
+  if (!o || o.from !== "selfcare-balance") return null;
+  S.measures = Array.isArray(S.measures) ? S.measures : [];
+  const onDay = (d) => S.measures.find((q) => dayKey(new Date(q.d)) === d);
+  const put = (d, k, v) => { const e = onDay(d); if (e && e[k]) return false; if (e) e[k] = v; else S.measures.push({ d: new Date(d + "T12:00:00").toISOString(), [k]: v }); return true; };
+  let nw = 0, nm = 0;
+  arrOf(o.weights).slice(-2000).forEach((w) => { const kg = num(w && w.kg); if (w && balDk(w.date) && kg >= 30 && kg <= 250 && put(w.date, "gewicht", Math.round(kg * 10) / 10)) nw++; });
+  arrOf(o.measures).slice(-2000).forEach((m) => { if (!m || !balDk(m.date)) return; let any = false; Object.entries(BAL_MEAS).forEach(([k, e]) => { const v = num(m[e]); if (v >= 20 && v <= 250 && put(m.date, k, Math.round(v * 10) / 10)) any = true; }); if (any) nm++; });
+  S.measures.sort((a, b) => new Date(a.d) - new Date(b.d));
+  const p = objOf(o.profile), mine = balStamp(), b = (S.body = S.body || {}); let prof = false;
+  const newer = Number(p.at) > Number(mine.at || 0);
+  if (validBirth(p.birth) && (newer || !b.birth) && p.birth !== b.birth) { b.birth = p.birth; b.year = +p.birth.slice(0, 4); prof = true; }
+  const h = intIn(p.height, 100, 230, null); if (h && (newer || !b.height) && h !== b.height) { b.height = h; prof = true; }
+  S.bal = Object.assign({}, balOf(), { at: Date.now(), nw, nm, prof });
+  if (prof) { S.bal.p = null; balStamp(); }
+  save();
+  return { nw, nm, prof };
+}
+async function balRun() {
+  let txt = null, res = null, copied = false, own = false;
+  try { txt = await navigator.clipboard.readText(); } catch (e) { /* iOS fragt nach oder verweigert */ }
+  const o = balParse(txt);
+  if (o && o.from === "selfcare-balance") res = balMerge(o); else if (o && o.from === "selfcare-studio") own = true;
+  const pk = balPacket();
+  try { await navigator.clipboard.writeText(pk); copied = true; S.bal = Object.assign({}, balOf(), { copyAt: Date.now(), used: true }); save(); } catch (e) { /* unten kopieren */ }
+  U.balRes = { res, copied, noRead: txt == null, own };
+  document.getElementById("balbar")?.remove();
+  openSheet(balSheet); render();
+}
+function balSheet() {
+  const r = U.balRes || {}, ok = (b) => `<span class="balst${b ? " on" : ""}" aria-hidden="true">${b ? "✓" : "–"}</span>`, x = r.res;
+  const got = x ? [x.nw ? `${x.nw} ${x.nw === 1 ? "neues Gewicht" : "neue Gewichte"}` : "", x.nm ? `${x.nm} ${x.nm === 1 ? "neue Messung" : "neue Messungen"}` : "", x.prof ? "Geburtstag oder Größe" : ""].filter(Boolean).join(", ") || "alles schon da" : "";
+  const s1 = x ? `${ok(true)}<div class="grow"><b>Von Selfcare Balance übernommen</b><div class="small muted">${got}</div></div>`
+    : `${ok(false)}<div class="grow"><b>Nichts übernommen</b><div class="small muted">${r.noRead ? "Die Zwischenablage ließ sich nicht lesen." : r.own ? "In der Zwischenablage lagen noch die Daten von Selfcare Studio selbst." : "In der Zwischenablage lagen keine Daten von Selfcare Balance."}</div></div>`;
+  const s2 = r.copied ? `${ok(true)}<div class="grow"><b>Für Selfcare Balance kopiert</b><div class="small muted">Einheiten, Figur, Farben, Gewicht und Maße liegen in der Zwischenablage – übernommen sind sie, sobald du in Selfcare Balance „Abgleichen“ tippst.</div></div>`
+    : `${ok(false)}<div class="grow"><b>Noch nicht kopiert</b><div class="small muted">Das iPhone hat das Kopieren verweigert. Tippe unten auf „Für Selfcare Balance kopieren“.</div></div>`;
+  const next = !x ? "Öffne Selfcare Balance, tippe dort unter Profil → Selfcare Studio auf „Abgleichen“ und dann hier noch einmal." : r.copied ? "Öffne jetzt Selfcare Balance und tippe dort auf „Abgleichen“." : "Kopiere die Daten und tippe dann in Selfcare Balance auf „Abgleichen“.";
+  return `<div class="stack" style="gap:4px"><span class="eyebrow">Selfcare Balance</span><h2>Ab<em>gleich</em></h2></div>
+    <div class="card" style="gap:12px"><div class="row" style="align-items:flex-start">${s1}</div><div class="row" style="align-items:flex-start">${s2}</div></div>
+    <p class="small"><b>Nächster Schritt:</b> <span class="muted">${next}</span></p>
+    ${r.copied ? "" : `<button class="btn" data-a="balcopy">Für Selfcare Balance kopieren</button>`}
+    <details class="older"><summary>Klappt nicht? Text einfügen</summary><div class="stack" style="gap:8px;margin-top:8px"><span class="small muted">In Selfcare Balance unter Profil → Selfcare Studio „Abgleichen“ tippen. Kommt dort ein Textfeld, den ganzen Text kopieren und hier einfügen:</span><textarea id="baltxt" class="field" rows="5" style="font-size:12px"></textarea><button class="btn ghost" data-a="balpaste">Übernehmen</button></div></details>
+    <button class="btn ghost" data-a="sheetclose">Fertig</button>`;
+}
+function balCopyText() { return `<div class="stack" style="gap:6px"><h2>Für Selfcare Balance</h2><p class="small muted">Markiere den ganzen Text, kopiere ihn und füge ihn in Selfcare Balance unter „Klappt nicht? Text einfügen“ ein.</p></div><textarea class="field" rows="8" readonly style="font-size:12px;font-family:ui-monospace,monospace">${esc(balPacket())}</textarea><button class="btn ghost" data-a="sheetclose">Schließen</button>`; }
+function balPage() {
+  const b = balOf(), when = (t) => (t ? dShort(new Date(t)) : "noch nie");
+  return `<div class="card" style="gap:10px"><div class="stack" style="gap:2px"><h3>Was ist Selfcare Balance?</h3><p class="small muted">Das Gegenstück zu Selfcare Studio fürs Essen, Trinken und Schlafen – sanft, ohne Verbote und ohne Druck. Eine eigene App: <a class="link" href="https://dnsmaur1992.github.io/selfcare-balance/" rel="noopener">dnsmaur1992.github.io/selfcare-balance</a></p></div>
+    <button class="btn" data-a="balrun">Abgleichen</button>
+    <p class="small muted">So geht's: 1. Hier auf „Abgleichen“ tippen. 2. In Selfcare Balance unter Profil → Selfcare Studio auf „Abgleichen“. 3. Hier noch einmal, damit Gewicht und Maße ankommen.</p></div>
+    <div class="list">
+      <div class="li"><div class="grow"><b>Zuletzt übernommen</b><div class="small muted">${when(b.at)}${b.at ? ` · ${[b.nw ? b.nw + " Gewichte" : "", b.nm ? b.nm + " Messungen" : ""].filter(Boolean).join(", ") || "nichts Neues"}` : ""}</div></div></div>
+      <div class="li"><div class="grow"><b>An Selfcare Balance kopiert</b><div class="small muted">${when(b.copyAt)}${b.copyAt ? " (dort übernommen erst beim Abgleichen)" : ""}</div></div></div>
+    </div>
+    <div class="card" style="gap:6px"><h3>Was übertragen wird</h3><p class="small muted"><b>Nach Balance:</b> abgeschlossene Einheiten der letzten 120 Tage (Datum, Dauer, Art, Anstrengung – keine Übungen oder Gewichte), Gewicht und Maße, Geburtstag und Größe, deine Figur und Farben.<br><b>Von Balance:</b> Gewicht, Maße (Taille, Hüfte, Po, Oberschenkel), Geburtstag und Größe. Was schon eingetragen ist, bleibt – am selben Tag zählt dein Wert hier.</p><p class="small muted">Was du isst, bleibt in Balance. Alles läuft nur über die Zwischenablage, nie übers Internet und nie im Hintergrund.</p></div>`;
+}
+/* Nach dem ersten Abgleich fragt Studio beim Öffnen oben nach (wie Balance), höchstens alle 5 Minuten */
+function balBanner() {
+  const b = balOf();
+  if (!b.used || !S.setup || S.active || U.sheet || document.getElementById("balbar") || document.getElementById("updbar")) return;
+  if (b.copyAt && Date.now() - b.copyAt < 5 * 60 * 1000) return;
+  const el = document.createElement("div"); el.id = "balbar"; el.className = "updbar";
+  el.innerHTML = `<span>Mit Selfcare Balance abgleichen?</span><button type="button" data-a="balrun">Abgleichen</button><button type="button" class="balx" data-a="balbarx" aria-label="Später">×</button>`;
+  document.body.appendChild(el);
 }
 
 /* ---------------- Render ---------------- */
@@ -5580,6 +5696,10 @@ document.addEventListener("click", (e) => {
     case "obdayopen": U.obOpen = U.obOpen || {}; U.obOpen[+d.i] = !U.obOpen[+d.i]; render(); break;
     case "obback": U.ob = Math.max(0, U.ob - 1); render(); break;
     case "backup": backupSave(); break;
+    case "balrun": balRun(); break;
+    case "balbarx": document.getElementById("balbar")?.remove(); break;
+    case "balcopy": { const pk = balPacket(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pk).then(() => { S.bal = Object.assign({}, balOf(), { copyAt: Date.now(), used: true }); save(); if (U.balRes) U.balRes.copied = true; openSheet(balSheet); toast("Kopiert – jetzt in Selfcare Balance abgleichen"); }, () => openSheet(balCopyText)); else openSheet(balCopyText); break; }
+    case "balpaste": { const o = balParse((document.getElementById("baltxt") || {}).value || ""); if (!o || o.from !== "selfcare-balance") { toast("Das ist kein Abgleich-Text aus Selfcare Balance."); break; } U.balRes = Object.assign({}, U.balRes, { res: balMerge(o), noRead: false, own: false }); openSheet(balSheet); render(); break; }
     case "copy": {
       const txt = backupText();
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => { toast("Backup in die Zwischenablage kopiert"); S.flags.backup = true; S.lastBackup = new Date().toISOString(); save(); }, () => openSheet(() => copySheet(txt)));
@@ -5685,6 +5805,7 @@ render();
   else if (S.setup && S.newsSeen !== NEWS.v && !S.active) setTimeout(() => openSheet(newsSheet), 400);
   else if (S.setup && !S.active) setTimeout(splashShow, 250);
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+  setTimeout(balBanner, 900);
 })();
 /* Kein Zoomen mit zwei Fingern oder Doppeltipp (wie eine native App). */
 /* Zoomen ist standardmäßig aus (versehentliches Zoomen im Studio); für bessere Lesbarkeit lässt es sich im Profil erlauben. */

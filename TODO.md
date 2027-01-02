@@ -25,12 +25,20 @@ Offene Wünsche für die nächsten Versionen. Erledigtes steht unten mit Version
 ## Ideen (besprochen, noch nicht beauftragt)
 - **Aus Ringzeit, noch nicht übernommen:** Fastenzeit-/Ramadan-Modus (leichtere Einheiten); Englisch; Release-Werkzeug mit Dev- und stabiler App (erst sinnvoll mit Code im Repo statt Einzeldatei).
 
+## 5.1 auf dem iPhone prüfen
+- [ ] Profil → Selfcare Balance → „Abgleichen“: iOS fragt beim ersten Mal nach dem Einsetzen aus der Zwischenablage – erlauben. Danach in Selfcare Balance abgleichen, Einheiten und Figur kommen an.
+- [ ] In Selfcare Balance ein Gewicht eintragen, dort abgleichen, hier noch einmal: Gewicht steht unter Verlauf → Maße.
+- [ ] Nach dem ersten Abgleich beim nächsten Öffnen oben „Mit Selfcare Balance abgleichen?“ – „×“ blendet es aus.
+
 ## Aus Ringzeit bewusst nicht übernommen (5.0)
 - **Plyo-Teil in jeder Krafteinheit** (Sprungkniebeugen, Klatsch-Liegestütz): Mit Rücken- und Gelenkrücksicht ab 40 kein Standard. Halten zum Abschluss ebenfalls nicht gewählt.
 - **Profil-Unterseiten eine Ebene tiefer:** Das Selfcare-Profil ist schon nach Themen aufgeteilt.
 
 ## Bewusst nicht umgesetzt
 - **Unhörbarer Dauerton** gegen das Einschlafen der Audioausgabe (Ringzeit-Idee): Er würde laufende Musik auf dem iPhone dauerhaft leiser stellen. Stattdessen Gong als echte Tondatei und Freischalten beim ersten Antippen.
+
+## Erledigt in Version 5.1
+- [x] Abgleich mit Selfcare Balance über die Zwischenablage (Paket `selfcare-sync`, beide Richtungen, nur auf Knopfdruck), Profilseite „Selfcare Balance“, Frage beim Öffnen nach dem ersten Abgleich, Tests in `tests/balance.test.cjs`.
 
 ## Erledigt in Version 5.0
 - [x] Ton im Musik-Modus nur über Web Audio, aufgenommene Stimme (Kerstin/Thorsten, CC0), große 3 · 2 · 1, Gong bei verspätetem Takt.

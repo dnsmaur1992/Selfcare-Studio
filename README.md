@@ -114,6 +114,12 @@ Eine Web-App für den Home-Bildschirm: kein App Store, kein Konto, alle Daten bl
 
 ---
 
+## Neu in Version 5.1 – Selfcare Balance
+
+- **Das Gegenstück fürs Essen:** [Selfcare Balance](https://dnsmaur1992.github.io/selfcare-balance/) ([Repo](https://github.com/dnsmaur1992/selfcare-balance)) hält fest, was du isst, trinkst und wie du schläfst – sanft, ohne Verbote und ohne Druck, im selben Look mit derselben Figur.
+- **Abgleich auf Knopfdruck:** Profil → Selfcare Balance → „Abgleichen“. Nach Balance gehen abgeschlossene Einheiten der letzten 120 Tage (Datum, Dauer, Art, Anstrengung), Gewicht, Maße, Geburtstag, Größe, Figur und Farben. Zurück kommen Gewicht, Maße, Geburtstag und Größe – nur ergänzt, am selben Tag bleibt der Wert aus Studio.
+- **Nur über die Zwischenablage:** nie im Hintergrund, nie übers Internet. Was du isst, bleibt in Balance. Nach dem ersten Abgleich fragt Studio beim Öffnen oben nach.
+
 ## Neu in Version 5.0 – aus Ringzeit gelernt
 
 - **Musik läuft wirklich weiter:** Mit „Musik weiterlaufen lassen“ (Standard) kommt jeder Ton nur noch aus Web Audio unter der iPhone-Sitzung „ambient“ – kein `<audio>`-Element, keine iPhone-Stimme. Genau die hielten Spotify & Co. an (in Ringzeit auf dem iPhone getestet). Gong und Countdown laufen über der Musik.
@@ -251,7 +257,7 @@ Ausführliche Anleitung mit QR-Code: [installieren.html](https://dnsmaur1992.git
 | `docs/trainingslogik.md` | Wie die App rechnet: Plan, Ausweichen, Gewichte, Belastung |
 | `docs/sicherheit.md` | Sicherheitsprüfung und Hinweise |
 | `docs/*.jpg` | Screenshots für diese Seite |
-| `tests/*.test.cjs` | Tests: Trainingslogik, Ton, 5.0-Funktionen, Erweiterungen, Start mit Altdaten, Wochen |
+| `tests/*.test.cjs` | Tests: Trainingslogik, Ton, 5.0-Funktionen, Abgleich mit Selfcare Balance (5.1), Erweiterungen, Start mit Altdaten, Wochen |
 | `TODO.md` | Merkliste für die nächsten Versionen |
 
 ---

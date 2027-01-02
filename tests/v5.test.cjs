@@ -120,7 +120,7 @@ ok(Object.values(packs).every((p) => phrases.every((k) => p.clips[k]) && Object.
 ok(/CC0/.test(packs["de-f"].voice) && /CC0/.test(packs["de-m"].voice), "Freie Stimmen (CC0)");
 ok(voiceSegs("Weiter: Satz 2, 17 Komma 5 Kilo").join("|") === "weiter|satz 2|17 komma 5 kilo", "Ansage wird wie beim Aufnehmen zerlegt");
 /* Version */
-ok(S_VERSION === "5.0" && NEWS.v === "5.0", "Version 5.0");
+ok(S_VERSION === NEWS.v && +S_VERSION.split(".")[0] >= 5 && NEWS.old.some((o) => o.v === "5.0"), "Version 5.x, 5.0 unter „Frühere Versionen“");
 console.log(n - fails + " von " + n + " Tests (5.0) bestanden");
 if (fails) process.exitCode = 1;
 `);
